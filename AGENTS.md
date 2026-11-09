@@ -12,3 +12,5 @@ Use one owner on gpt-6.1-sol with inherited settings; no new top-level threads, 
 
 No real payments/customer data, production identity setup, paid provider purchases/API spend, deployment, publishing, external issues/PRs, messages, or sibling/hub edits. Existing provider access is not assumed. Implement provider adapters and deterministic tests first; actual live provider execution requires a separately authorized backend. Independent security/domain reviews remain pending unless actually obtained. Keep unresolved decisions and unmeasured claims explicit.
 
+
+Latest user steering: “Continue when memory is avaibale”. Temporary shared resource admission blocks use the existing task's lightweight `waiting_for_capacity` mode and do not disable or increment implementation-failure counters. Resume automatically through the shared gate when admitted. This narrow exception supersedes the earlier stop-on-resource-block wording; other boundaries remain unchanged.

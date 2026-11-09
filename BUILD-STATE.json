@@ -3,7 +3,7 @@
   "project_root": "/home/rahil/projects/bank-ai-agent-runtime",
   "original_user_request": "GO through and create a loop that will build out the entire project",
   "authorized_on": "2026-11-09",
-  "status": "blocked",
+  "status": "waiting_for_capacity",
   "planning_baseline_commit": "fc43983e691954707c15839163f9a9787d484675",
   "owner": {
     "thread_id": "mcp:fefe9dd1-76fa-4dc8-9f90-a93a6c179235",
@@ -12,17 +12,18 @@
   },
   "schedule": {
     "scheduled_task_id": "scheduled-task:command:mcp:5acfdecf-4be1-4838-9fc9-ecbb4534689d:schedule-task:bank-ai-agent-runtime-build-loop-20261109-v1",
-    "enabled": false,
+    "enabled": true,
     "every_ms": 300000,
-    "next_run_at": null,
+    "next_run_at": "2026-11-09T17:20:12.883Z",
     "project_id": "mcp:1001c930-095e-405b-8cc8-4bfb2868fc27",
     "last_run_status": "succeeded",
-    "status_note": "Disabled confirmed again on iteration 5; scheduler run status is not application evidence."
+    "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
+    "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
   },
   "iteration": 5,
   "next_stage": "S0-fixtures",
-  "last_receipt": "docs/build-loop/receipts/005-blocked.md",
-  "same_blocker_count": 2,
+  "last_receipt": "docs/build-loop/receipts/006-capacity-wait.md",
+  "same_blocker_count": 0,
   "blockers": [
     {
       "id": "host-capacity",
@@ -389,8 +390,19 @@
       "event": "requested_resume_still_blocked",
       "date": "2026-11-09T17:10:43.367324+00:00",
       "summary": "Reconciled unchanged source/specs; combined regression and PostgreSQL smoke both returned admission timeout before launch. Confirmed existing schedule disabled; no code or acceptance progression."
+    },
+    {
+      "event": "automatic_capacity_wait_authorized",
+      "date": "2026-11-09T17:16:00.836291+00:00",
+      "summary": "User requested continuation when memory becomes available. Re-enabled existing five-minute task with lightweight waiting mode and resource-only stop exception; next run 2026-11-09T17:20:12.883Z."
     }
   ],
-  "stop_reason": "All dependency-ready work awaits shared workload admission; requested retry timed out before launch for both checks. Existing no-runnable-work stop remains in force.",
-  "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs."
+  "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs.",
+  "capacity_wait": {
+    "authorized": true,
+    "every_ms": 300000,
+    "observed_available_mib": 2595.83203125,
+    "minimum_available_mib": 4096,
+    "mode": "lightweight status only until admission permits; no repetitive receipts or failed-iteration increments"
+  }
 }
