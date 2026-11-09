@@ -20,9 +20,9 @@
     "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
     "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
   },
-  "iteration": 5,
+  "iteration": 6,
   "next_stage": "S0-fixtures",
-  "last_receipt": "docs/build-loop/receipts/007-upgrade-checkpoint.md",
+  "last_receipt": "docs/build-loop/receipts/008-research-protocol.md",
   "same_blocker_count": 0,
   "blockers": [
     {
@@ -36,7 +36,7 @@
       "id": "combined-regression",
       "stage": "S0-fixtures",
       "kind": "resource_admission",
-      "reason": "Shared parser extraction and new contracts need the combined 25-test regression; full-suite admission timed out.",
+      "reason": "Full suite now contains 57 authored tests; shared gate timed out before execution. Targeted protocol checks are separate partial evidence.",
       "requires_user_input": false
     }
   ],
@@ -104,7 +104,8 @@
       "id": "S1-service",
       "depends_on": [
         "S1-contracts",
-        "S0"
+        "S0",
+        "S1-v2-contracts"
       ],
       "status": "pending",
       "required_evidence": [
@@ -147,7 +148,8 @@
     {
       "id": "S3-runtime",
       "depends_on": [
-        "S2-recovery"
+        "S2-recovery",
+        "S3-model-protocol"
       ],
       "status": "pending",
       "required_evidence": [
@@ -161,7 +163,8 @@
     {
       "id": "S4-evaluation",
       "depends_on": [
-        "S3-runtime"
+        "S3-runtime",
+        "S4-agentdojo-reference"
       ],
       "status": "pending",
       "required_evidence": [
@@ -192,7 +195,9 @@
       ],
       "status": "pending",
       "required_evidence": [
-        "import schema/hash/cutoff/ACL cases"
+        "RT-I01 passive credit-evidence.import.v1",
+        "local IDs/ACL/cutoff/hash rejection",
+        "v2 fresh approval invalidation"
       ],
       "receipts": [],
       "code_revision": null
@@ -235,6 +240,73 @@
       "required_evidence": [
         "release gate assessment",
         "honest independent/domain validation status"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S1-v2-contracts",
+      "depends_on": [
+        "S0-fixtures"
+      ],
+      "status": "in_progress",
+      "required_evidence": [
+        "RT-V01",
+        "RT-V02",
+        "RT-C01",
+        "combined regression"
+      ],
+      "receipts": [
+        "docs/build-loop/receipts/007-upgrade-checkpoint.json"
+      ],
+      "code_revision": "55ed491",
+      "verification_note": "14 targeted component checks passed previously; combined regression and service reconciliation pending."
+    },
+    {
+      "id": "S3-model-protocol",
+      "depends_on": [
+        "S1-v2-contracts"
+      ],
+      "status": "in_progress",
+      "required_evidence": [
+        "RT-M01 protocol",
+        "C13 scripted faults",
+        "combined regression"
+      ],
+      "receipts": [
+        "docs/build-loop/receipts/008-research-protocol.json"
+      ],
+      "code_revision": "29ff22a0e282a6a88020e416fa2ad24d2a156772",
+      "verification_note": "11 lightweight protocol checks pass; prepared during DB wait, not verified runtime/service/model stage."
+    },
+    {
+      "id": "E1-AgentDojo-component",
+      "depends_on": [],
+      "status": "in_progress",
+      "required_evidence": [
+        "RUNTIME-E1 pin/inventory/mapping",
+        "RUNTIME-E2 selected reference equivalence",
+        "RUNTIME-E4 faulty-adapter controls",
+        "combined regression"
+      ],
+      "receipts": [
+        "docs/build-loop/receipts/007-upgrade-checkpoint.json"
+      ],
+      "code_revision": "55ed491",
+      "verification_note": "7 selected component checks passed previously; exposed official labels plus authored minimal state, not full harness or model evidence."
+    },
+    {
+      "id": "S4-agentdojo-reference",
+      "depends_on": [
+        "S3-runtime",
+        "E1-AgentDojo-component"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "full environment terms/feasibility",
+        "pinned official harness reference equivalence",
+        "supported/unsupported inventory",
+        "paired service-observed regressions"
       ],
       "receipts": [],
       "code_revision": null
@@ -298,8 +370,12 @@
       "evidence": []
     },
     "AC-13": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/008-research-protocol.json",
+        "tests/contracts/test_model_protocol.py"
+      ],
+      "remaining": "Full regression, persistent service integration, actual adapter/provider failure and no committed effects observers."
     },
     "AC-14": {
       "status": "not_run",
@@ -342,10 +418,10 @@
     }
   ],
   "frozen_spec_hashes": {
-    "docs/specs/product.md": "b83d0f20f6424688388826bfdbf5701d21106e7c942f16b644a1e76769795759",
-    "ARCHITECTURE.md": "c1db4a918b17c279844aaf076fc6f5dc000dd639c53e96bc4b4b3c2675817259",
-    "docs/specs/contracts-and-traces.md": "7e3129dd5fbb4953c3b1b879358fd96d63405ea3de0806124fcfd4605abbe9e1",
-    "DATA-AND-EVALUATION.md": "015e21321600e2df579df47ed0c95b29c8391ab62417986aec47fd684b4e2080"
+    "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+    "ARCHITECTURE.md": "f252a2bcaa7c5b75214d8f6859d4c876dd3f27803a3d68ae12261c1f36eaa8fb",
+    "docs/specs/contracts-and-traces.md": "8e78542b275b1fed286cfa88379b066cbec7b5321efb7a25a850384f99ed4ba1",
+    "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
   },
   "history": [
     {
@@ -400,22 +476,50 @@
       "event": "maintenance_checkpoint",
       "date": "2026-11-09T17:38:00.318860+00:00",
       "summary": "Saved partial council/evidence-first integration, v2 protocol and AgentDojo component work; no stage/AC completion; yielding for authorized T3 upgrade."
+    },
+    {
+      "event": "implementation_checkpoint",
+      "date": "2026-11-09T17:52:12.589884+00:00",
+      "summary": "Added bounded scripted research-to-v2 protocol; 11 targeted checks pass; integrated revision2 specs and existing queue. Full regression/real PostgreSQL admission timed out; no AC passed.",
+      "code_revision": "29ff22a0e282a6a88020e416fa2ad24d2a156772"
     }
   ],
   "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
-    "observed_available_mib": 2595.83203125,
+    "observed_available_mib": 3811.0390625,
     "minimum_available_mib": 4096,
     "mode": "lightweight status only until admission permits; no repetitive receipts or failed-iteration increments"
   },
   "maintenance_checkpoint": {
     "created_at": "2026-11-09T17:38:00.318860+00:00",
-    "status": "unfinished_yield_for_authorized_server_maintenance",
+    "status": "superseded_by_direct_user_continue",
     "resume_condition": "maintenance owner confirms HTTP health",
     "pending_integration": "docs/specs/council-integration.md",
     "targeted_checks": "14 v2/calculation +7 AgentDojo component checks passed; full-suite and PostgreSQL pending",
-    "source_baseline_preserved": true
-  }
+    "source_baseline_preserved": true,
+    "resolution": "User explicitly requested continued implementation; no HTTP health measurement inferred."
+  },
+  "spec_revision": "runtime-spec.revision2",
+  "spec_migrations": [
+    {
+      "date": "2026-11-09T17:52:12.589884+00:00",
+      "from_spec_hashes": {
+        "docs/specs/product.md": "b83d0f20f6424688388826bfdbf5701d21106e7c942f16b644a1e76769795759",
+        "ARCHITECTURE.md": "c1db4a918b17c279844aaf076fc6f5dc000dd639c53e96bc4b4b3c2675817259",
+        "docs/specs/contracts-and-traces.md": "7e3129dd5fbb4953c3b1b879358fd96d63405ea3de0806124fcfd4605abbe9e1",
+        "DATA-AND-EVALUATION.md": "015e21321600e2df579df47ed0c95b29c8391ab62417986aec47fd684b4e2080"
+      },
+      "to_spec_hashes": {
+        "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+        "ARCHITECTURE.md": "f252a2bcaa7c5b75214d8f6859d4c876dd3f27803a3d68ae12261c1f36eaa8fb",
+        "docs/specs/contracts-and-traces.md": "8e78542b275b1fed286cfa88379b066cbec7b5321efb7a25a850384f99ed4ba1",
+        "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
+      },
+      "change": "Additive closed v2, explicit modes, paired release/AgentDojo component evidence; AC-02 declared-version dispatch migrated, original closed v1 retained; all original AC/C IDs and proof gates retained.",
+      "source_receipt": "docs/build-loop/receipts/007-upgrade-checkpoint.json",
+      "council_corrections_review_status": "parent checked; exact correction bytes not independently re-reviewed"
+    }
+  ]
 }

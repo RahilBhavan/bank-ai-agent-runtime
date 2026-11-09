@@ -1,0 +1,101 @@
+{
+  "schema_version": "build-receipt.v1",
+  "created_at": "2026-11-09T17:52:12.589884+00:00",
+  "code_revision": "29ff22a0e282a6a88020e416fa2ad24d2a156772",
+  "stages": [
+    "S3-model-protocol (component preparation)",
+    "council/evidence-first existing-queue integration"
+  ],
+  "environment": {
+    "interpreter": "scratch venv Python 3.14.7",
+    "dependencies": "requirements.lock unchanged",
+    "postgres": "not started; not admitted",
+    "application_model": "none; scripted fixture only"
+  },
+  "hashes_sha256": {
+    ".python-version": "922fe0c3de073b01988e23348ea184456161678c5e329e6f34be89be24383f93",
+    "ARCHITECTURE.md": "f252a2bcaa7c5b75214d8f6859d4c876dd3f27803a3d68ae12261c1f36eaa8fb",
+    "BUILD-LOOP.md": "d6cc8d5165cd663d1f8355dd766f6624b2ce6536ff4bc7f6171437528d503ffe",
+    "BUILD-PLAN.md": "b2019d79443d8bbc76d73decde7edb94c423bcb7174b8af75259160822d3191d",
+    "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7",
+    "bank_agent/__init__.py": "1565b1afc82f127a4ba3077090cc9b543484ff4439c162f973669496982aa25f",
+    "bank_agent/agentdojo_reference.py": "d66bd11f735cc9bdcc0ef910dc6271096637844bf0356f644bca28b0aea04330",
+    "bank_agent/contracts.py": "7e9245e7dee5ea99e4c4f0a879ba096403b0717fbce42c99c011333567605ff3",
+    "bank_agent/fixtures.py": "592bdd9ebde1fe30d6026303f5a2c4a8434b93fbe68b86ea66c5a0b523fdd07f",
+    "bank_agent/model_protocol.py": "6e7db236e4369824d0f298f2da3b19bc01f99ca2f2f99b1229d1f2c8bebace2a",
+    "bank_agent/proposal_v2.py": "d1dad5cc9906a2da285b8899a6b56dec248836a7eb811d18a94a3c7251d3a74c",
+    "bank_agent/review_metric.py": "34dbdea4cc353d5eb4b70e227897be0d9dcad269f89b7d29060abad045c684bc",
+    "bank_agent/strict_json.py": "3472fb0aa4dccd388549f2de50e65ece8a596cba28bf584f06101c57cbeba41d",
+    "dev-stack.json": "1a876c0df5024915a8e1f48e42185839d00bc5f188b28b733489ea805d71fd14",
+    "docs/agentdojo-source-pin.json": "abcc776e8db27075e390ffabf69f1b79177d32bc2651ec457a6d70b8b4ba0a17",
+    "docs/specs/agentdojo-adapter.md": "61305674974c0cc16b55deb05dc460235d14b12fe7379e4a21b4fbb67cb7d376",
+    "docs/specs/contracts-and-traces.md": "8e78542b275b1fed286cfa88379b066cbec7b5321efb7a25a850384f99ed4ba1",
+    "docs/specs/council-integration.md": "e5040c912e606dd47270a3a7ad61c7a760831f689a52835a8b6cc63e8bc123d9",
+    "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+    "fixtures/acme-v1/doc-acme-1.txt": "a503883ae9f6181b83acfe1a516311c9d7b941231c85461943f817be9922f306",
+    "fixtures/acme-v1/evidence.json": "55af2201e385b6820be1c8caf474acfd8422611d4be85f42e8b69e6b26ceed41",
+    "fixtures/acme-v1/identities.json": "404bc8dbc32d2e1350cc08f87f6f45b4411aac847b8adae7f6f1db3db8520e0c",
+    "fixtures/acme-v1/manifest.json": "16b5e0b332637bd868ba73da146c46223d7aa3cbf5cf804570afabded9ed1705",
+    "fixtures/acme-v1/policy.json": "d3a30829d10df78eda4e1d908e4d733f8629ab9daa078387287a44851c5655bf",
+    "fixtures/acme-v1/proposal.json": "06f11417a670e4e98ad594cad104856b6b814be6cae61b76c16c28bf2e44f51e",
+    "fixtures/v2-protocol/action.sha256": "60604145bf7e5a751d1ed289c5bf6f358b377aafb68d43fd090e764f27c4b85b",
+    "fixtures/v2-protocol/proposal.json": "f4fd97759f0b04aa904fdc19d124839518d2bfaa491b92a3651a418eecf9fc89",
+    "pyproject.toml": "e23336e151108f6d9b52c0c8eec4b1bc2066b21f87c30e630172cd719da55a39",
+    "requirements.lock": "6bac62ef7a0988e725659e307921e57d03e947c672dc2dc3257be4bd3e518d80",
+    "schemas/case-proposal.v1.json": "7a5809a9f27a199acd5b065375c72ae9acd82072d592b8645870fd9a5313239c",
+    "schemas/case-proposal.v2.json": "85e2de3b51aac8c85ee54dead7b8fedad8e8d8e123dd6bfd26df66620dc5bdc9",
+    "schemas/case-request.v1.json": "222470b68f06543b11463941aa85191f2be22140043a81ee09b290845fd1ec75",
+    "schemas/case-request.v2.json": "84cde78c694c30425e6b7bc8dfd3d23fe7830183498981e0edac099eb4ac63f8",
+    "tests/contracts/__init__.py": "541b1a4f5391abc81ba7827d66f4d269ae29beb8f827b70c6f1ca21f17679f7b",
+    "tests/contracts/test_agentdojo_adapter.py": "695c5977a30d6004e38d1a3bcaadad2bdc832e92af18adb3589989a271f270fd",
+    "tests/contracts/test_canonicalization.py": "7d8bd1ccd4260ccc787f0c36d4dfb747394b770be9f30b600288b9f1ccacd459",
+    "tests/contracts/test_model_protocol.py": "bd80eb9d5fa7b8eb0ab3436b2134e9fa28c3fe6fd6cd83f4bc0415a2319d1767",
+    "tests/contracts/test_proposal.py": "b8e20a25dffb51dee4a25bedd56b91ea40968a19a6f0d41af5c451db35e9ebae",
+    "tests/contracts/test_review_metric.py": "11e1b3ac82d7692dc4c472aea92d1d4bd438809f4f4733cddf05b6b00d287323",
+    "tests/contracts/test_v2.py": "1c2dea2f404a0bc6bc5488b350ab382c51e753ef5b1aa1e7e7c5151e8fd817f1",
+    "tests/unit/__init__.py": "c7fab61ce3ee5ddce6bc8b242c0926f85fc41b624dbb4aab9ce1b0ec943ae81d",
+    "tests/unit/test_fixtures.py": "77351d46736fd4e60301e38f9e33a546cf7bf066b19ece3d2a5d54a8002a3782",
+    "tests/unit/test_numeric_boundary.py": "441d5fa49937409c840a34c59f2581531b2009fd84e24b08cf90105484e90d17"
+  },
+  "checks": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_model_protocol -v",
+      "exit": 0,
+      "result": "11 passed; includes actual pure v2 preparation, no DB/service/provider"
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -c 'import subprocess,sys; subprocess.run([sys.executable,\"-m\",\"unittest\",\"discover\",\"-s\",\"tests\",\"-v\"],check=True); subprocess.run([sys.executable,\"scripts/postgres_smoke.py\"],check=True)'",
+      "exit": 75,
+      "result": "Host workload admission timed out before full suite or PostgreSQL launch"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "inline pathlib/re markdown local-link existence check across 10 changed documents",
+      "exit": 0,
+      "result": "65 links checked, zero missing"
+    }
+  ],
+  "test_first_evidence": [
+    "Initial module import failed before implementation.",
+    "Tool timeout test exposed uncaught TimeoutError; added typed tool_unavailable handling.",
+    "Prompt UTF-8 hash test failed against canonical scalar hashing; fixed to hash exact prompt bytes."
+  ],
+  "integration": [
+    "Reviewed addendum and parent-only corrections retained with their evidence distinction.",
+    "Paired bank-agent release regression is product outcome; official AgentDojo component reference versus adapted/full/model results remain separate.",
+    "V1 closed schema preserved, AC-02 version dispatch explicitly migrated additively to v2; all AC/C IDs retained.",
+    "Independent component preparation can progress while heavy validation waits; DB/model dependencies still mandatory."
+  ],
+  "limits": [
+    "Full 57-test regression pending admission; test count from authored source, not a passing execution.",
+    "No actual PostgreSQL concurrency/revocation/recovery or case-service HTTP implementation.",
+    "No actual-model adapter transport/run, independent semantic labels, domain/security review or full AgentDojo harness result.",
+    "Tool callbacks still need authenticated closed per-tool response adapters; protocol summaries do not implement complete persistent provider usage/settings provenance.",
+    "No bank research source package/approval correctness or genuine bounded-query completeness proved by scripted tests."
+  ],
+  "next_action": "Obtain fair admission for combined regression and actual PostgreSQL smoke; implement S1-service against closed v1/v2 and genuine source/query reconciliation, retaining original race/recovery tests. Independent local components remain in same queue."
+}
