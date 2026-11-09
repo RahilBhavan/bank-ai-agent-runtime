@@ -4,12 +4,13 @@ A restart reconciles the same immutable operation. Absence/timeouts/denied statu
 never authorize automatic resends. Trusted operator may inspect unknown work.
 Only the case service can prove commitment and enforce current authority.
 """
+from datetime import datetime
 import hmac
 import re
 from typing import Literal
 import psycopg
 from psycopg.types.json import Jsonb
-from pydantic import ValidationError
+from pydantic import ValidationError, field_validator
 from .case_service import ServiceError
 from .contracts import ClosedModel, Digest, Identifier
 
@@ -21,6 +22,14 @@ class CommittedObservation(ClosedModel):
     action_hash: Digest
     authorized_at: str
     committed_at: str
+
+    @field_validator('authorized_at','committed_at')
+    @classmethod
+    def timestamp(cls,value):
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z',value):
+            raise ValueError('invalid_utc_timestamp')
+        datetime.fromisoformat(value.replace('Z','+00:00'))
+        return value
 
 
 def checked_commit(value,action_id,action_hash):
