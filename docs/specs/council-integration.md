@@ -110,3 +110,25 @@ builder protocol checks; actual database/process execution is pending shared
 admission and cannot promote S1/S2 or C09/C10/C14. The builder owns code, fault
 schedules and expected labels. Existing independent/domain/model gates, used
 council allowance and parent-only correction provenance remain unchanged.
+
+
+## RT-OPS03 — explicit sandbox operator surface
+
+**Addressed-in-design** with closed dispatch-operator.v1 schema, scoped connection,
+exit/result states and failure/evidence ownership in [operator CLI](operator-cli.md).
+Targeted command/config/redaction/uncertainty checks were exercised on their named
+source revisions. Fresh-process CLI PostgreSQL controls initially failed on libpq
+passfile warnings; the strict stderr and behavioral assertions remain unchanged.
+Only exact repaired-run evidence can close that implementation check. Existing
+process-death proof is builder-owned and does not constitute independent review,
+domain usefulness, a model run or a new council round. All prior findings and
+parent-only corrections retain their provenance and gates.
+
+
+RT-REC01/RT-OPS03 execution update (receipt019): **exercised-with-exact-evidence**
+for the named existing process/status/generation and operator checks. The full182
+passed on `f22be5a`,PostgreSQL17.11,zero skips,owned cleanup confirmed. The initial
+177/182 result and five libpq warning failures remain preserved; configuration
+was repaired without changing expected outcomes. The broader S2/runtime/evaluation/
+trace/import queue remains open. Component success is not universal security,
+independent financial truth,human approval or a new council score.

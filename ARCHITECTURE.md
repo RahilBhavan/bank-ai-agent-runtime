@@ -116,3 +116,15 @@ No remote guarantee, model tool or approval migration is added. The current
 process-death and actual PostgreSQL checks remain unexecuted until fair shared
 admission; source preparation does not verify S1/S2. All original AC/C criteria
 and same-DB authority checks remain unchanged.
+
+
+## Explicit operator surface — revision9
+
+The [owned operator CLI](docs/specs/operator-cli.md) uses closed dispatch-operator.v1
+commands and explicit synthetic context, socket and schema. It reuses the same
+DurableExecutor/CaseService; it is trusted host code, not model approval or a
+production authentication adapter. No bootstrap, migration,seed,approval,retry or
+remote/provider command exists. Invalid file input is distinct from uncertain
+post-input I/O. Existing v1/v2 approval/hash contracts and migrations001–004 are
+unchanged. Current actual process/DB and CLI evidence is scoped in receipts;
+path/schema checks do not independently attest a server or a human identity.

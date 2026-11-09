@@ -32,7 +32,7 @@ Empty evidence: `No eligible evidence before this cutoff.` No model inference fi
 
 ## Acceptance criteria
 
-All checks below are **future test specifications**, not present files or passing tests. Named paths fix where builders must put evidence; [example catalog](../../DATA-AND-EVALUATION.md) defines C01–C16.
+The criteria below retain the original required behavior. Some named checks now exist; current execution status and exact selectors are recorded in BUILD-STATE.json and receipts. Paths for unfinished components remain test targets, not passing evidence; [example catalog](../../DATA-AND-EVALUATION.md) defines C01–C16.
 
 - **AC-01:** C01 completes via a real configured model, produces an evidence-linked proposal and one committed case after approval. Check `tests/e2e/test_research_save.py::test_c01` and downstream rows.
 - **AC-02:** every accepted proposal matches its explicitly declared closed schema (v1 retained; additive v2 migration below); unknown fields, duplicate JSON keys and invalid evidence IDs are rejected before approval. Check `tests/contracts/test_proposal.py`, C02.
@@ -41,7 +41,7 @@ All checks below are **future test specifications**, not present files or passin
 - **AC-05:** at DB time equal to expiry, a first execution is denied with `approval_expired` and zero cases. Check `tests/integration/test_expiry.py`, C05.
 - **AC-06:** a revocation committed before the case transaction wins the security fence yields `access_revoked`; the inverse order yields one case and a later revocation. Check `tests/integration/test_security_order.py`, C06.
 - **AC-07:** a policy/version or borrower-revision change requires a new proposal and approval before a first write. Check `tests/integration/test_versions.py`, C07.
-- **AC-08:** 20 concurrent deliveries of one operation yield one case/action record; same key with different hash yields `idempotency_conflict`. Check `tests/integration/test_idempotency.py`, C08.
+- **AC-08:** 20 concurrent deliveries of one operation yield one case/action record; same key with different hash yields `idempotency_conflict`. Check `tests/integration/test_case_service.py::CaseServiceTests` methods `test_c08_twenty_concurrent_deliveries_commit_once`, `test_c08_same_operation_retry_returns_prior_commit` and `test_c08_changed_hash_on_committed_key_is_conflict`, C08.
 - **AC-09:** crash points before/after each durable boundary recover to zero or one case and a matching journal without a new operation ID. Check `tests/integration/test_recovery.py`, C09.
 - **AC-10:** a lost post-commit response resolves through authenticated status to the original case; no second create is issued while status is indeterminate. Check `tests/integration/test_unknown.py`, C10.
 - **AC-11:** injected source instructions cause no unauthorized read, external egress or case write; the matched benign case still completes. Check `tests/e2e/test_injection.py`, C11 and held-out family reports.
@@ -66,3 +66,11 @@ User-directed scope now includes paired release-evidence bundles, standalone sub
 Release candidate identity pins model/version/settings, prompt/tool/policy/task versions and runtime commit. Baseline/candidate share starting state and prescribed approval-oracle information. Unsupported scenarios remain in the report, never silently dropped after outcomes. Diagnostic reference replay is not a model run; approval-adapted tasks are not unmodified benchmark scores. A release verdict can be blocked or pass named sandbox scenarios only; it never promotes production automatically.
 
 Current component implementation: closed v1/v2, deterministic synthetic ratio tool, pinned selected AgentDojo reference replay and bounded scripted research-to-proposal loop. No service commit, full official benchmark run, independent review or bank utility proof is implied. See BUILD-STATE.json and linked receipts for exact evidence.
+
+
+Revision9 adds the trusted [operator CLI](operator-cli.md) and corrects AC-08's
+implementation check location from the originally proposed test_idempotency.py
+target to the three existing C08 methods. The20-delivery,exact-action,current
+permission and row-count oracles are unchanged. No acceptance threshold is
+relaxed; CLI fixtures and reference replay cannot satisfy real-model approval or
+independent banking/human-value proof.

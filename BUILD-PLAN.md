@@ -87,3 +87,25 @@ CAS generations, unknown/manual observations, cancellation limits and evidence
 ownership. Next actual check is the combined PostgreSQL suite, including the
 unchanged corrected S1 tests, before any stage promotion. Explicit recovery
 retry/operator flow and broader late-worker/cancel interleavings remain open.
+
+
+RT-OPS03 source checkpoint: a trusted closed operator CLI now connects only via
+explicit owned-sandbox configuration and calls existing prepare/dispatch/inspect/
+reconcile/cancel methods. No approval, bootstrap or automatic retry command.
+The first actual expanded182-check run executed all process-death controls but
+failed five CLI stderr assertions because of libpq passfile configuration. Retain
+those failures,repair configuration,and rerun before promoting CLI evidence.
+Next S2 slice: actual late-worker/cancellation schedules,stale generations across
+processes and the explicit same-operation operator retry decision/flow. Keep
+unknown visible; never infer noncommitment or issue a replacement key. Continue
+S3-runtime/evaluation/trace/import/FINAL-local through existing dependencies.
+
+
+Receipt019 closes the current combined regression:182 passed on `f22be5a`,actual
+PostgreSQL17.11,zero skips and owned cleanup confirmed. S1-service and S1-races'
+named deterministic criteria now have complete local evidence. S2 has selected
+actual process-death/status/generation and CLI proof; continue its bounded
+late-worker/cancellation schedules and explicit manual/unknown recovery decision
+before treating the whole stage as closed. Then integrate the existing S3 read/
+proposal/provider components and the remaining S4/S5/FINAL-local stages. Keep
+actual-model and independent/domain/human validation separately pending.

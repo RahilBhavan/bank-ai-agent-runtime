@@ -109,3 +109,20 @@ interleavings and operator retry flow remain pending. Tiny protocol/import
 checks do not satisfy C09/C10/C14, and these builder labels do not become
 independent banking or human-value validation. Exact executed evidence belongs
 to the latest build-loop receipt; earlier117/154-check outcomes remain historical.
+
+
+## Operator process evidence and test-location migration
+
+RT-OPS03 adds fresh-process CLI controls for an approved commit and subsequent
+reconciliation, no implicit approval, unknown without resend and cancellation on
+each side of commit. Synthetic context/credential-canary tests are builder labels,
+not authenticated-human or independent labels. A protocol fault fixture reproduced
+post-input I/O being misreported as invalid input; it now stays unknown. An actual
+PostgreSQL run exposed five CLI stderr failures from an invalid passfile approach;
+tests retain their empty-stderr oracle while configuration is repaired. Exact
+repaired-source results belong to the latest receipt,not this specification.
+
+AC-08's check reference now points to the three implemented CaseServiceTests C08
+methods. This is an explicit location migration;20 concurrent deliveries,changed
+hash conflict and current-authority retry behavior are preserved. All16 AC/C IDs,
+model/benchmark distinctions, exposure limits and independent/domain gates remain.

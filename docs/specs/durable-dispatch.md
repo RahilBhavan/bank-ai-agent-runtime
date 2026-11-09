@@ -69,3 +69,12 @@ prove the database child schedules executed. The [Python3.14 first-party guidanc
 requires the main module to be importable without process-start side effects.
 The retrieved documentation was3.14.10; the owned interpreter is3.14.7, so local
 execution remains the compatibility check. No runtime upgrade was performed.
+
+
+Execution update: receipt019's full182 checks passed on `f22be5a` with actual
+PostgreSQL17.11,including all seven owned-process death schedules,unknown/status/
+generation checks and both CLI cancellation outcomes. Earlier pending statements
+above describe the receipt018 source checkpoint. Current source has an exercised
+[operator surface](operator-cli.md); broad late-worker/cancel interleavings and
+the same-operation retry decision remain explicit follow-up work. No unknown
+operation is automatically resent,and no independent/domain/model gate closes.

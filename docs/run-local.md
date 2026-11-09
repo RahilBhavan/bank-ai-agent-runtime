@@ -149,3 +149,35 @@ a recursive suite. Current exact commands/results and remaining checks are in
 actually executes these tests, treat this as source preparation, not verified
 recovery. CLI/operator retry integration and broader late-worker cancellation
 schedules remain next after the combined suite is admitted.
+
+
+## Sandbox operator CLI — exercised with actual PostgreSQL
+
+The current182-check combined run passed,zero skips,PostgreSQL17.11. It includes
+fresh CLI processes for approved commitment and reconciliation,unapproved denial,
+unknown without resend and cancellation before/after commitment. The original
+five libpq stderr failures remain in receipt019; no assertion was relaxed.
+
+Inside an existing owned fixture provisioned by the harness:
+
+```sh
+python -m bank_agent.operator --sandbox --socket-dir "$OWNED_SOCKET" --schema "$OWNED_SCHEMA" request.json
+```
+
+The socket/schema must be the explicit owned fixture values supplied by the
+operator or test harness; there is no default service or implicit provisioning.
+The [closed request contract](specs/operator-cli.md) defines prepare,dispatch,
+inspect,reconcile,cancel. The request file uses the actual existing proposal ID,
+its inspected action hash for prepare,and explicit synthetic worker context.
+The CLI has no approval or retry command. It does not seed,migrate or start a
+server. Its actual runnable end-to-end fixture is the unchanged gated
+`postgres_integration.py --all` command,not a standing production service.
+
+Exit0 means the operator command completed; inspect the returned kind before
+claiming a case committed. Exit2 is invalid input/config,3 unknown/manual/pending,
+4 denial. Empty/partial output or unexpected process failure requires reconciliation
+with the same proposal. No new operation key is allocated to hide uncertainty.
+The process rejects ambient PG-prefixed configuration rather than selecting a
+user backend or credential file. Its fixed nonsecret fixture password avoids
+libpq fallback warnings; the owned trust-auth fixture has no real password.
+No host/global PostgreSQL configuration or another project's service is changed.
