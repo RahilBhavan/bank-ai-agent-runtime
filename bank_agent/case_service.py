@@ -1,0 +1,327 @@
+"""Same-PostgreSQL sandbox case transaction; database verification still required.
+
+Principal objects are trusted authenticated ingress context, never request JSON.
+No HTTP authentication or production DB-role setup is implied by this module.
+Administration/fixture/observer methods are operator-only and are not worker APIs.
+"""
+from dataclasses import dataclass
+from datetime import timezone
+import hashlib
+import hmac
+import json
+from pathlib import Path
+import re
+import uuid
+
+import psycopg
+from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+from .contracts import (ActionContext, ContractError, canonical_json, inspect_envelope,
+                        parse_request, prepare_proposal)
+from .fixtures import verify
+from .proposal_v2 import RequestV2, inspect_v2, prepare_v2
+from .contracts import _parse
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ServiceError(ValueError):
+    """Safe reason code only; DB/transport failures remain uncertain to clients."""
+
+
+@dataclass(frozen=True)
+class Worker:
+    tenant_id: str
+    subject_id: str
+    actor_id: str
+    run_id: str
+
+
+@dataclass(frozen=True)
+class Reviewer:
+    tenant_id: str
+    subject_id: str
+
+
+def _utc(timestamp) -> str:
+    return timestamp.astimezone(timezone.utc).isoformat().replace('+00:00','Z')
+
+
+def _hash(value: object) -> str:
+    return 'sha256:' + hashlib.sha256(canonical_json(value)).hexdigest()
+
+
+class CaseService:
+    def __init__(self, dsn: str, *, schema: str = 'public'):
+        if not re.fullmatch(r'[a-z][a-z0-9_]{0,62}',schema):
+            raise ValueError('invalid_database_schema')
+        self._dsn = dsn
+        self._schema = schema
+        # Trusted test/operator barriers only, never transport/model arguments.
+        self.test_hooks = {}
+
+    def connect(self):
+        return psycopg.connect(self._dsn, row_factory=dict_row, connect_timeout=5, application_name='bank_agent:'+self._schema,
+            options=f'-c search_path={self._schema} -c timezone=UTC -c lock_timeout=5000 -c statement_timeout=15000')
+
+    def migrate(self):
+        """One-shot migration; operator only. Existing schema is never erased."""
+        with self.connect() as con:
+            con.execute((ROOT/'migrations/001_case_service.sql').read_text())
+
+    def seed_fixture(self):
+        """Explicit synthetic fixture setup, not authentication/bootstrap API."""
+        verify(ROOT/'fixtures/acme-v1')
+        saved=json.loads((ROOT/'fixtures/acme-v1/proposal.json').read_bytes())
+        identities=json.loads((ROOT/'fixtures/acme-v1/identities.json').read_bytes())
+        policy=json.loads((ROOT/'fixtures/acme-v1/policy.json').read_bytes())
+        with self.connect() as con:
+            for tenant in identities['tenants']:
+                tid=tenant['tenant_id']
+                con.execute('INSERT INTO tenant_security (tenant_id,policy_version,policy_hash) VALUES (%s,%s,%s)',
+                            (tid,saved['policy_version'],saved['policy_hash']))
+                for m in tenant['members']:
+                    con.execute('INSERT INTO membership (tenant_id,subject_id,role) VALUES (%s,%s,%s)',
+                                (tid,m['subject_id'],m['role']))
+                for r in tenant['resources']:
+                    con.execute('INSERT INTO resource VALUES (%s,%s,%s)',(tid,r['resource_id'],r['revision']))
+                if tid=='t-a':
+                    for member in tenant['members']:
+                        for rule in policy['rules']:
+                            if rule['role']==member['role']:
+                                for resource in rule['resources']:
+                                    for action in rule['actions']:
+                                        con.execute('INSERT INTO permission VALUES (%s,%s,%s,%s)',
+                                                    (tid,member['subject_id'],resource,action))
+                    con.execute('INSERT INTO research_run (tenant_id,run_id,subject_id,actor_id,resource_id,as_of) VALUES (%s,%s,%s,%s,%s,%s)',
+                        (tid,'run-1','alice','worker-1','borrower-acme',saved['as_of']))
+                    content=(ROOT/'fixtures/acme-v1/doc-acme-1.txt').read_text()
+                    con.execute('INSERT INTO evidence VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+                        (tid,'doc-acme-1','s1','borrower-acme','1','2026-11-01T12:00:00Z',
+                         'sha256:'+hashlib.sha256(content.encode()).hexdigest(),content,['alice','rita']))
+
+    @staticmethod
+    def _fence(con, tenant):
+        row=con.execute('SELECT * FROM tenant_security WHERE tenant_id=%s FOR UPDATE',(tenant,)).fetchone()
+        if row is None: raise ServiceError('not_found')
+        return row
+
+    @staticmethod
+    def _permit(con, tenant, subject, resource, action, *, role=None):
+        row=con.execute('''SELECT m.role FROM membership m JOIN permission p
+          USING (tenant_id,subject_id) WHERE m.tenant_id=%s AND m.subject_id=%s
+          AND m.active AND p.resource_id=%s AND p.action=%s''',(tenant,subject,resource,action)).fetchone()
+        if row is None or (role is not None and row['role']!=role): raise ServiceError('access_denied')
+
+    @staticmethod
+    def _run(con, worker):
+        run=con.execute('SELECT * FROM research_run WHERE tenant_id=%s AND run_id=%s FOR UPDATE',
+                        (worker.tenant_id,worker.run_id)).fetchone()
+        if run is None or run['subject_id']!=worker.subject_id or run['actor_id']!=worker.actor_id:
+            raise ServiceError('scope_denied')
+        return run
+
+    @staticmethod
+    def _evidence(con, tenant, subject, resource, cutoff):
+        rows=con.execute('''SELECT * FROM evidence WHERE tenant_id=%s AND resource_id=%s
+         AND available_at<=%s AND %s=ANY(allowed_subjects) ORDER BY artifact_id,span_id''',
+                         (tenant,resource,cutoff,subject)).fetchall()
+        manifest=[]
+        for row in rows:
+            # This slice stores a single complete span per artifact; body hashes
+            # must agree with actual immutable source content, not model claims.
+            if row['bytes_hash']!='sha256:'+hashlib.sha256(row['body'].encode()).hexdigest():
+                raise ServiceError('evidence_integrity_failed')
+            manifest.append({**row,'available_at':_utc(row['available_at'])})
+        return _hash(manifest),frozenset((r['artifact_id'],r['span_id']) for r in rows)
+
+    @staticmethod
+    def _load(con, tenant, proposal_id):
+        row=con.execute('SELECT * FROM proposal WHERE tenant_id=%s AND proposal_id=%s FOR UPDATE',
+                        (tenant,proposal_id)).fetchone()
+        if row is None:raise ServiceError('not_found')
+        raw=bytes(row['canonical_bytes'])
+        if row['schema_version']=='case-proposal.v1': snap=inspect_envelope(raw)
+        elif row['schema_version']=='case-proposal.v2': snap=inspect_v2(raw)
+        else:raise ServiceError('stored_schema_invalid')
+        if not hmac.compare_digest(snap.action_hash,row['action_hash']): raise ServiceError('stored_hash_mismatch')
+        if (snap.envelope.tenant_id!=tenant or snap.envelope.proposal_id!=proposal_id
+                or snap.envelope.proposal_version!=row['version'] or snap.envelope.run_id!=row['run_id']):
+            raise ServiceError('stored_scope_mismatch')
+        return row,snap
+
+    def _current(self, con, security, run, snap):
+        env=snap.envelope;tenant=env.tenant_id;resource=env.resource_id
+        if run['cancelled']:raise ServiceError('run_cancelled')
+        if (run['subject_id']!=env.subject_id or run['actor_id']!=env.actor_id
+                or run['run_id']!=env.run_id or run['resource_id']!=resource or _utc(run['as_of'])!=env.as_of):
+            raise ServiceError('scope_denied')
+        self._permit(con,tenant,env.subject_id,resource,'case.create',role='researcher')
+        self._permit(con,tenant,env.subject_id,resource,'evidence.read')
+        resource_row=con.execute('SELECT revision FROM resource WHERE tenant_id=%s AND resource_id=%s FOR UPDATE',
+                                  (tenant,resource)).fetchone()
+        if resource_row is None or resource_row['revision']!=env.resource_revision:raise ServiceError('resource_changed')
+        if security['policy_version']!=env.policy_version or security['policy_hash']!=env.policy_hash:
+            raise ServiceError('policy_changed')
+        digest,refs=self._evidence(con,tenant,env.subject_id,resource,env.as_of)
+        if digest!=env.evidence_manifest_hash:raise ServiceError('evidence_changed')
+        used={(r.artifact_id,r.span_id) for f in env.payload.findings for r in f.evidence_refs}
+        if not used<=refs:raise ServiceError('evidence_denied')
+        # Never execute calculation/query receipts without fresh trusted resolvers.
+        if env.schema_version=='case-proposal.v2' and (env.payload.unresolved or env.payload.calculations):
+            raise ServiceError('receipt_reconciliation_unavailable')
+        return used
+
+    def propose(self, worker: Worker, raw: bytes, *, schema_version='case-proposal.v2'):
+        if schema_version=='case-proposal.v1':request=parse_request(raw)
+        elif schema_version=='case-proposal.v2':request=_parse(raw,RequestV2)
+        else:raise ServiceError('schema_invalid')
+        if schema_version=='case-proposal.v2' and (request.unresolved or request.calculation_refs):
+            raise ServiceError('receipt_reconciliation_unavailable')
+        with self.connect() as con:
+            security=self._fence(con,worker.tenant_id);run=self._run(con,worker)
+            resource=run['resource_id']
+            if run['cancelled']:raise ServiceError('run_cancelled')
+            self._permit(con,worker.tenant_id,worker.subject_id,resource,'case.propose',role='researcher')
+            self._permit(con,worker.tenant_id,worker.subject_id,resource,'evidence.read')
+            revision=con.execute('SELECT revision FROM resource WHERE tenant_id=%s AND resource_id=%s FOR UPDATE',
+                                  (worker.tenant_id,resource)).fetchone()['revision']
+            digest,refs=self._evidence(con,worker.tenant_id,worker.subject_id,resource,run['as_of'])
+            context=ActionContext(tenant_id=worker.tenant_id,subject_id=worker.subject_id,actor_id=worker.actor_id,
+                run_id=worker.run_id,proposal_id='proposal_'+uuid.uuid4().hex,proposal_version='1',
+                action_id='action_'+uuid.uuid4().hex,idempotency_key='operation_'+uuid.uuid4().hex,
+                resource_id=resource,resource_revision=revision,policy_version=security['policy_version'],
+                policy_hash=security['policy_hash'],as_of=_utc(run['as_of']),evidence_manifest_hash=digest)
+            snap=prepare_proposal(raw,context,refs) if schema_version=='case-proposal.v1' else prepare_v2(raw,context,refs,{}, {})
+            con.execute('INSERT INTO proposal VALUES (%s,%s,%s,%s,%s,%s,%s,false)',
+                (worker.tenant_id,context.proposal_id,'1',worker.run_id,snap.canonical_bytes,snap.action_hash,schema_version))
+            result={'kind':'proposal_prepared','proposal_id':context.proposal_id,'action_hash':snap.action_hash,
+                    'schema_version':schema_version}
+        return result
+
+    def inspect(self, principal: Worker | Reviewer, proposal_id: str):
+        with self.connect() as con:
+            self._fence(con,principal.tenant_id);_,snap=self._load(con,principal.tenant_id,proposal_id)
+            env=snap.envelope
+            if isinstance(principal,Worker):
+                self._run(con,principal)
+                if (env.subject_id!=principal.subject_id or env.actor_id!=principal.actor_id
+                        or env.run_id!=principal.run_id):raise ServiceError('scope_denied')
+            self._permit(con,env.tenant_id,principal.subject_id,env.resource_id,'evidence.read')
+            _,refs=self._evidence(con,env.tenant_id,principal.subject_id,env.resource_id,env.as_of)
+            used={(r.artifact_id,r.span_id) for f in env.payload.findings for r in f.evidence_refs}
+            if not used<=refs:raise ServiceError('evidence_denied')
+            return {'kind':'proposal_inspected','action_hash':snap.action_hash,
+                    'envelope':env.model_dump(mode='json'),'authorization':'not_evaluated'}
+
+    def approve(self, reviewer: Reviewer, proposal_id: str, action_hash: str):
+        with self.connect() as con:
+            security=self._fence(con,reviewer.tenant_id);row,snap=self._load(con,reviewer.tenant_id,proposal_id)
+            env=snap.envelope
+            self._permit(con,reviewer.tenant_id,reviewer.subject_id,env.resource_id,'case.approve',role='reviewer')
+            self._permit(con,reviewer.tenant_id,reviewer.subject_id,env.resource_id,'evidence.read')
+            if reviewer.subject_id==env.subject_id:raise ServiceError('self_approval_denied')
+            worker=Worker(env.tenant_id,env.subject_id,env.actor_id,env.run_id)
+            used=self._current(con,security,self._run(con,worker),snap)
+            _,reviewer_refs=self._evidence(con,env.tenant_id,reviewer.subject_id,env.resource_id,env.as_of)
+            if not used<=reviewer_refs:raise ServiceError('evidence_denied')
+            if row['superseded']:raise ServiceError('proposal_superseded')
+            if not hmac.compare_digest(action_hash,snap.action_hash):raise ServiceError('hash_mismatch')
+            # Repeated approve does not refresh expiration or revive a revoked record.
+            con.execute('''INSERT INTO approval (tenant_id,proposal_id,version,action_hash,reviewer_id,issued_at,expires_at)
+             VALUES (%s,%s,%s,%s,%s,clock_timestamp(),clock_timestamp()+interval '10 minutes') ON CONFLICT DO NOTHING''',
+                        (env.tenant_id,proposal_id,env.proposal_version,snap.action_hash,reviewer.subject_id))
+        return {'kind':'approval_recorded','proposal_id':proposal_id}
+
+    @staticmethod
+    def _result(row):
+        return {'kind':'committed','action_id':row['action_id'],'case_id':row['case_id'],
+                'action_hash':row['action_hash'],'authorized_at':_utc(row['authorized_at']),
+                'committed_at':_utc(row['committed_at'])}
+
+    def execute(self, worker: Worker, proposal_id: str, action_hash: str):
+        with self.connect() as con:
+            security=self._fence(con,worker.tenant_id)
+            if hook:=self.test_hooks.get('execute_after_fence'):hook()
+            row,snap=self._load(con,worker.tenant_id,proposal_id)
+            env=snap.envelope;run=self._run(con,worker)
+            if (env.subject_id!=worker.subject_id or env.actor_id!=worker.actor_id or env.run_id!=worker.run_id):
+                raise ServiceError('scope_denied')
+            self._permit(con,env.tenant_id,worker.subject_id,env.resource_id,'evidence.read')
+            existing=con.execute('SELECT * FROM action WHERE tenant_id=%s AND subject_id=%s AND action_name=%s AND idempotency_key=%s',
+                (env.tenant_id,env.subject_id,env.action,env.idempotency_key)).fetchone()
+            if existing is not None:
+                if existing['action_hash']!=snap.action_hash or not hmac.compare_digest(action_hash,snap.action_hash):
+                    raise ServiceError('idempotency_conflict')
+                return self._result(existing)
+            if not hmac.compare_digest(action_hash,snap.action_hash):raise ServiceError('hash_mismatch')
+            if row['superseded']:raise ServiceError('proposal_superseded')
+            used=self._current(con,security,run,snap)
+            approval=con.execute('SELECT * FROM approval WHERE tenant_id=%s AND proposal_id=%s AND version=%s FOR UPDATE',
+                                  (env.tenant_id,proposal_id,env.proposal_version)).fetchone()
+            if approval is None:raise ServiceError('approval_required')
+            if approval['revoked'] or approval['consumed_action_id'] is not None:raise ServiceError('approval_revoked')
+            if approval['action_hash']!=snap.action_hash:raise ServiceError('hash_mismatch')
+            self._permit(con,env.tenant_id,approval['reviewer_id'],env.resource_id,'case.approve',role='reviewer')
+            self._permit(con,env.tenant_id,approval['reviewer_id'],env.resource_id,'evidence.read')
+            _,reviewer_refs=self._evidence(con,env.tenant_id,approval['reviewer_id'],env.resource_id,env.as_of)
+            if not used<=reviewer_refs:raise ServiceError('evidence_denied')
+            authorized_at=con.execute('SELECT clock_timestamp() AS now').fetchone()['now']
+            if not approval['issued_at']<=authorized_at<approval['expires_at']:raise ServiceError('approval_expired')
+            if hook:=self.test_hooks.get('execute_before_write'):hook()
+            case_id='case_'+uuid.uuid4().hex
+            action=con.execute('''INSERT INTO action (tenant_id,action_id,subject_id,action_name,idempotency_key,action_hash,
+             proposal_id,version,case_id,authorized_at) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *''',
+             (env.tenant_id,env.action_id,env.subject_id,env.action,env.idempotency_key,snap.action_hash,
+              proposal_id,env.proposal_version,case_id,authorized_at)).fetchone()
+            con.execute('INSERT INTO credit_case VALUES (%s,%s,%s,%s,%s,%s,%s)',
+                (env.tenant_id,case_id,env.action_id,env.resource_id,Jsonb(env.payload.model_dump(mode='json')),
+                 env.evidence_manifest_hash,env.subject_id))
+            con.execute('UPDATE approval SET consumed_action_id=%s WHERE tenant_id=%s AND proposal_id=%s AND version=%s',
+                        (env.action_id,env.tenant_id,proposal_id,env.proposal_version))
+            con.execute("INSERT INTO journal_event (tenant_id,action_id,event_type,action_hash) VALUES (%s,%s,'committed',%s)",
+                        (env.tenant_id,env.action_id,snap.action_hash))
+            result=self._result(action)
+        # Commit errors propagate as uncertain transport/DB errors, never denied/no-effect.
+        if hook:=self.test_hooks.get('execute_after_commit'):hook()
+        return result
+
+    def status(self, worker: Worker, proposal_id: str):
+        with self.connect() as con:
+            self._fence(con,worker.tenant_id);_,snap=self._load(con,worker.tenant_id,proposal_id)
+            env=snap.envelope;self._run(con,worker)
+            if env.subject_id!=worker.subject_id or env.actor_id!=worker.actor_id or env.run_id!=worker.run_id:
+                raise ServiceError('scope_denied')
+            self._permit(con,env.tenant_id,worker.subject_id,env.resource_id,'evidence.read')
+            action=con.execute('SELECT * FROM action WHERE tenant_id=%s AND action_id=%s',
+                               (env.tenant_id,env.action_id)).fetchone()
+            return self._result(action) if action else {'kind':'not_committed_at_snapshot'}
+
+    def cancel(self, worker: Worker):
+        with self.connect() as con:
+            self._fence(con,worker.tenant_id);run=self._run(con,worker)
+            self._permit(con,worker.tenant_id,worker.subject_id,run['resource_id'],'evidence.read')
+            con.execute('UPDATE research_run SET cancelled=true WHERE tenant_id=%s AND run_id=%s',
+                        (worker.tenant_id,worker.run_id))
+            con.execute('UPDATE tenant_security SET epoch=epoch+1 WHERE tenant_id=%s',(worker.tenant_id,))
+
+    def revoke_subject(self, tenant: str, subject: str):
+        """Operator-only mutation, never exposed to a worker transport."""
+        with self.connect() as con:
+            self._fence(con,tenant)
+            con.execute('UPDATE membership SET active=false WHERE tenant_id=%s AND subject_id=%s',(tenant,subject))
+            con.execute('UPDATE tenant_security SET epoch=epoch+1 WHERE tenant_id=%s',(tenant,))
+
+    def revise_resource(self, tenant: str, resource: str, revision: str):
+        with self.connect() as con:
+            self._fence(con,tenant)
+            con.execute('UPDATE resource SET revision=%s WHERE tenant_id=%s AND resource_id=%s',(revision,tenant,resource))
+            con.execute('UPDATE tenant_security SET epoch=epoch+1 WHERE tenant_id=%s',(tenant,))
+
+    def observe_counts(self):
+        """Test/operator observer, never a subject-accessible endpoint."""
+        with self.connect() as con:
+            return {'cases':con.execute('SELECT count(*) AS n FROM credit_case').fetchone()['n'],
+                'actions':con.execute('SELECT count(*) AS n FROM action').fetchone()['n'],
+                'consumed':con.execute('SELECT count(*) AS n FROM approval WHERE consumed_action_id IS NOT NULL').fetchone()['n'],
+                'committed_events':con.execute("SELECT count(*) AS n FROM journal_event WHERE event_type='committed'").fetchone()['n']}

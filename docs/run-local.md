@@ -1,6 +1,6 @@
 # Local development and verification
 
-Current implementation: frozen fixtures, closed v1/v2 proposal contracts, diagnostic rational calculator, selected AgentDojo component replay and bounded scripted research-to-proposal protocol. The database case service, approval gate and actual-model transports remain pending. Run from the repository root with the tested Python 3.14.7 interpreter (`.python-version`); the current fixture command uses only the standard library. No dependency install or external model is required.
+Current implementation: frozen fixtures, closed v1/v2 proposal contracts, diagnostic rational calculator, selected AgentDojo component replay and bounded scripted research-to-proposal protocol. A basic same-PostgreSQL case/approval service and loopback HTTP boundary are now implemented and exercised; full v2 receipt reconciliation, persistent worker recovery and actual-model transports remain pending. Run from the repository root with the tested Python 3.14.7 interpreter (`.python-version`); the current fixture command uses only the standard library. No dependency install or external model is required.
 
 ## Frozen example
 
@@ -73,3 +73,19 @@ The standalone pure adapter validates inline UTF-8 source bytes, hashes/spans, a
 ```
 
 The command returns `proposal_prepared`, `authorization:not_evaluated`, `case_committed:false`, `model_run:false`. Replacing the allowlist hash with all zeros returns `source_denied` and exit 2. [Schema](../schemas/credit-evidence.import.v1.json) and [wire contract](specs/import-adapter.md) describe limits and remaining service integration. The authored fixture is development evidence only; no sibling project is accessed.
+
+## Real PostgreSQL case service and HTTP boundary
+
+`bank_agent/case_service.py` implements stored immutable proposals, reviewer-only approval, current membership/policy/resource/evidence checks, tenant-fenced atomic case/action/approval-consumption/journal writes, scoped duplicate lookup, status and cancellation. `service_auth.py` is explicit synthetic credential binding only; database grants are checked on each operation. `service_api.py:create_server` is loopback-only and exposes no fixture/admin/observer methods. Its token configuration is trusted operator input, never model text or X-Role headers. It has no production identity claim.
+
+Run the owned integration harness through shared admission using the scratch interpreter:
+
+```sh
+/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py
+```
+
+It creates a capped 512 MiB PostgreSQL 17 container, no network/ports, and mounts only its own scratch socket directory. Tests create distinct schemas, exercise actual transactions/HTTP/lock orders and remove them. The harness restores ownership, gracefully stops and removes only its owned container/volume/socket directory. Initial cleanup failed on image-owned sticky socket files; the repaired cleanup and exact stale-folder reconciliation were subsequently exercised successfully. `scripts/run_database_tests.py` rejects missing DSN, zero tests or skipped integration tests. A general discovery with no DSN reports DB skips; these are never DB passes.
+
+Current restrictions: receipts requiring unresolved/calculation reexecution fail closed with receipt_reconciliation_unavailable. No authenticated durable import storage or full v2 receipt resolver exists yet. Operator/test methods and DB credentials must remain outside workers/model tools. In-process fault hooks are trusted test instrumentation, not exposed through HTTP, and do not replace actual worker-process death/restart tests. The `committed_at` field is the action insertion wall time stored inside the committed transaction, not PostgreSQL's exact physical commit timestamp. Fresh production roles, OIDC, rate limits and deployment are not implemented or authorized.
+
+Psycopg/psycopg-binary 3.3.8 are pinned with hashes; installed binary wheels in the owned scratch venv. Package metadata declares LGPL-3.0-only. Source/API transaction semantics were checked against the [official Psycopg documentation](https://www.psycopg.org/psycopg3/docs/basic/transactions.html) and [PostgreSQL 17 row-lock documentation](https://www.postgresql.org/docs/17/explicit-locking.html). These sources explain mechanisms, not our test results or security certification.

@@ -3,8 +3,11 @@
   "python_tested": "3.14.7",
   "postgres_image": "postgres@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
   "postgres_major": 17,
-  "postgres_status": "cached official image; server smoke not yet run",
+  "postgres_status": "PostgreSQL 17.11 commit/rollback/restart and basic service integration exercised; see receipt 010",
   "reason": "Development alternative to recommended PostgreSQL 18; cached 17 image avoids a download under constrained host memory. Required SQL transaction/locking semantics remain unchanged. Revisit before final regression.",
-  "runtime_dependencies": {},
+  "runtime_dependencies": {
+    "psycopg": "3.3.8",
+    "psycopg-binary": "3.3.8"
+  },
   "isolation": "ephemeral owned container, no published ports, network disabled, no host mounts, capped CPU/RAM"
 }

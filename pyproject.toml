@@ -3,7 +3,7 @@ name = "bank-ai-agent-runtime"
 version = "0.1.0"
 description = "Synthetic exact-action agent execution sandbox"
 requires-python = ">=3.12"
-dependencies = ["pydantic==2.14.3", "rfc8785==0.1.4"]
+dependencies = ["pydantic==2.14.3", "rfc8785==0.1.4", "psycopg[binary]==3.3.8"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
