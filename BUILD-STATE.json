@@ -17,12 +17,12 @@
     "next_run_at": null,
     "project_id": "mcp:1001c930-095e-405b-8cc8-4bfb2868fc27",
     "last_run_status": "succeeded",
-    "status_note": "Tool-reported prior schedule run status; not evidence of application/test success. Disabled on iteration 4."
+    "status_note": "Disabled confirmed again on iteration 5; scheduler run status is not application evidence."
   },
-  "iteration": 4,
+  "iteration": 5,
   "next_stage": "S0-fixtures",
-  "last_receipt": "docs/build-loop/receipts/004-blocked.md",
-  "same_blocker_count": 1,
+  "last_receipt": "docs/build-loop/receipts/005-blocked.md",
+  "same_blocker_count": 2,
   "blockers": [
     {
       "id": "host-capacity",
@@ -384,8 +384,13 @@
       "event": "loop_disabled_resource_block",
       "date": "2026-11-09T17:08:49.971084+00:00",
       "summary": "Both pending checks timed out before admission. No dependency-ready work runnable under shared gate; disabled exact scheduled task per current user stop rule. No source/AC status advanced."
+    },
+    {
+      "event": "requested_resume_still_blocked",
+      "date": "2026-11-09T17:10:43.367324+00:00",
+      "summary": "Reconciled unchanged source/specs; combined regression and PostgreSQL smoke both returned admission timeout before launch. Confirmed existing schedule disabled; no code or acceptance progression."
     }
   ],
-  "stop_reason": "No dependency-ready work can proceed under the shared gate; current user prompt instructs disabling when no authorized work remains runnable. This is the first fully no-progress iteration, not a claimed three-iteration threshold.",
+  "stop_reason": "All dependency-ready work awaits shared workload admission; requested retry timed out before launch for both checks. Existing no-runnable-work stop remains in force.",
   "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs."
 }

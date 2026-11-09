@@ -1,0 +1,29 @@
+{
+  "iteration": 5,
+  "status": "blocked",
+  "recorded_at": "2026-11-09T17:10:43.367324+00:00",
+  "workspace_revision": "ca4d40048f74333e3ae018b84a4eb0a33a44c626",
+  "implementation_revision": "85bdf828806305f1eff5005466eccbb6ec1fa366",
+  "source_hash_receipt": "docs/build-loop/receipts/003-contracts.json",
+  "source_and_frozen_spec_hashes_rechecked": true,
+  "initial_available_mib": 2423.30859375,
+  "required_available_mib": 4096,
+  "checks": [
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest discover -s tests -v",
+      "exit_code": 75,
+      "executed": false
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- python3 scripts/postgres_smoke.py",
+      "exit_code": 75,
+      "executed": false
+    }
+  ],
+  "output_for_both": "Workload admission failed: Host workload admission timed out",
+  "schedule_disable_confirmed": true,
+  "next_run_at": null,
+  "code_or_acceptance_changed": false,
+  "resume_prerequisite": "Fair shared capacity admission for the pending combined regression and PostgreSQL smoke.",
+  "prior_evidence": "docs/build-loop/receipts/004-blocked.md"
+}
