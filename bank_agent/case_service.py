@@ -285,6 +285,11 @@ class CaseService:
                 'action_hash':row['action_hash'],'authorized_at':_utc(row['authorized_at']),
                 'committed_at':_utc(row['committed_at'])}
 
+    def _authorization_time(self, con):
+        # Test subclasses may read a clock table in their isolated schema.
+        # No HTTP/model/config input can select or override this DB wall clock.
+        return con.execute('SELECT clock_timestamp() AS now').fetchone()['now']
+
     def execute(self, worker: Worker, proposal_id: str, action_hash: str):
         with self.connect() as con:
             security=self._fence(con,worker.tenant_id)
@@ -312,7 +317,7 @@ class CaseService:
             self._permit(con,env.tenant_id,approval['reviewer_id'],env.resource_id,'evidence.read')
             _,reviewer_refs=self._evidence(con,env.tenant_id,approval['reviewer_id'],env.resource_id,env.as_of)
             if not used<=reviewer_refs:raise ServiceError('evidence_denied')
-            authorized_at=con.execute('SELECT clock_timestamp() AS now').fetchone()['now']
+            authorized_at=self._authorization_time(con)
             if not approval['issued_at']<=authorized_at<approval['expires_at']:raise ServiceError('approval_expired')
             if hook:=self.test_hooks.get('execute_before_write'):hook()
             case_id='case_'+uuid.uuid4().hex
