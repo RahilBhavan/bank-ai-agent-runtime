@@ -1,0 +1,199 @@
+{
+  "schema_version": "build-receipt.v1",
+  "created_at": "2026-11-09T23:50:06.558337+00:00",
+  "stage": "S1 service/races verified; S2 selected durable/process/operator components",
+  "code_revision": "f22be5a6240218891b1d4ad410a55e4ee5c0f163",
+  "documentation_revision": "eed4d182f9f014079300c6b8d03e162608737ef2",
+  "source_validation_status": "Full current182-check tree passed with actual PostgreSQL17.11; S2 broader late-worker/cancel and downstream stages remain open.",
+  "source_manifests": {
+    "docs/build-loop/receipts/019-io-red-hashes.json": "dce69bb4d82c93f060e13e7d67e42d14dfc6bd9e2a86794af5f11b6665af59f5",
+    "docs/build-loop/receipts/019-postgres-red-hashes.json": "46aadd0dd9afc8933e642fb7b83006c338443f9f022336a13970f88b7da28fa3",
+    "docs/build-loop/receipts/019-source-hashes.json": "ebadd4629b1454939b29e9d30212cc8e380aed8e79693ba057d426968dd911d1"
+  },
+  "checks": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_operator_boundary.OperatorBoundaryTests.test_valid_prepare_and_reconcile_do_not_supply_approval > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-red.log 2>&1",
+      "exit": 1,
+      "result": "Test-first loader error: operator module absent. No behavioral or DB test executed. Initial uncommitted test bytes not separately captured."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_operator_boundary.OperatorBoundaryTests.test_valid_prepare_and_reconcile_do_not_supply_approval > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-command-green.log 2>&1",
+      "exit": 0,
+      "code_revision": "3f96b936a27ede29a5d788dcb9c1090779557e84",
+      "result": "One protocol method passed prepare/reconcile positive controls and approval/revoke/shell rejection."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_operator_boundary.OperatorBoundaryTests.test_connection_scope_is_explicit_and_never_ambient > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-scope-green.log 2>&1",
+      "exit": 0,
+      "code_revision": "67f3f2af1aa4a62baf19803433325e8307ade487",
+      "result": "One config method passed explicit owned location positive control and schema/path/flag/ambient-PG negatives; no connection made."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_operator_boundary.OperatorBoundaryTests.test_cli_rejects_ambient_credentials_without_echoing > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-cli-green.log 2>&1",
+      "exit": 0,
+      "code_revision": "67f3f2af1aa4a62baf19803433325e8307ade487",
+      "result": "One actual CLI-process boundary method passed config denial/canary redaction; not a DB run."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-combined.log 2>&1",
+      "exit": 75,
+      "code_revision": "67f3f2af1aa4a62baf19803433325e8307ade487",
+      "result": "Owned superseded queued wrapper PID1055908 interrupted by exact-command/pidfd SIGINT before admission for IO-boundary correction. Other jobs untouched; no tests or containers started."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_operator_boundary.OperatorBoundaryTests.test_post_input_io_failure_is_unknown_not_invalid_input > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-io-red.log 2>&1",
+      "exit": 1,
+      "code_revision": "706be9b20b8f19254148e17bc4699b5b5b083dc8",
+      "result": "One protocol fault-injection method failed: post-input OSError returned invalid/exit2 instead of unknown/exit3. The mocked executor did not perform a real DB action."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_operator_boundary.OperatorBoundaryTests.test_post_input_io_failure_is_unknown_not_invalid_input > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-io-green.log 2>&1",
+      "exit": 0,
+      "code_revision": "03a0c449ad573b24d348a146445887f79e689676",
+      "result": "One method passed after limiting invalid input classification to input-file reading; post-input IO remains unknown/redacted."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-final.log 2>&1",
+      "exit": 1,
+      "code_revision": "03a0c449ad573b24d348a146445887f79e689676",
+      "result": "182 executed:177 passed,5 CLI failures,zero skips. All five failed at first prepare stderr assertion: libpq warned /dev/null is not a plain password file. Subsequent statements in those five methods were not executed. All prior S1 and13 durable recovery/process tests passed."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-repaired.log 2>&1",
+      "exit": 0,
+      "code_revision": "f22be5a6240218891b1d4ad410a55e4ee5c0f163",
+      "result": "182 passed,zero skips,in33.560s test time,PostgreSQL17.11,network:none,owned cleanup confirmed. Includes all5 CLI methods and7 spawned-child death schedules. Queue294.492s is separate from test duration; no performance improvement claim."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-input-probe.py > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-input-probe.log",
+      "exit": 0,
+      "code_revision": "f22be5a6240218891b1d4ad410a55e4ee5c0f163",
+      "result": "Instrumented in-process CLI file-error boundary observed0 service constructor calls and redacted invalid input. No DB observer/process-recovery proof."
+    }
+  ],
+  "logs": {
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-capacity.json": {
+      "sha256": "ffd8aa11de2510ea3f6432e92ecdda7c71fb01ce53bdc2430d4f486a5ba68450",
+      "bytes": 2676
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-cleanup.json": {
+      "sha256": "ee4559d1ef55243371ae56a343e80866f11dafd5f1186223afff3743a208832c",
+      "bytes": 623
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-cli-green.log": {
+      "sha256": "1ceebcb5f628b1d98149958d980733f27f867d45a5c743724dee359712677d8f",
+      "bytes": 98
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-combined.log": {
+      "sha256": "6a32e6e0f6ca2b105dc3b8f0ebcd9b202ead413ff7577e81746acc38f0bc34c1",
+      "bytes": 53
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-command-green.log": {
+      "sha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "bytes": 98
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-environment.json": {
+      "sha256": "6eaa8dd4d50166dc35d5b10b5c01594b0d2a4651e9ec31a0cf9974df37ffc2c5",
+      "bytes": 285
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-final.log": {
+      "sha256": "c513dc1cab2c1335a5434b673dbbfbf419b7b18e8a5c4202c27106445e6037a6",
+      "bytes": 33020
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-input-probe.log": {
+      "sha256": "4d1db7881bb99b4030803c8521627721a60806755638ad57624a8a23fe1649c9",
+      "bytes": 209
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-input-probe.py": {
+      "sha256": "46ebeb317ecc3c170ad8699edc2869dd9b5c1cb6ee7c90b799b4844073c46dfa",
+      "bytes": 1036
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-input-unavailable.log": {
+      "sha256": "2ff08a25fd14a16f5d35bbc53080f1d6f0f0521d4ca6d7b290c4c71f9ee4289d",
+      "bytes": 147
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-io-green.log": {
+      "sha256": "24cefc2bc38a1c71e18591075993695fc72546b32ff6b5baab3d98032ce96fb5",
+      "bytes": 98
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-io-red.log": {
+      "sha256": "39db32c77ed078b17ea3ff74a0c57e544e00361fc89aad98ac875a77962c498b",
+      "bytes": 708
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-red.log": {
+      "sha256": "020ae7d16013710ff21a79243f02f825a7fe7ed9f979dbbedd267da807b44341",
+      "bytes": 810
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-repaired.log": {
+      "sha256": "780f66e4c0ae31c297733da15fe035803b881cc836fb7466f3443f085d7ff7df",
+      "bytes": 27809
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-019-scope-green.log": {
+      "sha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "bytes": 98
+    }
+  },
+  "environment": {
+    "python": "3.14.8 (main, Oct  2 2026, 10:23:31) [GCC 16.2.1 20260810]",
+    "platform": "Linux-7.2.5-3-omarchy-x86_64-with-glibc2.44",
+    "psycopg": "3.3.8",
+    "client_libpq_version": 180006,
+    "server_version": "17.11 (observed in repaired run log)",
+    "no_new_dependencies": true
+  },
+  "cleanup": {
+    "observed_at": "2026-11-09T23:48:01.082283+00:00",
+    "owned_runs": [
+      {
+        "owned_container": "bank-agent-integration-4094a69383c1",
+        "owner_nonce": "4094a69383c1482883737e3b2519ef4f",
+        "log": "check-019-final.log",
+        "container_absent_at_inspection": true,
+        "owned_directory_absent": true
+      },
+      {
+        "owned_container": "bank-agent-integration-63f3cf7f3e74",
+        "owner_nonce": "63f3cf7f3e744c088764348468786b2f",
+        "log": "check-019-repaired.log",
+        "container_absent_at_inspection": true,
+        "owned_directory_absent": true
+      }
+    ],
+    "other_resources_changed": false
+  },
+  "results": {
+    "tests_run": 182,
+    "passed": 182,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "contracts": 84,
+    "unit": 29,
+    "actual_postgresql_integration": 69,
+    "selected_process_death_schedules": 7,
+    "new_cli_integration_methods": 5
+  },
+  "source_notes": [
+    {
+      "url": "https://www.postgresql.org/docs/17/libpq-envars.html",
+      "fact": "libpq supports environment defaults such as PGHOSTADDR,PGSERVICE andPGPASSFILE.",
+      "choice": "Operator rejects ambient PG-prefixed keys and accepts only explicit sandbox socket/schema."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/libpq-pgpass.html",
+      "fact": "Password-file fallback applies when a password is not otherwise specified.",
+      "choice": "Use explicit nonsecret synthetic fixture password instead of /dev/null passfile; isolated fixture trust auth has no real password."
+    }
+  ],
+  "provenance_limits": [
+    "Coding model gpt-6.1-sol authored all new code,expected labels,synthetic principals/canaries and tests. No independent annotator/reviewer or actual application-model contribution/run.",
+    "Targeted IO mock proves CLI classification,not actual post-commit transport loss. Real DB/process schedules are separately observed in the full run.",
+    "The input-unavailable subprocess summary originally emitted database_called=false as a source-order inference,not instrumentation; the separate input-probe actually records constructor0. Neither is DB behavior proof.",
+    "Client libpq180006 differs from cited server-major17 documentation. Actual compatibility and clean stderr were exercised; no syscall audit of credential-file opens or universal secret isolation.",
+    "Primary page bytes/hash not archived; code/config/fixture Git hashes are complete for stated scope.",
+    "Original council allowance unchanged; no new panel,10/10,production security,bank-domain truth or human-value claim. Selected AgentDojo reference tests remain exposed component replay,not actual models/official unmodified scores."
+  ],
+  "model_runs": 0,
+  "external_validation": "Live/backend usage requires separate authority; independent security/domain/human-value validation pending. No spend,deployment,publishing,outbound actions or sibling edits.",
+  "next_action": "S2 bounded late-worker/cancellation orderings and stale generations across owned processes; explicitly retain unknown/manual outcomes without automatic resend. Then existing S3 runtime,S4 evaluation/trace,S5 local import andFINAL-local. Same existing continuation only."
+}
