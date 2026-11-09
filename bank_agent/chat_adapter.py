@@ -142,7 +142,10 @@ class ChatAdapter:
             if not isinstance(value,dict) or value.get('model')!=self.identity.returned_model:raise ValueError()
             choices=value.get('choices')
             if not isinstance(choices,list) or len(choices)!=1:raise ValueError()
-            choice=choices[0];reason=choice.get('finish_reason');message=choice['message']
+            choice=choices[0]
+            if not isinstance(choice,dict):raise ValueError()
+            reason=choice.get('finish_reason');message=choice['message']
+            if not isinstance(message,dict) or message.get('role')!='assistant':raise ValueError()
             if reason=='length':raise ProtocolError('provider_truncated')
             if reason=='content_filter':raise ProtocolError('provider_content_filtered')
             ids=()
