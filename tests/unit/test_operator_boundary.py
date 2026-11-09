@@ -51,3 +51,23 @@ class OperatorBoundaryTests(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout),{'kind':'invalid','code':'ambient_database_configuration_denied'})
         self.assertEqual(result.stderr,'')
         self.assertNotIn(env['PGPASSWORD'],result.stdout+result.stderr)
+
+    def test_post_input_io_failure_is_unknown_not_invalid_input(self):
+        import contextlib
+        import io
+        import os
+        import tempfile
+        from unittest.mock import patch
+        from bank_agent.operator import main
+        scratch=Path.home()/'scratch/bank-ai-agent-runtime/build-loop'
+        with tempfile.TemporaryDirectory(prefix='operator-boundary-',dir=scratch) as directory:
+            request=Path(directory)/'request.json';request.write_bytes(self.body())
+            output=io.StringIO()
+            with patch.dict(os.environ,{k:v for k,v in os.environ.items() if not k.startswith('PG')},clear=True), \
+                    patch('bank_agent.operator.DurableExecutor.prepare',side_effect=OSError('synthetic_private_transport_canary')), \
+                    contextlib.redirect_stdout(output):
+                code=main(['--sandbox','--socket-dir',str(scratch/'pg-aaaaaaaa/s'),
+                           '--schema','test_'+'a'*32,str(request)])
+        self.assertEqual(code,3)
+        self.assertEqual(json.loads(output.getvalue()),{'kind':'unknown','code':'outcome_unknown'})
+        self.assertNotIn('synthetic_private_transport_canary',output.getvalue())
