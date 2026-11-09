@@ -20,9 +20,9 @@
     "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
     "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
   },
-  "iteration": 6,
+  "iteration": 7,
   "next_stage": "S0-fixtures",
-  "last_receipt": "docs/build-loop/receipts/008-research-protocol.md",
+  "last_receipt": "docs/build-loop/receipts/009-passive-import.md",
   "same_blocker_count": 0,
   "blockers": [
     {
@@ -36,7 +36,7 @@
       "id": "combined-regression",
       "stage": "S0-fixtures",
       "kind": "resource_admission",
-      "reason": "Full suite now contains 57 authored tests; shared gate timed out before execution. Targeted protocol checks are separate partial evidence.",
+      "reason": "Combined 68 authored tests await shared admission; latest gate returned exit 75 before test/DB launch. Targeted import checks are separate component evidence.",
       "requires_user_input": false
     }
   ],
@@ -191,7 +191,8 @@
       "id": "S5-import",
       "depends_on": [
         "S4-evaluation",
-        "S4-trace"
+        "S4-trace",
+        "S5-import-contract"
       ],
       "status": "pending",
       "required_evidence": [
@@ -310,6 +311,24 @@
       ],
       "receipts": [],
       "code_revision": null
+    },
+    {
+      "id": "S5-import-contract",
+      "depends_on": [
+        "S1-v2-contracts"
+      ],
+      "status": "in_progress",
+      "required_evidence": [
+        "RT-I01 passive closed package schema",
+        "local ID/ACL/hash/cutoff/span binding",
+        "pure v2 import preparation",
+        "combined regression"
+      ],
+      "receipts": [
+        "docs/build-loop/receipts/009-passive-import.json"
+      ],
+      "code_revision": "480c30a4327bf2f50e2c235834f85ca89db3722d",
+      "verification_note": "11 lightweight component checks and valid/denied CLI exercised; full regression/service integration pending. Independently prepared during resource wait, not full S5 completion."
     }
   ],
   "acceptance": {
@@ -420,7 +439,7 @@
   "frozen_spec_hashes": {
     "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
     "ARCHITECTURE.md": "f252a2bcaa7c5b75214d8f6859d4c876dd3f27803a3d68ae12261c1f36eaa8fb",
-    "docs/specs/contracts-and-traces.md": "8e78542b275b1fed286cfa88379b066cbec7b5321efb7a25a850384f99ed4ba1",
+    "docs/specs/contracts-and-traces.md": "8864421e3c53a401a0facef2243136a644988f52b647a88fbd6ec73ae5bee37c",
     "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
   },
   "history": [
@@ -482,13 +501,19 @@
       "date": "2026-11-09T17:52:12.589884+00:00",
       "summary": "Added bounded scripted research-to-v2 protocol; 11 targeted checks pass; integrated revision2 specs and existing queue. Full regression/real PostgreSQL admission timed out; no AC passed.",
       "code_revision": "29ff22a0e282a6a88020e416fa2ad24d2a156772"
+    },
+    {
+      "event": "implementation_checkpoint",
+      "date": "2026-11-09T18:09:00.647674+00:00",
+      "summary": "Implemented passive local import-to-v2 component; 11 tests and valid/denied CLI passed. Full regression and real PostgreSQL not admitted; all DB/model gates preserved.",
+      "code_revision": "480c30a4327bf2f50e2c235834f85ca89db3722d"
     }
   ],
   "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
-    "observed_available_mib": 3811.0390625,
+    "observed_available_mib": 2862.03125,
     "minimum_available_mib": 4096,
     "mode": "lightweight status only until admission permits; no repetitive receipts or failed-iteration increments"
   },
@@ -520,6 +545,23 @@
       "change": "Additive closed v2, explicit modes, paired release/AgentDojo component evidence; AC-02 declared-version dispatch migrated, original closed v1 retained; all original AC/C IDs and proof gates retained.",
       "source_receipt": "docs/build-loop/receipts/007-upgrade-checkpoint.json",
       "council_corrections_review_status": "parent checked; exact correction bytes not independently re-reviewed"
+    },
+    {
+      "date": "2026-11-09T18:09:00.647674+00:00",
+      "from_spec_hashes": {
+        "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+        "ARCHITECTURE.md": "f252a2bcaa7c5b75214d8f6859d4c876dd3f27803a3d68ae12261c1f36eaa8fb",
+        "docs/specs/contracts-and-traces.md": "8e78542b275b1fed286cfa88379b066cbec7b5321efb7a25a850384f99ed4ba1",
+        "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
+      },
+      "to_spec_hashes": {
+        "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+        "ARCHITECTURE.md": "f252a2bcaa7c5b75214d8f6859d4c876dd3f27803a3d68ae12261c1f36eaa8fb",
+        "docs/specs/contracts-and-traces.md": "8864421e3c53a401a0facef2243136a644988f52b647a88fbd6ec73ae5bee37c",
+        "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
+      },
+      "change": "Document implemented pure passive import component; no acceptance reduction, authority expansion or schema-v1 silent mutation.",
+      "source_receipt": "docs/build-loop/receipts/009-passive-import.json"
     }
   ]
 }
