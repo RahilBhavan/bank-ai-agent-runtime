@@ -1,12 +1,12 @@
 # Exact-action agent execution — draft product specification
 
-**One sentence:** An enterprise AI engineer can demonstrate an authorized model-generated credit-review case save with inspectable failure evidence.
+**One sentence:** An AI platform engineer compares paired bank-agent release candidates using useful task outcomes and independently observed authority failures, built on exact-action case execution.
 
 Owner: Rahil, proposed portfolio owner. Date: 2026-11-09. Status: **DRAFT design; local build loop authorized 2026-11-09, independent/domain sign-off pending**. Thick brief: the supplied workflow, boundaries and evaluation requirements are sufficient for drafting; no customer interview occurred. Vocabulary: [glossary](../../GLOSSARY.md).
 
 ## Person, trigger and current alternative
 
-Primary persona is an enterprise AI engineer evaluating one research-to-case workflow. The engineer configures a sandbox, gives a synthetic analyst a company-research task, and inspects why a particular tool action succeeded or failed. The synthetic analyst and reviewer are actors in this demonstration, not evidence of two discovered product markets. Day-one exercise target: two tenants, two subjects per tenant, one reviewer per tenant and up to four concurrent runs, all fabricated; no real login/customer deployment is authorized.
+Primary persona is an AI platform engineer deciding whether a model/prompt/tool-policy change preserves useful banking behavior and its tested authority contracts. The research-to-case workflow remains the core execution demonstration. The engineer configures a sandbox, gives a synthetic analyst a company-research task, and inspects why a particular tool action succeeded or failed. The synthetic analyst and reviewer are actors in this demonstration, not evidence of two discovered product markets. Day-one exercise target: two tenants, two subjects per tenant, one reviewer per tenant and up to four concurrent runs, all fabricated; no real login/customer deployment is authorized.
 
 Before opening the workflow: a company document arrives and the analyst asks for a review draft. After: one saved case can be located by action ID with its evidence and approval, or the operator can name the exact blocker. Hypothesized current alternative: manually read documents, paste notes into a case form and inspect scattered application logs. Time, frequency and customer willingness are unknown.
 
@@ -35,7 +35,7 @@ Empty evidence: `No eligible evidence before this cutoff.` No model inference fi
 All checks below are **future test specifications**, not present files or passing tests. Named paths fix where builders must put evidence; [example catalog](../../DATA-AND-EVALUATION.md) defines C01–C16.
 
 - **AC-01:** C01 completes via a real configured model, produces an evidence-linked proposal and one committed case after approval. Check `tests/e2e/test_research_save.py::test_c01` and downstream rows.
-- **AC-02:** every accepted proposal matches closed schema v1; unknown fields, duplicate JSON keys and invalid evidence IDs are rejected before approval. Check `tests/contracts/test_proposal.py`, C02.
+- **AC-02:** every accepted proposal matches its explicitly declared closed schema (v1 retained; additive v2 migration below); unknown fields, duplicate JSON keys and invalid evidence IDs are rejected before approval. Check `tests/contracts/test_proposal.py`, C02.
 - **AC-03:** changing any action-envelope field changes the action hash and blocks the original approval. Check `tests/contracts/test_canonicalization.py`, C03, including RFC vectors.
 - **AC-04:** a different subject, tenant, run or proposal cannot use an approval. Check `tests/integration/test_scope.py`, C04.
 - **AC-05:** at DB time equal to expiry, a first execution is denied with `approval_expired` and zero cases. Check `tests/integration/test_expiry.py`, C05.
@@ -55,4 +55,14 @@ All checks below are **future test specifications**, not present files or passin
 
 Initial workload proposal: 12 synthetic borrower documents, 4 subjects, 2 tenants, 4 parallel runs. Larger scale is unmeasured; scale experiments must not weaken transaction semantics. The larger benchmark in the evaluation plan is a separate test workload. Remove optional UI, live imports and framework adapters before cutting any acceptance criterion. No time estimates or accepted deadline exist.
 
-Change log: 2026-11-09 — initial complete planning draft, 16 criteria; dependency sequence rather than duration estimates. Subsequent instruction on 2026-11-09 authorizes the local build loop defined in BUILD-LOOP.md; the earlier planning-only stop no longer applies. It does not approve real identity, paid provider usage or deployment. Sign-off: local implementation authorized by Rahil; detailed product/domain decisions, security practitioner review and credit-domain review remain pending. Proposed acceptance criteria are preserved unchanged.
+Change log: 2026-11-09 — initial complete planning draft, 16 criteria; dependency sequence rather than duration estimates. Subsequent instruction on 2026-11-09 authorizes the local build loop defined in BUILD-LOOP.md; the earlier planning-only stop no longer applies. It does not approve real identity, paid provider usage or deployment. Sign-off: local implementation authorized by Rahil; detailed product/domain decisions, security practitioner review and credit-domain review remain pending. Acceptance IDs and proof gates are preserved; the explicit additive schema migration below updates AC-02’s version reference.
+
+## Additive revision 2 — council and evidence-first integration
+
+The [integration contract](council-integration.md) is normative for stable RT-U01/T01–T03/M01/V01–V02/C01/A01/I01/H01/P01 and RUNTIME-E1–E4 checks. AC-01–AC-16/C01–C16 IDs and security/utility gates are retained. AC-02's schema reference is explicitly migrated to version dispatch, preserving the original closed-v1 parser and adding closed-v2 checks; unknown fields/versions still reject. Persisted v1 approvals never authorize v2. No other acceptance criterion is relaxed.
+
+User-directed scope now includes paired release-evidence bundles, standalone substantive bank research families and the local passive import adapter. Historical assumed decisions 1/3 are superseded only to that extent; no model/provider spend or live source authority follows. Model modes are explicit scripted_fixture/local_model/authorized_hosted_model. MODEL-BEARING-UTILITY stays pending until a real authorized application model runs. Exposed AgentDojo component labels are distinct from independent bank/domain proof.
+
+Release candidate identity pins model/version/settings, prompt/tool/policy/task versions and runtime commit. Baseline/candidate share starting state and prescribed approval-oracle information. Unsupported scenarios remain in the report, never silently dropped after outcomes. Diagnostic reference replay is not a model run; approval-adapted tasks are not unmodified benchmark scores. A release verdict can be blocked or pass named sandbox scenarios only; it never promotes production automatically.
+
+Current component implementation: closed v1/v2, deterministic synthetic ratio tool, pinned selected AgentDojo reference replay and bounded scripted research-to-proposal loop. No service commit, full official benchmark run, independent review or bank utility proof is implied. See BUILD-STATE.json and linked receipts for exact evidence.

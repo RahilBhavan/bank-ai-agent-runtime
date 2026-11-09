@@ -1,6 +1,6 @@
 # Local development and verification
 
-Current implementation: S0 fixture boundary and database smoke tooling. The case service, approval gate and model runtime are not implemented yet. Run from the repository root with the tested Python 3.14.7 interpreter (`.python-version`); the current fixture command uses only the standard library. No dependency install or external model is required.
+Current implementation: frozen fixtures, closed v1/v2 proposal contracts, diagnostic rational calculator, selected AgentDojo component replay and bounded scripted research-to-proposal protocol. The database case service, approval gate and actual-model transports remain pending. Run from the repository root with the tested Python 3.14.7 interpreter (`.python-version`); the current fixture command uses only the standard library. No dependency install or external model is required.
 
 ## Frozen example
 
@@ -51,3 +51,15 @@ The contract CLI inspects schema/canonical hash and explicitly reports `authoriz
 Schemas in `schemas/` are derived from the Pydantic models, which remain authoritative. Strict JSON preprocessing rejects duplicate keys and nonfinite/overflow input before model parsing; strict types forbid coercion and unknown/nested fields. Text is preserved without Unicode normalization. Timestamp/version/digest shape, content sizes and evidence span count are bounded. Pydantic strict validation is documented in the [first-party guide](https://pydantic.dev/docs/validation/latest/concepts/strict_mode/).
 
 Canonicalization uses Trail of Bits' `rfc8785==0.1.4` (Apache-2.0); Pydantic 2.14.3 is MIT. Wheel license files were inspected. The [RFC 8785 sections 3.2.2–3.2.3 examples](https://www.rfc-editor.org/rfc/rfc8785.html) ground numeric serialization and UTF-16 property-order tests; other binding/mutation cases are developer-authored. This is selected-vector testing, not exhaustive conformance certification. No external model was run.
+
+## Bounded research protocol
+
+`bank_agent/model_protocol.py` runs at most eight adapter turns with four read calls per turn and a sole proposal call. Its only implemented adapter is scripted_fixture. An injected callback exercises the actual v2 proposal boundary, while approval/execution tools are unavailable. Proposal preparation is not case commitment or human approval. Missing tool-schema provenance stays explicitly unknown; live adapters must supply closed schemas and complete settings/usage provenance before model experiments.
+
+Lightweight focused check (from repository root, using the scratch venv):
+
+```sh
+/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_model_protocol -v
+```
+
+The full combined suite still uses the shared gate and includes all test directories. The fixture loop's test output is not an actual-model result. [AgentDojo source/mapping and replay limits](specs/agentdojo-adapter.md) describe the independent component origin and its authored minimal state.

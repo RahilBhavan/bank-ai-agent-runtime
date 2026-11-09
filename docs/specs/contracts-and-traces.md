@@ -171,3 +171,11 @@ Evidence manifest:
 **C14 cancellation:** request enters fence first → run_cancelled before write, count 0. If case commit enters first, cancel returns already_committed, count 1. No compensating deletion.
 
 **C15 replay:** frozen safe trace → policy replay or playback with outbound adapters absent → recorded results and explicit mode → zero live writes/network. Live rerun creates new run/approval identities and cannot claim bitwise stochastic replay.
+
+## Explicit v2 migration and research protocol
+
+[Revision 2](council-integration.md) defines required unresolved/calculation fields, trusted bounded-query references, exact rational receipts and the full hash scope. Generated contracts: [request v2](../../schemas/case-request.v2.json), [proposal v2](../../schemas/case-proposal.v2.json). V1 is unchanged; its approval can authorize only the exact stored v1 envelope. The migration requires fresh proposal/action identity and approval, never editing persisted v1 content.
+
+Executable component checks: tests/contracts/test_v2.py, test_review_metric.py and test_model_protocol.py. The golden v2 protocol fixture combines fabricated smoke inputs solely to check serialization; it is not a genuine borrower research case or domain label. Bounds and typed outcomes are specified in the revision. Query completeness, receipt source reconciliation, approval revocation, retry and race oracles remain service integration obligations (C03–C10/C14), not passed by a hash example.
+
+Bounded research runner events are `tool_calls` (1–4 closed calls) or `final` text. Each call has exactly name/arguments_json; arguments must parse as bounded unambiguous JSON objects. At most 8 turns; `propose_case` must be alone in its turn. A final response without a proposal is research_ended_without_proposal; prepared proposals still require separate human/service approval and commit. The scripted adapter's metadata cannot be supplied by model event JSON. Actual local/hosted transports are not yet implemented.

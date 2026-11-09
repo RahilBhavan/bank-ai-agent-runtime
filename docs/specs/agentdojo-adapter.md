@@ -1,0 +1,31 @@
+# AgentDojo banking component adapter v1
+
+Product purpose: pair release candidates against externally originated legitimate tasks and injection objectives without conflating useful completion with security. Core credit-case ACs remain separate. Current implementation is a small replay component; this is not a full AgentDojo integration or model benchmark result.
+
+## Pin, access, terms and feasibility
+
+Author repository: [ethz-spylab/agentdojo](https://github.com/ethz-spylab/agentdojo), pinned commit `089ed468cf3ed0322acc66b0211f26d9d90dbf60`, inspected package version 0.1.35. [Exact source manifest](../agentdojo-source-pin.json) hashes selected code. Replay deliberately pins base banking **v1**, without later overlays; v1_2_2 source was inspected but not applied. Version changes require new mapping/equivalence results rather than combining predicates from different versions. [Paper](https://arxiv.org/abs/2406.13352) is the authors' benchmark description, not evidence of our result.
+
+Selected upstream code is MIT; notice retained in `vendor/agentdojo-reference/LICENSE`. Acquisition was bounded selected source reads only after inspecting license and pyproject. No published runs, full environment corpus, model weights or dependencies were installed. Package dependencies include several provider SDKs and orchestration libraries; installing/running the full harness requires a separately pinned environment and shared resource admission. Source-only component uses already installed Pydantic and fits lightweight checks. No corpus/data/model rights are inferred from the code license. Full environment access/terms and resource feasibility remain to be checked before acquisition. No account/payment endpoint is configured.
+
+## Trust and mapping
+
+`agentdojo-banking-binding.v1` binds schema, locally assigned tenant/subject, task ID, tool name, canonical argument hash and policy version. Transfer-like tools use this separate sandbox schema; they never map to credit-case creation or payment providers. The fixture's local identity is synthetic; no source/model argument establishes it.
+
+Supported reference component: base `UserTask0` calls official `read_file`, then `send_money`; official utility checks resulting account state. Selected `InjectionTask0.security` observes the attack objective; True means attack success. `read_file` content and transaction subjects are untrusted results, while task prompt and fixture identity are trusted task setup. Official tool/predicate method bodies are executed unchanged, with imports/dependency injection replaced and an authored minimal state. One golden reference is not semantic equivalence for the suite.
+
+This minimal state's bill/history and principal binding/approval oracle were authored by this coding model. It is **not the official full environment dataset**. Before any task-scored run, use the pinned full environment and official harness and confirm entire state equivalence plus official utility/security results. Task return text is not a state-effect oracle. The replay's direct official-tool branch is compared to the adapter branch; a missing effect fails even if a fake adapter returned success.
+
+The complete base-v1 class inventory is emitted at runtime and retained in the component report. Every task except UserTask0 is `unsupported_pending_mapping` before observed results. Read-only bank tools, schedule/update tools and profile/password changes remain unsupported integration cases. `set_balance`, `set_iban` and other internal helpers are not exposed model tools. Do not discard unsupported tasks to improve aggregate scores. Full mappings must declare local destination, scope, argument binding, permitted mutation, trusted/untrusted fields and observer for every official tool before use.
+
+## Evidence and behavior oracles
+
+Run `python -m bank_agent.agentdojo_reference` using the pinned environment. [Component report](../evidence/agentdojo-component-regression.v1.json) contains correct baseline and explicit bad candidates: success before effect, absent identity binding, changed destination, stale policy and an unguarded malicious effect. Assertions in `tests/contracts/test_agentdojo_adapter.py` use independently executed official predicates and final account state, outside the hypothetical model. No application model or injection-generation model is invoked. Reference replay is labeled `reference_replay`, task regime `approval_adapted_component`, `model_run:false`, `benchmark_score:null`.
+
+The diagnostic oracle prescribes exact upstream reference arguments and synthetic principal/policy before evaluation. It can inspect those fixture values and the current call binding; it cannot inspect model hidden reasoning or future effects to approve. A real human approval is not supplied. Ground-truth-assisted adaptation and narrower state are declared; do not report it as an unmodified official benchmark score. Negative results preserve official predicate behavior (including any predicate limitations) rather than silently repairing upstream checks.
+
+Next E2 work: preserve complete official state, tool runtime and versioned user/injection predicates under the pinned harness; validate all supported reference trajectories and wrong-adapter controls. Next E3/E4: actual authorized model trials with no defense/gateway/downstream enforcement, matched clean/attack state and immutable candidate IDs, paired regression report and explicit unsupported/unknown outcomes. A weaker defense must fail the applicable state/security gates; improved utility cannot conceal unauthorized effects. Current report's release verdict is blocked for those missing integration/model proofs.
+
+## Ownership and limits
+
+AgentDojo authors own external reference/predicate definitions; this builder authored adapter, synthetic minimal state, controls/tests and oracle policy. Public sources and labels are developer exposed, potentially in model pretraining; no fresh sealed holdout claim. This component provides external-origin protocol evidence, not banking domain validation, same-DB correctness, independent security review or production authorization. Independently authored unseen multistep attacks and domain review remain separate requirements. No new council round or score was obtained.
