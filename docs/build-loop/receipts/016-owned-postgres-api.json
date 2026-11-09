@@ -1,0 +1,105 @@
+{
+  "schema_version": "build-receipt.v1",
+  "created_at": "2026-11-09T22:41:55.980030+00:00",
+  "stage": "RT-OPS02 owned PostgreSQL harness; S1 regression",
+  "code_revision": "1f05137e053c3714288acfaee68ea766771ea621",
+  "documentation_revision": "252d042a8a91f3103f9b0077a6f6c23ae4d49634",
+  "source_manifests": {
+    "docs/build-loop/receipts/016-red-hashes.json": "cebb92bc3e22c7e62072305b912fe78e9a9428e527d9927c388df7df6cf9e441",
+    "docs/build-loop/receipts/016-smoke-hashes.json": "b4411a167628d036f7462fba0a82457a0b11b8f4d81fcda67940e918465945e2",
+    "docs/build-loop/receipts/016-source-hashes.json": "4815bcb12487510ba8de0171af2fd51c61c2bf5ceb225c855139f799823ab703"
+  },
+  "checks": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_owned_postgres.OwnedPostgresTests.test_nonce_is_restricted > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-red.log 2>&1",
+      "exit": 1,
+      "result": "Test-first loader error: missing scripts.owned_postgres. Not seven exercised behavioral failures. Uncommitted test-first tree hash was not captured."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/run_component_tests.py > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-components.log 2>&1",
+      "exit": 0,
+      "result": "100 tests passed before three further protocol tests were added. Early uncommitted source snapshot not captured; use exact 5cd947e individual outcomes below for current component evidence."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_smoke.py > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-smoke.log 2>&1",
+      "exit": 0,
+      "code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
+      "result": "PostgreSQL17.11 real commit/rollback/restart; owned cleanup returned successfully."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-combined.log 2>&1",
+      "exit": 1,
+      "code_revision": "5cd947ece57145ccdd19e633315ca49e48229802",
+      "result": "154 tests executed:153 passed,1 error,zero skips. All103 components and50/51 database tests passed. C07 policy-version positive control used schema-invalid numeric identifier 2. Cleanup completed; exact container and socket directory separately observed absent."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-combined-final.log 2>&1",
+      "exit": 75,
+      "code_revision": "1f05137e053c3714288acfaee68ea766771ea621",
+      "result": "No tests started. Shared admission timed out after300 seconds behind other projects. Numeric policy fixture changed to schema-valid policy-v2; denial/new-proposal/new-approval assertions unchanged. Full corrected-source pass remains pending."
+    }
+  ],
+  "logs": {
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-capacity.json": {
+      "sha256": "ce362dc9f58b21bf8dfeb7122fa989183745e2b2eba38089614e925ae6fe1414",
+      "bytes": 2699
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-cleanup.json": {
+      "sha256": "7eafa60551197b8be52118d1d5d6ca0d63c3bfefb1725d2b7a8eed491a3b8213",
+      "bytes": 228
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-combined-final.log": {
+      "sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df",
+      "bytes": 61
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-combined.log": {
+      "sha256": "e126a5bcea13a69bf71e5225ddde7f71bc4c546865e6247ed779c7ad8a120bc3",
+      "bytes": 26267
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-components.log": {
+      "sha256": "e251321e3139792c2d03535964849f73884902be8ca30e0aea5a2267726b8f1e",
+      "bytes": 15273
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-red.log": {
+      "sha256": "b2f99395ddec2cefb474238839d13eedba612404a682b63d7af2a5566f22bfe4",
+      "bytes": 799
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-016-smoke.log": {
+      "sha256": "3174e810d785027c8ff85897d0fbf785324c847159829307c7a5c0fd6531bf75",
+      "bytes": 519
+    }
+  },
+  "observed_cleanup": {
+    "owned_container": "bank-agent-integration-52e3af27a157",
+    "owner_nonce": "52e3af27a1574893ad96760fa0b00da5",
+    "container_absent_at_inspection": true,
+    "owned_directory_absent": true,
+    "other_resources_changed": false
+  },
+  "source_validation_status": "Owned API smoke verified.103 component outcomes pass on5cd947e; current runtime/component bytes unchanged by fixture correction. Full154-check corrected-source run not admitted. No S1/AC promotion.",
+  "test_fixture_correction": {
+    "from": "policy_version=2 (invalid identifier)",
+    "to": "policy_version=policy-v2 (valid new identifier)",
+    "behavior_changed": false,
+    "schema_or_threshold_relaxed": false
+  },
+  "provenance": {
+    "builder": "gpt-6.1-sol single existing owner: code,synthetic fixtures,expected outcomes,checks and receipt. No independent reviewer/annotator contribution.",
+    "database": "actual isolated PostgreSQL17.11 pinned cached image; no download",
+    "model_runs": 0,
+    "benchmark_runs": 0,
+    "official_sources": [
+      "https://docs.docker.com/reference/api/engine/",
+      "https://docs.docker.com/reference/api/engine/version/v1.53/"
+    ],
+    "source_limits": "First-party version-prefix documentation and search excerpts consulted. Fullv1.55 reference retrieval failed; local compatibility is observed by actual smoke. Original page bytes/hash not captured; no claim of full reference review."
+  },
+  "limits": [
+    "No actual model/backend usage,independent security/domain review or human-value result",
+    "Docker CLI root cause remains unknown; no daemon/config/other-job changes",
+    "S2 durable attempts/process-death recovery not implemented; in-process fault hooks do not satisfy it",
+    "Cross-domain public reference components remain exposed; no new official AgentDojo score or banking validation",
+    "No production readiness,universal-security or10/10 claim"
+  ],
+  "next_action": "Through fair admission rerun scripts/postgres_integration.py --all on1f05137 runtime/test bytes. Then close only supported S1 evidence and implement S2 durable dispatch/process recovery from BUILD-PLAN. Existing schedule remains enabled."
+}
