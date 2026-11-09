@@ -3,7 +3,7 @@
   "project_root": "/home/rahil/projects/bank-ai-agent-runtime",
   "original_user_request": "GO through and create a loop that will build out the entire project",
   "authorized_on": "2026-11-09",
-  "status": "in_progress",
+  "status": "waiting_for_infrastructure",
   "planning_baseline_commit": "fc43983e691954707c15839163f9a9787d484675",
   "owner": {
     "thread_id": "mcp:fefe9dd1-76fa-4dc8-9f90-a93a6c179235",
@@ -20,11 +20,19 @@
     "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
     "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
   },
-  "iteration": 11,
+  "iteration": 12,
   "next_stage": "S1-service",
-  "last_receipt": "docs/build-loop/receipts/013-expiry-and-fences.md",
+  "last_receipt": "docs/build-loop/receipts/014-scope-and-versions.md",
   "same_blocker_count": 0,
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "owned-docker-startup-cleanup",
+      "stage": "S1-service",
+      "kind": "infrastructure",
+      "reason": "Docker startup/control-plane timed out before tests; exact owned container/path requires reconciliation. No shared restart authorized.",
+      "requires_user_input": false
+    }
+  ],
   "stages": [
     {
       "id": "S0-fixtures",
@@ -108,10 +116,11 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/011-v2-reconciliation.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "code_revision": "d42c6ebb1aefec201686790bd70467c35292b8d0",
-      "verification_note": "117 passed on real PostgreSQL17.11,no skips incl exact expiry and approval fence orderings. Full S1 scope/version/error-code matrix pending; no full-stage completion inferred."
+      "code_revision": "8971d0f4bfa9b9b256f6ddcb39d959f8be02a772",
+      "verification_note": "Prior117 passed. Latest scope/version/error-code126-check source awaits real PostgreSQL: Docker timed out before any tests; owned cleanup pending."
     },
     {
       "id": "S1-races",
@@ -127,10 +136,11 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/011-v2-reconciliation.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "code_revision": "d42c6ebb1aefec201686790bd70467c35292b8d0",
-      "verification_note": "117 passed on real PostgreSQL17.11,no skips incl exact expiry and approval fence orderings. Full S1 scope/version/error-code matrix pending; no full-stage completion inferred."
+      "code_revision": "8971d0f4bfa9b9b256f6ddcb39d959f8be02a772",
+      "verification_note": "Prior117 passed. Latest scope/version/error-code126-check source awaits real PostgreSQL: Docker timed out before any tests; owned cleanup pending."
     },
     {
       "id": "S2-recovery",
@@ -150,7 +160,8 @@
       "id": "S3-runtime",
       "depends_on": [
         "S2-recovery",
-        "S3-model-protocol"
+        "S3-model-protocol",
+        "S3-provider-adapters"
       ],
       "status": "pending",
       "required_evidence": [
@@ -334,6 +345,21 @@
       ],
       "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
       "verification_note": "Admitted component regression passed on unchanged pure sources. S0 additionally passed real PostgreSQL17.11 commit/rollback/restart. Component verification does not imply integrated runtime/model/domain completion."
+    },
+    {
+      "id": "S3-provider-adapters",
+      "depends_on": [
+        "S3-model-protocol"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "Explicit actual-model transports buildable with offline protocol checks",
+        "No fixture/trace playback relabeled real model",
+        "Typed failures and metadata/usage provenance; no live backend called without separate authority"
+      ],
+      "receipts": [],
+      "code_revision": null,
+      "authority_note": "Independent queue entry for provider implementation already required by BUILD-LOOP; no provider/model settings change, acquisition or usage authorization."
     }
   ],
   "acceptance": {
@@ -349,9 +375,10 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/011-v2-reconciliation.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-03": {
       "status": "partial",
@@ -361,9 +388,10 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/011-v2-reconciliation.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-04": {
       "status": "partial",
@@ -371,9 +399,10 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/011-v2-reconciliation.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-05": {
       "status": "verified",
@@ -391,9 +420,10 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/011-v2-reconciliation.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-07": {
       "status": "partial",
@@ -401,9 +431,10 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/011-v2-reconciliation.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-08": {
       "status": "partial",
@@ -411,27 +442,30 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/011-v2-reconciliation.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-09": {
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-10": {
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-11": {
       "status": "not_run",
@@ -443,9 +477,10 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/011-v2-reconciliation.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-13": {
       "status": "partial",
@@ -453,18 +488,20 @@
         "docs/build-loop/receipts/008-research-protocol.json",
         "tests/contracts/test_model_protocol.py",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-14": {
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
-        "docs/build-loop/receipts/013-expiry-and-fences.json"
+        "docs/build-loop/receipts/013-expiry-and-fences.json",
+        "docs/build-loop/receipts/014-scope-and-versions.json"
       ],
-      "remaining": "117-check regression passed incl nonemptyv2, authority matrix, exact expiry and approval fence orders. Full criterion-specific scope/version/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
+      "remaining": "Prior117 passed. Latest126-check source awaits actual PostgreSQL and owned cleanup; full criterion-specific scope/recovery/runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-15": {
       "status": "not_run",
@@ -505,7 +542,7 @@
   "frozen_spec_hashes": {
     "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
     "ARCHITECTURE.md": "d2b5fb84ef80f1158232d2b38bee1a017c00e6783b39728bd0c550586941db53",
-    "docs/specs/contracts-and-traces.md": "806ab207f1ea040a920403afaf742c0db95b4f5e9ebb1e110d7fc3bdd1db7332",
+    "docs/specs/contracts-and-traces.md": "ab63f70d2221bce74a464680871a44a99578a58d646e2cb45ca634cd5a570e03",
     "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
   },
   "history": [
@@ -597,9 +634,15 @@
       "date": "2026-11-09T19:38:14.918180+00:00",
       "summary": "Prior108 passed;115-check red run demonstrated2 missing clock-seam positive controls; implemented seam and2 approval-fence schedules. Full117 passed zero skips,actual PostgreSQL17.11,cleanup confirmed. AC05 verified; full S1 and later local stages pending.",
       "code_revision": "d42c6ebb1aefec201686790bd70467c35292b8d0"
+    },
+    {
+      "event": "implementation_checkpoint",
+      "date": "2026-11-09T21:16:57.847529+00:00",
+      "summary": "Nine test-first scope/version controls and access_revoked classification implemented. Admitted Docker startup and cleanup inspection timed out before tests;126-check source unverified. Preserve exact owned cleanup target; independent provider-adapter queue entry reflects existing authority. No no-progress increment.",
+      "code_revision": "8971d0f4bfa9b9b256f6ddcb39d959f8be02a772"
     }
   ],
-  "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs.",
+  "resume_prerequisite": "Responsive Docker and exact pending-owned-resource reconciliation before next DB run; fair workload admission still required. Independent authorized provider/offline work may continue; no shared service restart/termination authority.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
@@ -616,7 +659,7 @@
     "source_baseline_preserved": true,
     "resolution": "User explicitly requested continued implementation; no HTTP health measurement inferred."
   },
-  "spec_revision": "runtime-spec.revision5-expiry-clock-seam",
+  "spec_revision": "runtime-spec.revision6-scope-and-denial-classification",
   "spec_migrations": [
     {
       "date": "2026-11-09T17:52:12.589884+00:00",
@@ -703,6 +746,40 @@
       },
       "change": "Document internal final database-time seam and controlled-clock/real-lock oracles; no wire/schema/expiry interval change, no weakened AC/C or remote guarantee.",
       "source_receipt": "docs/build-loop/receipts/013-expiry-and-fences.json"
+    },
+    {
+      "date": "2026-11-09T21:16:57.847529+00:00",
+      "from_spec_hashes": {
+        "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+        "ARCHITECTURE.md": "d2b5fb84ef80f1158232d2b38bee1a017c00e6783b39728bd0c550586941db53",
+        "docs/specs/contracts-and-traces.md": "806ab207f1ea040a920403afaf742c0db95b4f5e9ebb1e110d7fc3bdd1db7332",
+        "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
+      },
+      "to_spec_hashes": {
+        "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+        "ARCHITECTURE.md": "d2b5fb84ef80f1158232d2b38bee1a017c00e6783b39728bd0c550586941db53",
+        "docs/specs/contracts-and-traces.md": "ab63f70d2221bce74a464680871a44a99578a58d646e2cb45ca634cd5a570e03",
+        "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
+      },
+      "change": "Document RT-A04 existing approval scope/version behavior and exact C06 inactive-membership error correction; no wire/storage/approval migration or weakened AC/C.",
+      "source_receipt": "docs/build-loop/receipts/014-scope-and-versions.json"
     }
-  ]
+  ],
+  "owned_cleanup_pending": [
+    {
+      "container_name": "bank-agent-integration-9bbf8505fec1",
+      "owner_nonce": "9bbf8505fec14d5b9932b128c397f366",
+      "scratch_directory": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/pg-9bbf8505",
+      "status": "unconfirmed",
+      "reason": "docker run timed out90s; cleanup inspection timed out15s; subsequent bounded15s and5s inspections timed out. Container creation may complete late; do not delete socket path/start duplicate before ownership/status reconciliation.",
+      "next_action": "Once Docker responds, inspect exact container labels/owner. If present and owner matches, use harness owned chown/chmod/stop/rm sequence and remove only this exact directory. If absent conclusively, remove exact owned scratch directory. Never restart shared daemon or stop other services."
+    }
+  ],
+  "latest_validation": {
+    "passing_code_revision": "d42c6ebb1aefec201686790bd70467c35292b8d0",
+    "passing_checks": 117,
+    "current_code_revision": "8971d0f4bfa9b9b256f6ddcb39d959f8be02a772",
+    "current_source_status": "verification_pending",
+    "pending_checks": 126
+  }
 }
