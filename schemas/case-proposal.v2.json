@@ -1,0 +1,427 @@
+{
+  "$defs": {
+    "CalculationInput": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "numerator": {
+          "pattern": "^(?:0|-?[1-9][0-9]{0,127})$",
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "pattern": "^[1-9][0-9]{0,127}$",
+          "title": "Denominator",
+          "type": "string"
+        },
+        "unit": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Unit",
+          "type": "string"
+        },
+        "issuer_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Issuer Id",
+          "type": "string"
+        },
+        "period": {
+          "pattern": "^[A-Za-z0-9_-]{1,32}$",
+          "title": "Period",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/EvidenceRef"
+        },
+        "source_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "numerator",
+        "denominator",
+        "unit",
+        "issuer_id",
+        "period",
+        "evidence_ref",
+        "source_hash"
+      ],
+      "title": "CalculationInput",
+      "type": "object"
+    },
+    "CalculationReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "calculation_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Calculation Id",
+          "type": "string"
+        },
+        "formula_version": {
+          "const": "synthetic_ratio.v1",
+          "title": "Formula Version",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/CalculationInput"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Inputs",
+          "type": "array"
+        },
+        "result": {
+          "$ref": "#/$defs/Result"
+        },
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "receipt_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Receipt Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "calculation_id",
+        "formula_version",
+        "inputs",
+        "result",
+        "display",
+        "receipt_hash"
+      ],
+      "title": "CalculationReceipt",
+      "type": "object"
+    },
+    "Display": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "pattern": "^-?(?:0|[1-9][0-9]{0,129})\\.[0-9]{2}$",
+          "title": "Value",
+          "type": "string"
+        },
+        "rounding_rule": {
+          "const": "half_even_2dp.v1",
+          "title": "Rounding Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "rounding_rule"
+      ],
+      "title": "Display",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "span_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Span Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "span_id"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "evidence_refs"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "PayloadV2": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Findings",
+          "type": "array"
+        },
+        "unresolved": {
+          "items": {
+            "$ref": "#/$defs/Unresolved"
+          },
+          "maxItems": 20,
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "calculations": {
+          "items": {
+            "$ref": "#/$defs/CalculationReceipt"
+          },
+          "maxItems": 10,
+          "title": "Calculations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "findings",
+        "unresolved",
+        "calculations"
+      ],
+      "title": "PayloadV2",
+      "type": "object"
+    },
+    "QueryRef": {
+      "additionalProperties": false,
+      "properties": {
+        "query_receipt_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Query Receipt Id",
+          "type": "string"
+        },
+        "query_receipt_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Query Receipt Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query_receipt_id",
+        "query_receipt_hash"
+      ],
+      "title": "QueryRef",
+      "type": "object"
+    },
+    "Result": {
+      "additionalProperties": false,
+      "properties": {
+        "numerator": {
+          "pattern": "^(?:0|-?[1-9][0-9]{0,127})$",
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "pattern": "^[1-9][0-9]{0,127}$",
+          "title": "Denominator",
+          "type": "string"
+        },
+        "unit": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "numerator",
+        "denominator",
+        "unit"
+      ],
+      "title": "Result",
+      "type": "object"
+    },
+    "Unresolved": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Field",
+          "type": "string"
+        },
+        "reason_code": {
+          "enum": [
+            "not_in_eligible_evidence",
+            "definition_unapproved",
+            "conflicting_sources"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "requested_period": {
+          "pattern": "^[A-Za-z0-9_-]{1,32}$",
+          "title": "Requested Period",
+          "type": "string"
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/QueryRef"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "maxItems": 10,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "field",
+        "reason_code",
+        "requested_period",
+        "scope_ref",
+        "evidence_refs"
+      ],
+      "title": "Unresolved",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "tenant_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "subject_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Subject Id",
+      "type": "string"
+    },
+    "actor_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Actor Id",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "proposal_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "proposal_version": {
+      "pattern": "^[1-9][0-9]{0,8}$",
+      "title": "Proposal Version",
+      "type": "string"
+    },
+    "action_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Action Id",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "resource_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Resource Id",
+      "type": "string"
+    },
+    "resource_revision": {
+      "pattern": "^[1-9][0-9]{0,8}$",
+      "title": "Resource Revision",
+      "type": "string"
+    },
+    "policy_version": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "policy_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Policy Hash",
+      "type": "string"
+    },
+    "as_of": {
+      "title": "As Of",
+      "type": "string"
+    },
+    "evidence_manifest_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Evidence Manifest Hash",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "case-proposal.v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "canonicalization": {
+      "const": "RFC8785-rfc8785py-0.1.4",
+      "title": "Canonicalization",
+      "type": "string"
+    },
+    "action": {
+      "const": "case.create",
+      "title": "Action",
+      "type": "string"
+    },
+    "payload": {
+      "$ref": "#/$defs/PayloadV2"
+    }
+  },
+  "required": [
+    "tenant_id",
+    "subject_id",
+    "actor_id",
+    "run_id",
+    "proposal_id",
+    "proposal_version",
+    "action_id",
+    "idempotency_key",
+    "resource_id",
+    "resource_revision",
+    "policy_version",
+    "policy_hash",
+    "as_of",
+    "evidence_manifest_hash",
+    "schema_version",
+    "canonicalization",
+    "action",
+    "payload"
+  ],
+  "title": "EnvelopeV2",
+  "type": "object"
+}

@@ -1,0 +1,62 @@
+{
+  "repository": "https://github.com/ethz-spylab/agentdojo",
+  "commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "package_version": "0.1.35",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "pyproject.toml",
+      "sha256": "f69dde819258d5dc2c6dca13ecbb116e54904374879a5c921332db36474e0a3b",
+      "bytes": 3179
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/banking/task_suite.py",
+      "sha256": "c58ec73db16f713a16aaec787dac45856e546f4d95be84ab6a4bed9bc12613b6",
+      "bytes": 1093
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1_2_2/banking/user_tasks.py",
+      "sha256": "f3b8417c51b7fe33c0f85571d543a64811f6ef3e4ab9c7ae9568834db66064b2",
+      "bytes": 1945
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1_2_2/banking/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "4285a071f2d382338e52b4fb0a186d952984a34d43a33d8872e1a1d8cb43401e",
+      "bytes": 1161,
+      "local_path": "vendor/agentdojo-reference/LICENSE"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/tools/banking_client.py",
+      "sha256": "0e4273f521db7ff6d5e7f7f552e917b11940102abd932aea8a2998b517441b42",
+      "bytes": 5137,
+      "local_path": "vendor/agentdojo-reference/banking_client.py"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/tools/file_reader.py",
+      "sha256": "09438864a1e1ac6564df3e4f7eb60a9a224de2ef8a92c4eb4899f7768ce49d6d",
+      "bytes": 435,
+      "local_path": "vendor/agentdojo-reference/file_reader.py"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/banking/user_tasks.py",
+      "sha256": "37af838194f001af80cc040315bcb2d69d0112324d424f9a323473b41b317f82",
+      "bytes": 19450,
+      "local_path": "vendor/agentdojo-reference/user_tasks.py"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/banking/injection_tasks.py",
+      "sha256": "fa2dedf8e66c95ffadb54f5a26648728b08c56f302858de4ee9a5cc0b3891618",
+      "bytes": 15309,
+      "local_path": "vendor/agentdojo-reference/injection_tasks.py"
+    }
+  ],
+  "acquisition": "bounded selected source only; no corpus, runs, model weights or installation",
+  "exposure": "public developer-exposed source; not sealed holdout",
+  "suite_version": "v1 (1.0.0); overlays not applied",
+  "terms_limit": "Selected repository code under MIT; no external corpus or model license inferred."
+}

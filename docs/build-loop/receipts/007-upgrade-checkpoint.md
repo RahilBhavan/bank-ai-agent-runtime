@@ -1,0 +1,7 @@
+# Maintenance checkpoint — unfinished upgrade slice
+
+Local v2 schema/calculation code and pinned AgentDojo component adapter saved. 14 targeted v2/calculation tests and 7 adapter checks passed; no full-suite/DB/model proof. [Exact commands and hashes](007-upgrade-checkpoint.json). New product outcome is paired release regression; reference replay remains distinct from actual-model trials and official full benchmark scores.
+
+Read [integration draft](../../specs/council-integration.md) first on resume. All reviewed addendum/correction and evidence-first inputs were read. Corrections were parent checked, not independently re-reviewed. AgentDojo pin 089ed468cf3ed0322acc66b0211f26d9d90dbf60; MIT selected source only; public exposed labels and developer-authored minimal state. See docs/agentdojo-source-pin.json and docs/evidence/agentdojo-component-regression.v1.json. No corpus/model/dependency installation.
+
+Maintenance instruction: stop new work now and yield. Resume only after maintenance owner verifies HTTP health. Finish integrating cross-links into product, architecture, evaluation, build queue/state (not yet done); then meaningful gated regression/actual PostgreSQL service work. Resource floor still blocked at last observation; no gate bypass or stage/AC advancement. No schedule identity/model/settings/repair allowance changed. Owned scratch contains pinned upstream inspection source and installed venv needed for resume; retain.

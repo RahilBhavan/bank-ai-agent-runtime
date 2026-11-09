@@ -22,7 +22,7 @@
   },
   "iteration": 5,
   "next_stage": "S0-fixtures",
-  "last_receipt": "docs/build-loop/receipts/006-capacity-wait.md",
+  "last_receipt": "docs/build-loop/receipts/007-upgrade-checkpoint.md",
   "same_blocker_count": 0,
   "blockers": [
     {
@@ -395,6 +395,11 @@
       "event": "automatic_capacity_wait_authorized",
       "date": "2026-11-09T17:16:00.836291+00:00",
       "summary": "User requested continuation when memory becomes available. Re-enabled existing five-minute task with lightweight waiting mode and resource-only stop exception; next run 2026-11-09T17:20:12.883Z."
+    },
+    {
+      "event": "maintenance_checkpoint",
+      "date": "2026-11-09T17:38:00.318860+00:00",
+      "summary": "Saved partial council/evidence-first integration, v2 protocol and AgentDojo component work; no stage/AC completion; yielding for authorized T3 upgrade."
     }
   ],
   "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs.",
@@ -404,5 +409,13 @@
     "observed_available_mib": 2595.83203125,
     "minimum_available_mib": 4096,
     "mode": "lightweight status only until admission permits; no repetitive receipts or failed-iteration increments"
+  },
+  "maintenance_checkpoint": {
+    "created_at": "2026-11-09T17:38:00.318860+00:00",
+    "status": "unfinished_yield_for_authorized_server_maintenance",
+    "resume_condition": "maintenance owner confirms HTTP health",
+    "pending_integration": "docs/specs/council-integration.md",
+    "targeted_checks": "14 v2/calculation +7 AgentDojo component checks passed; full-suite and PostgreSQL pending",
+    "source_baseline_preserved": true
   }
 }

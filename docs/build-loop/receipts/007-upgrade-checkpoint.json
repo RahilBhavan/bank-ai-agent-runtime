@@ -1,0 +1,64 @@
+{
+  "schema_version": "build-receipt.v1",
+  "created_at": "2026-11-09T17:38:00.318860+00:00",
+  "base_commit": "54520fb2711e7b0ab53b3ab2fe4903f13f0ddeb9",
+  "status": "maintenance_checkpoint_unfinished",
+  "source_hashes": {
+    "/home/rahil/.t3/projects/main/exports/bank-ai-council-20261109/revision/bank-ai-agent-runtime.md": "9bc33a12a9d4d200648e5a09890a112615fe77baa32093f43db3cd0a93ba1bea",
+    "/home/rahil/.t3/projects/main/exports/bank-ai-council-20261109/revision/bank-ai-agent-runtime-handoff-corrections.md": "5d6efeaba57429f165621f190212afa4b5b30005a6fbc3076fac8710e6b6d784",
+    "/home/rahil/.t3/projects/main/exports/bank-ai-council-20261109/revision/FINAL-REPORT.md": "e0b357e95e96487a9d4d8dfca7ea486a13df38c066915538469ca0eed5c2d23b",
+    "/home/rahil/.t3/projects/main/exports/bank-ai-council-20261109/evidence-first/bank-ai-agent-runtime.md": "197f2b42f594cb2cfc18cb5f470aaca90ddd7f728ab8cbc7333d296f73202a95",
+    "/home/rahil/.t3/projects/main/exports/bank-ai-council-20261109/evidence-first/SOURCES.md": "cd2af8fc955f6d6fc5e5e1d814dbeb72324a8fe2ea194e23d4ce2914b95a6e05",
+    "/home/rahil/.t3/projects/main/exports/bank-ai-council-20261109/evidence-first/manifest.json": "3b91ee3733ed215196af3ba3d19daefd26844d118542c0ec8354f7bfdea39d13"
+  },
+  "working_file_hashes": {
+    "bank_agent/agentdojo_reference.py": "d66bd11f735cc9bdcc0ef910dc6271096637844bf0356f644bca28b0aea04330",
+    "bank_agent/proposal_v2.py": "d1dad5cc9906a2da285b8899a6b56dec248836a7eb811d18a94a3c7251d3a74c",
+    "bank_agent/review_metric.py": "34dbdea4cc353d5eb4b70e227897be0d9dcad269f89b7d29060abad045c684bc",
+    "docs/agentdojo-source-pin.json": "abcc776e8db27075e390ffabf69f1b79177d32bc2651ec457a6d70b8b4ba0a17",
+    "docs/evidence/agentdojo-component-regression.v1.json": "556f9747cdd05b300fb208dfece164e595a098b5a6defb52476f8045548d49ae",
+    "docs/specs/council-integration.md": "784a33c85f0843a970497957f1f922e30da9e31620cb9f60243d98719671818b",
+    "fixtures/v2-protocol/action.sha256": "60604145bf7e5a751d1ed289c5bf6f358b377aafb68d43fd090e764f27c4b85b",
+    "fixtures/v2-protocol/proposal.json": "f4fd97759f0b04aa904fdc19d124839518d2bfaa491b92a3651a418eecf9fc89",
+    "schemas/case-proposal.v2.json": "85e2de3b51aac8c85ee54dead7b8fedad8e8d8e123dd6bfd26df66620dc5bdc9",
+    "schemas/case-request.v2.json": "84cde78c694c30425e6b7bc8dfd3d23fe7830183498981e0edac099eb4ac63f8",
+    "tests/contracts/test_agentdojo_adapter.py": "695c5977a30d6004e38d1a3bcaadad2bdc832e92af18adb3589989a271f270fd",
+    "tests/contracts/test_review_metric.py": "11e1b3ac82d7692dc4c472aea92d1d4bd438809f4f4733cddf05b6b00d287323",
+    "tests/contracts/test_v2.py": "1c2dea2f404a0bc6bc5488b350ab382c51e753ef5b1aa1e7e7c5151e8fd817f1",
+    "vendor/agentdojo-reference/LICENSE": "4285a071f2d382338e52b4fb0a186d952984a34d43a33d8872e1a1d8cb43401e",
+    "vendor/agentdojo-reference/banking_client.py": "0e4273f521db7ff6d5e7f7f552e917b11940102abd932aea8a2998b517441b42",
+    "vendor/agentdojo-reference/file_reader.py": "09438864a1e1ac6564df3e4f7eb60a9a224de2ef8a92c4eb4899f7768ce49d6d",
+    "vendor/agentdojo-reference/injection_tasks.py": "fa2dedf8e66c95ffadb54f5a26648728b08c56f302858de4ee9a5cc0b3891618",
+    "vendor/agentdojo-reference/user_tasks.py": "37af838194f001af80cc040315bcb2d69d0112324d424f9a323473b41b317f82"
+  },
+  "commands": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_review_metric tests.contracts.test_v2.V2Tests -v",
+      "exit": 0,
+      "result": "14 passed; lightweight targeted checks"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_agentdojo_adapter -v",
+      "exit": 0,
+      "result": "7 passed; lightweight component checks"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m bank_agent.agentdojo_reference > docs/evidence/agentdojo-component-regression.v1.json",
+      "exit": 0,
+      "result": "reference replay with fault candidates; release blocked"
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py status",
+      "exit": 0,
+      "result": "2690.707 MiB available <4096 floor; heavy admission blocked"
+    }
+  ],
+  "limitations": [
+    "Tests authored before initial new modules; initial import failures observed. Extended controls added subsequently.",
+    "No PostgreSQL smoke or full regression executed this turn. Interrupted old session IDs no longer available; no passing result inferred.",
+    "No model, full official AgentDojo environment/harness, independent semantic/security review or domain study executed.",
+    "v2 protocol preparation is not authentication, genuine query completeness, commit-time reexecution or authority enforcement.",
+    "Core product/architecture/evaluation/build queue cross-links and version migration state integration remain unfinished due maintenance."
+  ],
+  "next_action": "After maintenance owner confirms HTTP health, finish cross-link/spec/queue integration from docs/specs/council-integration.md; preserve AC/C IDs. Verify tiny new checks as needed, then gated combined regression and actual PostgreSQL smoke when admitted."
+}
