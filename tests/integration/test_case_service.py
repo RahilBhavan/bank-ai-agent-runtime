@@ -337,3 +337,22 @@ class CaseServiceTests(unittest.TestCase):
         with self.assertRaisesRegex(ServiceError,'receipt_scope_mismatch'):
             self.service.propose(self.worker,raw)
         self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_future_fact_existence_is_indistinguishable_from_missing(self):
+        self.seed_review_facts()
+        with self.service.connect() as con:
+            con.execute("SELECT * FROM tenant_security WHERE tenant_id='t-a' FOR UPDATE")
+            con.execute("UPDATE evidence SET available_at='2027-01-01T00:00:00Z' WHERE artifact_id='doc-metric'")
+        self.service.begin_proposal(self.worker)
+        hidden=self.service.calculate_metric(self.worker,b'{"formula_id":"synthetic_ratio.v1","fact_refs":["debt","base"],"period":"FY2025"}')
+        missing=self.service.calculate_metric(self.worker,b'{"formula_id":"synthetic_ratio.v1","fact_refs":["missing1","missing2"],"period":"FY2025"}')
+        self.assertEqual(hidden,missing)
+        self.assertEqual(hidden,{'kind':'unresolved','code':'not_in_eligible_evidence'})
+
+    def test_fact_cannot_reference_another_resource_source(self):
+        import psycopg
+        with self.assertRaises(psycopg.errors.ForeignKeyViolation):
+            with self.service.connect() as con:
+                con.execute("INSERT INTO resource VALUES ('t-a','borrower-other','1','issuer-other')")
+                con.execute("INSERT INTO evidence VALUES ('t-a','other-doc','s1','borrower-other','1',clock_timestamp(),'sha256:placeholder','foreign source',ARRAY['alice'])")
+                con.execute("INSERT INTO review_fact VALUES ('t-a','bad-fact','borrower-acme','issuer-acme','FY2025','debt_amount','1','1','USD','other-doc','s1','sha256:placeholder',true)")

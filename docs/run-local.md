@@ -99,3 +99,5 @@ The service now reserves immutable proposal IDs before issuing context-bound que
 ```
 
 `--all` runs component and database suites with the actual owned PostgreSQL DSN. The runner fails on any skip, zero tests or failure. Migrations now track source hashes, apply new numbered files and refuse changed applied bytes. This is a serialized operator bootstrap; concurrent initial bootstrap and automatically adopting older untracked schemas are not supported. No external deployment/migration is performed. Receipt011 distinguishes checked source from anything still awaiting admission.
+
+The receipt service's self-check additionally found and reproduced two concrete negative cases: a future-fact existence distinction and a missing fact-to-source resource constraint. Eligibility filtering now occurs before fact resolution, and migration003 enforces the resource-qualified source FK. These checks are developer-authored diagnostics, not independent security review or a claim that all side channels are closed.

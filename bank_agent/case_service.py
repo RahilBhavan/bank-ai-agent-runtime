@@ -429,8 +429,9 @@ class CaseService:
                            (context.tenant_id,context.resource_id)).fetchone()['issuer_id']
         rows=con.execute('''SELECT f.*,e.available_at,e.bytes_hash FROM review_fact f
          JOIN evidence e USING (tenant_id,artifact_id,span_id)
-         WHERE f.tenant_id=%s AND f.resource_id=%s AND f.fact_id=ANY(%s)''',
-                         (context.tenant_id,context.resource_id,list(request.fact_refs))).fetchall()
+         WHERE f.tenant_id=%s AND f.resource_id=%s AND f.fact_id=ANY(%s)
+         AND e.available_at<=%s AND %s=ANY(e.allowed_subjects) AND f.issuer_id=%s''',
+                         (context.tenant_id,context.resource_id,list(request.fact_refs),context.as_of,context.subject_id,issuer)).fetchall()
         facts={}
         for row in rows:
             if ((row['artifact_id'],row['span_id']) not in eligible or row['source_hash']!=row['bytes_hash']):
