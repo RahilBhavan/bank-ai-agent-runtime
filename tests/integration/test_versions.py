@@ -20,7 +20,7 @@ class VersionTests(DatabaseFixture):
         old=self.approved()
         with self.service.connect() as con:
             self.service._fence(con,'t-a')
-            con.execute("UPDATE tenant_security SET policy_version='2',epoch=epoch+1 WHERE tenant_id='t-a'")
+            con.execute("UPDATE tenant_security SET policy_version='policy-v2',epoch=epoch+1 WHERE tenant_id='t-a'")
         self.require_fresh_approval(old,'policy_changed')
 
     def test_c07_resource_revision_needs_fresh_proposal_and_approval(self):
