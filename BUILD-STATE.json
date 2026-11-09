@@ -20,16 +20,16 @@
     "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
     "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
   },
-  "iteration": 9,
+  "iteration": 10,
   "next_stage": "S1-service",
-  "last_receipt": "docs/build-loop/receipts/011-v2-reconciliation.md",
+  "last_receipt": "docs/build-loop/receipts/012-approval-revocation.md",
   "same_blocker_count": 0,
   "blockers": [
     {
       "id": "latest-postgres-regression",
       "stage": "S1-service",
       "kind": "resource_admission",
-      "reason": "98-check revision passed;2 added boundary negatives failed as intended. Fixes/migration003 await final100-check run;300-second fair admission timed out.",
+      "reason": "100 checks passed zero skips on0cb486b; new reviewer revocation +8 tests implemented in5fd74ab;108-check regression not admitted.",
       "requires_user_input": false
     }
   ],
@@ -114,10 +114,11 @@
       ],
       "receipts": [
         "docs/build-loop/receipts/010-postgres-service.json",
-        "docs/build-loop/receipts/011-v2-reconciliation.json"
+        "docs/build-loop/receipts/011-v2-reconciliation.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "code_revision": "da35f570cbf153e60867e4efef803c93579a14e3",
-      "verification_note": "98-check revision passed with real DB and no skips. Latest lookup/FK corrections need100-check rerun. Full service matrix still pending; no stage completion inferred."
+      "code_revision": "5fd74ab0553d2f45e866655b1eb196db7e7af9ce",
+      "verification_note": "Baseline100 checks passed real PostgreSQL with zero skips; latest108-check approval revocation/authority matrix pending admission. Full stage not complete."
     },
     {
       "id": "S1-races",
@@ -131,10 +132,11 @@
       ],
       "receipts": [
         "docs/build-loop/receipts/010-postgres-service.json",
-        "docs/build-loop/receipts/011-v2-reconciliation.json"
+        "docs/build-loop/receipts/011-v2-reconciliation.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "code_revision": "da35f570cbf153e60867e4efef803c93579a14e3",
-      "verification_note": "98-check revision passed with real DB and no skips. Latest lookup/FK corrections need100-check rerun. Full service matrix still pending; no stage completion inferred."
+      "code_revision": "5fd74ab0553d2f45e866655b1eb196db7e7af9ce",
+      "verification_note": "Baseline100 checks passed real PostgreSQL with zero skips; latest108-check approval revocation/authority matrix pending admission. Full stage not complete."
     },
     {
       "id": "S2-recovery",
@@ -351,9 +353,10 @@
         "docs/build-loop/receipts/003-contracts.json",
         "tests/contracts/test_proposal.py",
         "docs/build-loop/receipts/010-postgres-service.json",
-        "docs/build-loop/receipts/011-v2-reconciliation.json"
+        "docs/build-loop/receipts/011-v2-reconciliation.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest100-check rerun plus full authority/isolation/semantic matrix; current repairs verification-pending, independent/domain proof absent."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-03": {
       "status": "partial",
@@ -361,62 +364,70 @@
         "docs/build-loop/receipts/003-contracts.json",
         "tests/contracts/test_canonicalization.py",
         "docs/build-loop/receipts/010-postgres-service.json",
-        "docs/build-loop/receipts/011-v2-reconciliation.json"
+        "docs/build-loop/receipts/011-v2-reconciliation.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest100-check rerun plus full authority/isolation/semantic matrix; current repairs verification-pending, independent/domain proof absent."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-04": {
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/010-postgres-service.json",
-        "docs/build-loop/receipts/011-v2-reconciliation.json"
+        "docs/build-loop/receipts/011-v2-reconciliation.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest100-check rerun plus full authority/isolation/semantic matrix; current repairs verification-pending, independent/domain proof absent."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-05": {
       "status": "partial",
       "evidence": [
-        "docs/build-loop/receipts/010-postgres-service.json"
+        "docs/build-loop/receipts/010-postgres-service.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-06": {
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/010-postgres-service.json",
-        "docs/build-loop/receipts/011-v2-reconciliation.json"
+        "docs/build-loop/receipts/011-v2-reconciliation.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest100-check rerun plus full authority/isolation/semantic matrix; current repairs verification-pending, independent/domain proof absent."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-07": {
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/010-postgres-service.json",
-        "docs/build-loop/receipts/011-v2-reconciliation.json"
+        "docs/build-loop/receipts/011-v2-reconciliation.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest100-check rerun plus full authority/isolation/semantic matrix; current repairs verification-pending, independent/domain proof absent."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-08": {
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/010-postgres-service.json",
-        "docs/build-loop/receipts/011-v2-reconciliation.json"
+        "docs/build-loop/receipts/011-v2-reconciliation.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest100-check rerun plus full authority/isolation/semantic matrix; current repairs verification-pending, independent/domain proof absent."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-09": {
       "status": "partial",
       "evidence": [
-        "docs/build-loop/receipts/010-postgres-service.json"
+        "docs/build-loop/receipts/010-postgres-service.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-10": {
       "status": "partial",
       "evidence": [
-        "docs/build-loop/receipts/010-postgres-service.json"
+        "docs/build-loop/receipts/010-postgres-service.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-11": {
       "status": "not_run",
@@ -426,24 +437,27 @@
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/010-postgres-service.json",
-        "docs/build-loop/receipts/011-v2-reconciliation.json"
+        "docs/build-loop/receipts/011-v2-reconciliation.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest100-check rerun plus full authority/isolation/semantic matrix; current repairs verification-pending, independent/domain proof absent."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-13": {
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/008-research-protocol.json",
-        "tests/contracts/test_model_protocol.py"
+        "tests/contracts/test_model_protocol.py",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Full regression, persistent service integration, actual adapter/provider failure and no committed effects observers."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-14": {
       "status": "partial",
       "evidence": [
-        "docs/build-loop/receipts/010-postgres-service.json"
+        "docs/build-loop/receipts/010-postgres-service.json",
+        "docs/build-loop/receipts/012-approval-revocation.json"
       ],
-      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
+      "remaining": "Baseline100 regression passed incl nonemptyv2 and two isolation negatives; latest108-check revision awaits admission. Full criterion-specific authority/expiry/isolation, durable process recovery, runtime/evaluation and independent/domain gates remain as applicable."
     },
     "AC-15": {
       "status": "not_run",
@@ -484,7 +498,7 @@
   "frozen_spec_hashes": {
     "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
     "ARCHITECTURE.md": "b31e1c043befa19ac006ec0e130fe49d30fea1aaef19648e5f8308a911a95a07",
-    "docs/specs/contracts-and-traces.md": "ab6a2d811c443a02e53d2488d08f4845253ff75cb3fb4a72eb8654d6af002b06",
+    "docs/specs/contracts-and-traces.md": "8c893fff80b3df7e633d3dba8508889dacef2f83f5edc0756aa177dd2ecdf180",
     "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
   },
   "history": [
@@ -564,13 +578,19 @@
       "date": "2026-11-09T18:49:39.689563+00:00",
       "summary": "Added same-DB v2 receipt reconciliation;98 tests passed no skips. Reproduced2 boundary defects with failing100-test run; repairs and migration003 implemented but final100 rerun not admitted. Preserved all proof/resource gates.",
       "code_revision": "da35f570cbf153e60867e4efef803c93579a14e3"
+    },
+    {
+      "event": "implementation_checkpoint",
+      "date": "2026-11-09T19:14:43.629245+00:00",
+      "summary": "100-check PostgreSQL regression passed zero skips; two prior fixes exercised. Added reviewer revocation and8 authority checks;108-check run not admitted. Existing task kept enabled for resource wait.",
+      "code_revision": "5fd74ab0553d2f45e866655b1eb196db7e7af9ce"
     }
   ],
   "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
-    "observed_available_mib": 2942.77734375,
+    "observed_available_mib": 3083.42578125,
     "minimum_available_mib": 4096,
     "mode": "lightweight status only until admission permits; no repetitive receipts or failed-iteration increments"
   },
@@ -583,7 +603,7 @@
     "source_baseline_preserved": true,
     "resolution": "User explicitly requested continued implementation; no HTTP health measurement inferred."
   },
-  "spec_revision": "runtime-spec.revision3-scoped-receipts",
+  "spec_revision": "runtime-spec.revision4-approval-revocation",
   "spec_migrations": [
     {
       "date": "2026-11-09T17:52:12.589884+00:00",
@@ -636,6 +656,23 @@
       },
       "change": "Explicit scoped service RPCs and numbered002/003 storage migrations; full manifest now binds fact metadata. Pending older manifests invalidate safely, not rewritten/reapproved. No AC/C thresholds weakened.",
       "source_receipt": "docs/build-loop/receipts/011-v2-reconciliation.json"
+    },
+    {
+      "date": "2026-11-09T19:14:43.629245+00:00",
+      "from_spec_hashes": {
+        "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+        "ARCHITECTURE.md": "b31e1c043befa19ac006ec0e130fe49d30fea1aaef19648e5f8308a911a95a07",
+        "docs/specs/contracts-and-traces.md": "ab6a2d811c443a02e53d2488d08f4845253ff75cb3fb4a72eb8654d6af002b06",
+        "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
+      },
+      "to_spec_hashes": {
+        "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+        "ARCHITECTURE.md": "b31e1c043befa19ac006ec0e130fe49d30fea1aaef19648e5f8308a911a95a07",
+        "docs/specs/contracts-and-traces.md": "8c893fff80b3df7e633d3dba8508889dacef2f83f5edc0756aa177dd2ecdf180",
+        "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
+      },
+      "change": "Add RT-A02 exact reviewer revocation contract using existing approval/fence state; preserve v1/v2 hashes, all AC/C thresholds and remote limits. No schema migration.",
+      "source_receipt": "docs/build-loop/receipts/012-approval-revocation.json"
     }
   ]
 }
