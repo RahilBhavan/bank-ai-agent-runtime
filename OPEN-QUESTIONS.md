@@ -2,7 +2,7 @@
 
 2026-11-09. These do not block completing the planning packet. Draft recommendations are not approval; no timer, deadline or budget is assumed. See [product](docs/specs/product.md) for the three overarching assumed decisions.
 
-**Q1 — scope and next build, Rahil.** Confirm standalone platform-engineering flagship and authorize the bounded S1 implementation separately. Planning was authorized; application work was explicitly excluded. Optional sibling integration can remain deferred. Status: pending, blocks build.
+**Q1 — scope and next build, Rahil.** Confirm standalone platform-engineering flagship and authorize the bounded S1 implementation separately. Planning was authorized; application work was explicitly excluded. Optional sibling integration can remain deferred. Status: resolved for local implementation by Rahil’s subsequent “create a loop that will build out the entire project” instruction on 2026-11-09. S0–S4 and a fixture-only S5 adapter may proceed; production identity/deployment and paid provider usage retain separate gates. See BUILD-LOOP.md.
 
 **Q2 — actual identity and permission owner, Rahil + future security owner.** Which identity provider, reviewer separation and service credential scheme would a real deployment use? Which person may change policy/revoke authority? Synthetic fixtures are fully specified; real identity integration is BLOCKED until selected and authorized. No real accounts or header-trust default is inferred.
 

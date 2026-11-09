@@ -2,7 +2,7 @@
 
 **One sentence:** An enterprise AI engineer can demonstrate an authorized model-generated credit-review case save with inspectable failure evidence.
 
-Owner: Rahil, proposed portfolio owner. Date: 2026-11-09. Status: **DRAFT; human sign-off and build authorization pending**. Thick brief: the supplied workflow, boundaries and evaluation requirements are sufficient for drafting; no customer interview occurred. Vocabulary: [glossary](../../GLOSSARY.md).
+Owner: Rahil, proposed portfolio owner. Date: 2026-11-09. Status: **DRAFT design; local build loop authorized 2026-11-09, independent/domain sign-off pending**. Thick brief: the supplied workflow, boundaries and evaluation requirements are sufficient for drafting; no customer interview occurred. Vocabulary: [glossary](../../GLOSSARY.md).
 
 ## Person, trigger and current alternative
 
@@ -55,4 +55,4 @@ All checks below are **future test specifications**, not present files or passin
 
 Initial workload proposal: 12 synthetic borrower documents, 4 subjects, 2 tenants, 4 parallel runs. Larger scale is unmeasured; scale experiments must not weaken transaction semantics. The larger benchmark in the evaluation plan is a separate test workload. Remove optional UI, live imports and framework adapters before cutting any acceptance criterion. No time estimates or accepted deadline exist.
 
-Change log: 2026-11-09 — initial complete planning draft, 16 criteria; dependency sequence rather than duration estimates. No scope was approved for implementation. Sign-off: Rahil pending; security practitioner pending; credit-domain reviewer pending. A checked draft does not satisfy the product-manager skill's user-agreement condition.
+Change log: 2026-11-09 — initial complete planning draft, 16 criteria; dependency sequence rather than duration estimates. Subsequent instruction on 2026-11-09 authorizes the local build loop defined in BUILD-LOOP.md; the earlier planning-only stop no longer applies. It does not approve real identity, paid provider usage or deployment. Sign-off: local implementation authorized by Rahil; detailed product/domain decisions, security practitioner review and credit-domain review remain pending. Proposed acceptance criteria are preserved unchanged.

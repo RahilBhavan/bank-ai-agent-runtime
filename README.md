@@ -1,6 +1,8 @@
 # Bank AI — Agent Execution & Evaluation
 
-**Completed draft planning packet · 2026-11-09 · not user-approved or implemented.**
+**Build loop authorized · 2026-11-09 · implementation not yet started.**
+
+Rahil requested a loop to build the project after the planning handoff. [BUILD-LOOP.md](BUILD-LOOP.md) governs current execution; [BUILD-STATE.json](BUILD-STATE.json) records resumable progress and actual checks. The documents below remain the design baseline; domain/security approval is not implied by build authorization.
 
 An enterprise AI engineer can demonstrate a model researching a company and saving an explicitly approved internal credit-review case in a synthetic service. The trigger is a request to prepare a review after a new company document arrives. The outcome is one authorized, evidence-linked case, or a specific denial/uncertain outcome that can be investigated. The persona and workflow demand are hypotheses, not customer interviews.
 
@@ -21,4 +23,4 @@ The flagship is standalone. A versioned evidence import may later connect the [c
 
 Primary public sources were read on November 9, 2026. Three existing repositories were inspected read-only at pinned commits, including selected live source via GitHub API. No repository was run. Proposed tests, benchmark sizes and release thresholds below are specifications, not experiment results. Self-checks cover packet consistency and links; security, domain and independent reviews remain pending.
 
-The next action is a human scope review, followed by separate build authorization for **S1: deterministic proposal → approval → single committed case**, as specified in [BUILD-PLAN.md](BUILD-PLAN.md). No deadline or effort budget was supplied. Milestones follow dependencies and evidence, not a compressed schedule. No packages, scaffold, model calls, deployment, external issues, messages or automation were created by this planning assignment.
+The next scheduled iteration starts S0 and advances the dependency-ordered implementation. No deadline or effort budget was supplied. The earlier planning-only stop is superseded by the new local build-loop instruction; paid provider usage, production identity/deployment and external actions keep their separate gates. [Setup receipt](docs/build-loop/setup-receipt.md) records the active schedule and checks. Planning-era integrity evidence remains at the baseline commit recorded in state.

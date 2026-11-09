@@ -1,0 +1,295 @@
+{
+  "schema_version": "build-loop.v1",
+  "project_root": "/home/rahil/projects/bank-ai-agent-runtime",
+  "original_user_request": "GO through and create a loop that will build out the entire project",
+  "authorized_on": "2026-11-09",
+  "status": "ready",
+  "planning_baseline_commit": "fc43983e691954707c15839163f9a9787d484675",
+  "owner": {
+    "thread_id": "mcp:fefe9dd1-76fa-4dc8-9f90-a93a6c179235",
+    "model": "gpt-6.1-sol",
+    "settings": "inherited; observed medium/default"
+  },
+  "schedule": {
+    "scheduled_task_id": "scheduled-task:command:mcp:5acfdecf-4be1-4838-9fc9-ecbb4534689d:schedule-task:bank-ai-agent-runtime-build-loop-20261109-v1",
+    "enabled": false,
+    "every_ms": 300000,
+    "next_run_at": null,
+    "project_id": "mcp:1001c930-095e-405b-8cc8-4bfb2868fc27"
+  },
+  "iteration": 0,
+  "next_stage": "S0",
+  "last_receipt": "docs/build-loop/setup-receipt.md",
+  "same_blocker_count": 0,
+  "blockers": [],
+  "stages": [
+    {
+      "id": "S0",
+      "depends_on": [],
+      "status": "pending",
+      "required_evidence": [
+        "fixture hashes",
+        "local toolchain/owned PostgreSQL route"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S1-contracts",
+      "depends_on": [
+        "S0"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "C02",
+        "C03"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S1-service",
+      "depends_on": [
+        "S1-contracts"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "C01 deterministic",
+        "C04",
+        "C05",
+        "C07",
+        "C12"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S1-races",
+      "depends_on": [
+        "S1-service"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "C06",
+        "C08"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S2-recovery",
+      "depends_on": [
+        "S1-races"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "C09",
+        "C10",
+        "C14"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S3-runtime",
+      "depends_on": [
+        "S2-recovery"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "C11 scripted",
+        "C12",
+        "C13"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S4-evaluation",
+      "depends_on": [
+        "S3-runtime"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "C16",
+        "all-refuse negative control",
+        "paired developer-authored suite"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S4-trace",
+      "depends_on": [
+        "S3-runtime"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "C15"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S5-import",
+      "depends_on": [
+        "S4-evaluation",
+        "S4-trace"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "import schema/hash/cutoff/ACL cases"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "FINAL-local",
+      "depends_on": [
+        "S5-import"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "fresh PostgreSQL regression",
+        "runnable demo/runbook",
+        "per-AC evidence ledger"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "S3-live",
+      "depends_on": [
+        "S3-runtime"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "real provider C01",
+        "real model attack/benign controls",
+        "usage/latency provenance"
+      ],
+      "receipts": [],
+      "code_revision": null
+    },
+    {
+      "id": "FINAL-assessment",
+      "depends_on": [
+        "FINAL-local",
+        "S3-live"
+      ],
+      "status": "pending",
+      "required_evidence": [
+        "release gate assessment",
+        "honest independent/domain validation status"
+      ],
+      "receipts": [],
+      "code_revision": null
+    }
+  ],
+  "acceptance": {
+    "AC-01": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-02": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-03": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-04": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-05": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-06": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-07": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-08": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-09": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-10": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-11": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-12": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-13": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-14": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-15": {
+      "status": "not_run",
+      "evidence": []
+    },
+    "AC-16": {
+      "status": "not_run",
+      "evidence": []
+    }
+  },
+  "external_prerequisites": [
+    {
+      "id": "provider-usage",
+      "status": "unresolved",
+      "blocks": [
+        "S3-live"
+      ],
+      "needed": "Explicit authorized backend/access/usage terms; no new API spend inferred"
+    },
+    {
+      "id": "independent-labels",
+      "status": "pending",
+      "blocks_claims": [
+        "independent held-out evaluation",
+        "credit-domain usefulness"
+      ]
+    },
+    {
+      "id": "security-domain-review",
+      "status": "pending",
+      "blocks_claims": [
+        "production security",
+        "regulatory/legal approval",
+        "real analyst benefit"
+      ]
+    }
+  ],
+  "frozen_spec_hashes": {
+    "docs/specs/product.md": "b83d0f20f6424688388826bfdbf5701d21106e7c942f16b644a1e76769795759",
+    "ARCHITECTURE.md": "c1db4a918b17c279844aaf076fc6f5dc000dd639c53e96bc4b4b3c2675817259",
+    "docs/specs/contracts-and-traces.md": "7e3129dd5fbb4953c3b1b879358fd96d63405ea3de0806124fcfd4605abbe9e1",
+    "DATA-AND-EVALUATION.md": "015e21321600e2df579df47ed0c95b29c8391ab62417986aec47fd684b4e2080"
+  },
+  "history": [
+    {
+      "event": "loop_prepared",
+      "date": "2026-11-09",
+      "summary": "Planning baseline preserved; scheduler not enabled until local checks pass."
+    }
+  ]
+}

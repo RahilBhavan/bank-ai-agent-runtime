@@ -1,6 +1,6 @@
 # Dependency-ordered implementation plan
 
-Draft only, 2026-11-09. No scaffold, installs or build task was executed. There is **no deadline or build-time constraint**. Sequence follows risks and interface dependencies; no effort estimate is represented as an accepted budget. [Product](docs/specs/product.md) fixes the intended behavior; [evaluation](DATA-AND-EVALUATION.md) fixes measurement requirements.
+Planning baseline 2026-11-09; subsequent user instruction authorizes the local implementation loop in [BUILD-LOOP.md](BUILD-LOOP.md). No application build has run at loop setup. The historical S1-only stop below is superseded by the current loop authority. There is **no deadline or build-time constraint**. Sequence follows risks and interface dependencies; no effort estimate is represented as an accepted budget. [Product](docs/specs/product.md) fixes the intended behavior; [evaluation](DATA-AND-EVALUATION.md) fixes measurement requirements.
 
 ## Essential flagship
 
@@ -34,4 +34,4 @@ Deliverables: schema-derived request/response models; strict canonicalization; i
 
 Acceptance: valid deterministic case persists exactly once across 20 deliveries; changed content, cross-run/tenant approval, expiry, stale policy/resource and prior revocation cannot create a case. Same committed retry resolves original case under current read permission. Case/action/consumption/journal rows commit together. Tests run against actual isolated PostgreSQL, not an in-memory imitation of locking. Human-readable review content equals canonical saved content.
 
-Stop after those checks and scoped code review. Do not start model integration, production identity, research extensions or a delivery workflow without their authorization. This task description is a handoff; it has not been launched.
+Under the current local build-loop authorization, continue from S1 through the dependency-ready local stages in BUILD-LOOP.md after those checks and scoped self-review. Provider adapters/offline model tests may proceed; actual paid provider usage, production identity/deployment, optional research extensions and external delivery remain separately gated. This task description is a handoff; no application implementation had begun at loop setup.

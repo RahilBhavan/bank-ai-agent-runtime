@@ -1,4 +1,6 @@
-# Planning review and integrity receipt
+# Planning review and integrity receipt — historical baseline
+
+Historical planning-only receipt at commit `fc43983e691954707c15839163f9a9787d484675` (use the full baseline commit in BUILD-STATE.json); later user authority and current orchestration checks are in [BUILD-LOOP.md](BUILD-LOOP.md) and [setup receipt](docs/build-loop/setup-receipt.md). Hashes and “not a Git repository” findings below describe the original planning snapshot, not the subsequently initialized/updated build workspace.
 
 Completed draft, 2026-11-09. Reviewer: the planning owner, gpt-6.1-sol with inherited settings. **This is a self-check, not independent review, security certification, product sign-off or domain-practitioner validation.** No research delegation or additional top-level thread was created.
 

@@ -1,0 +1,20 @@
+# Local environments, credentials and runtime data
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.build-loop/
+.runtime/
+*.sqlite*
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
