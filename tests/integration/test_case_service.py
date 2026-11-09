@@ -45,7 +45,7 @@ class CaseServiceTests(DatabaseFixture):
     def test_c06_revocation_before_execution(self):
         proposal=self.approved()
         self.service.revoke_subject('t-a','alice')
-        with self.assertRaisesRegex(ServiceError,'access_denied'):
+        with self.assertRaisesRegex(ServiceError,'^access_revoked$'):
             self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
         self.assertEqual(self.service.observe_counts()['cases'],0)
 
@@ -143,7 +143,7 @@ class CaseServiceTests(DatabaseFixture):
                     time.sleep(0.01)
                 self.assertTrue(blocked,'must observe the real database lock wait')
                 authority.commit()
-                with self.assertRaisesRegex(ServiceError,'access_denied'):future.result(timeout=10)
+                with self.assertRaisesRegex(ServiceError,'^access_revoked$'):future.result(timeout=10)
         self.assertEqual(self.service.observe_counts()['cases'],0)
         with self.service.connect() as con:
             con.execute("SELECT * FROM tenant_security WHERE tenant_id='t-a' FOR UPDATE")
@@ -379,7 +379,7 @@ class CaseServiceTests(DatabaseFixture):
     def test_c07_reviewer_membership_rechecked(self):
         proposal=self.approved()
         self.service.revoke_subject('t-a','rita')
-        with self.assertRaisesRegex(ServiceError,'access_denied'):
+        with self.assertRaisesRegex(ServiceError,'^access_revoked$'):
             self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
         self.assertEqual(self.service.observe_counts()['cases'],0)
 

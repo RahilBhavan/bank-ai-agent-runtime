@@ -126,10 +126,13 @@ class CaseService:
 
     @staticmethod
     def _permit(con, tenant, subject, resource, action, *, role=None):
-        row=con.execute('''SELECT m.role FROM membership m JOIN permission p
-          USING (tenant_id,subject_id) WHERE m.tenant_id=%s AND m.subject_id=%s
-          AND m.active AND p.resource_id=%s AND p.action=%s''',(tenant,subject,resource,action)).fetchone()
-        if row is None or (role is not None and row['role']!=role): raise ServiceError('access_denied')
+        row=con.execute('''SELECT m.role,m.active,p.action FROM membership m LEFT JOIN permission p
+          ON p.tenant_id=m.tenant_id AND p.subject_id=m.subject_id
+          AND p.resource_id=%s AND p.action=%s
+          WHERE m.tenant_id=%s AND m.subject_id=%s''',(resource,action,tenant,subject)).fetchone()
+        if row is not None and not row['active']:raise ServiceError('access_revoked')
+        if row is None or row['action'] is None or (role is not None and row['role']!=role):
+            raise ServiceError('access_denied')
 
     @staticmethod
     def _run(con, worker):

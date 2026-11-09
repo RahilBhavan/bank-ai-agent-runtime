@@ -10,6 +10,12 @@ from .support import DatabaseFixture
 
 
 class ApprovalOrderTests(DatabaseFixture):
+    def test_c06_inactive_membership_uses_contract_revocation_code(self):
+        proposal=self.approved();self.service.revoke_subject('t-a','alice')
+        with self.assertRaisesRegex(ServiceError,'^access_revoked$'):
+            self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.observe_counts()['cases'],0)
+
     def assert_lock_wait(self):
         deadline=time.monotonic()+3
         while time.monotonic()<deadline:
