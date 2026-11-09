@@ -1,6 +1,6 @@
 # Bank AI — Agent Execution & Evaluation
 
-**Waiting for shared memory · automatic continuation enabled · 2026-11-09.**
+**Local implementation in progress · automatic continuation enabled · 2026-11-09.**
 
 Rahil requested a loop to build the project after the planning handoff. [BUILD-LOOP.md](BUILD-LOOP.md) governs current execution; [BUILD-STATE.json](BUILD-STATE.json) records resumable progress and actual checks. The documents below remain the design baseline; domain/security approval is not implied by build authorization.
 
@@ -21,9 +21,9 @@ The flagship is standalone. A versioned evidence import may later connect the [c
 
 ## Evidence and next action
 
-Primary public sources were read on November 9, 2026. Three existing repositories were inspected read-only at pinned commits, including selected live source via GitHub API. No repository was run. Proposed tests, benchmark sizes and release thresholds below are specifications, not experiment results. Self-checks cover packet consistency and links; security, domain and independent reviews remain pending.
+Planning sources and three pinned read-only repository inspections are recorded in [research](RESEARCH.md). Proposed benchmark sizes and release thresholds remain specifications. Current implementation behavior is recorded in build-loop receipts; independent security/domain review, real-model experiments and human-value proof remain pending.
 
-The fixture foundation and immutable typed proposal contracts are implemented. Sixteen targeted contract tests passed; the combined regression and database smoke await shared capacity. The earlier nine-test fixture result predates a shared parser extraction and must be reverified at the current revision. See the [local runbook](docs/run-local.md) and [latest receipt](docs/build-loop/receipts/006-capacity-wait.md). Both pending checks again timed out before admission in the requested iteration 5 resume. Rahil subsequently requested automatic continuation when memory becomes available. The existing task now performs lightweight capacity checks every five minutes and resumes gated work when admission permits; database-backed service work still requires both checks to pass. No deadline or effort budget was supplied. The earlier planning-only stop is superseded by the new local build-loop instruction; paid provider usage, production identity/deployment and external actions keep their separate gates. [Setup receipt](docs/build-loop/setup-receipt.md) records the active schedule and checks. Planning-era integrity evidence remains at the baseline commit recorded in state.
+The latest component regression passed92 checks, zero skips, including the [explicit HTTP adapter profile](docs/specs/provider-adapter.md) and synthetic loopback network controls. These are protocol fixtures, not model runs. The last actual PostgreSQL regression passed117 checks on an earlier source; the current143-check tree still needs database verification. The interrupted owned scratch cleanup was reconciled through the responding local Docker API; the Docker CLI still times out. Next: restore the owned PostgreSQL harness through that local API under the same image/resource/admission limits, then finish S1 and durable recovery. See the [runbook](docs/run-local.md), [latest receipt](docs/build-loop/receipts/015-provider-component.md) and [state](BUILD-STATE.json). The existing task retains its lightweight memory-wait policy. No deadline/effort budget, paid backend usage, production identity/deployment or external-action authority is inferred. Historical receipts remain unchanged.
 
 ## Current build and evidence upgrade
 

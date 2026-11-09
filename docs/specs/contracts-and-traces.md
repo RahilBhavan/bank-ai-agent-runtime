@@ -178,7 +178,7 @@ Evidence manifest:
 
 Executable component checks: tests/contracts/test_v2.py, test_review_metric.py and test_model_protocol.py. The golden v2 protocol fixture combines fabricated smoke inputs solely to check serialization; it is not a genuine borrower research case or domain label. Bounds and typed outcomes are specified in the revision. Query completeness, receipt source reconciliation, approval revocation, retry and race oracles remain service integration obligations (C03–C10/C14), not passed by a hash example.
 
-Bounded research runner events are `tool_calls` (1–4 closed calls) or `final` text. Each call has exactly name/arguments_json; arguments must parse as bounded unambiguous JSON objects. At most 8 turns; `propose_case` must be alone in its turn. A final response without a proposal is research_ended_without_proposal; prepared proposals still require separate human/service approval and commit. The scripted adapter's metadata cannot be supplied by model event JSON. Actual local/hosted transports are not yet implemented.
+Bounded research runner events are `tool_calls` (1–4 closed calls) or `final` text. Each call has exactly name/arguments_json; arguments must parse as bounded unambiguous JSON objects. At most 8 turns; `propose_case` must be alone in its turn. A final response without a proposal is research_ended_without_proposal; prepared proposals still require separate human/service approval and commit. The scripted adapter's metadata cannot be supplied by model event JSON. RT-M02 below implements an explicit HTTP transport profile; full persistent runtime integration, current vendor compatibility and actual backend experiments remain pending.
 
 ### RT-I01 implemented passive import component
 
