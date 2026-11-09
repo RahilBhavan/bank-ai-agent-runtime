@@ -20,23 +20,16 @@
     "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
     "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
   },
-  "iteration": 7,
-  "next_stage": "S0-fixtures",
-  "last_receipt": "docs/build-loop/receipts/009-passive-import.md",
+  "iteration": 8,
+  "next_stage": "S1-service",
+  "last_receipt": "docs/build-loop/receipts/010-postgres-service.md",
   "same_blocker_count": 0,
   "blockers": [
     {
-      "id": "host-capacity",
-      "stage": "S0",
+      "id": "latest-postgres-regression",
+      "stage": "S1-service",
       "kind": "resource_admission",
-      "reason": "Real PostgreSQL smoke not admitted; S1-service retains this dependency.",
-      "requires_user_input": false
-    },
-    {
-      "id": "combined-regression",
-      "stage": "S0-fixtures",
-      "kind": "resource_admission",
-      "reason": "Combined 68 authored tests await shared admission; latest gate returned exit 75 before test/DB launch. Targeted import checks are separate component evidence.",
+      "reason": "Latest15-check DB suite not admitted after successful prior13-check tree; shared memory belowfloor again.",
       "requires_user_input": false
     }
   ],
@@ -44,7 +37,7 @@
     {
       "id": "S0-fixtures",
       "depends_on": [],
-      "status": "in_progress",
+      "status": "verified",
       "required_evidence": [
         "frozen fixture hashes",
         "9 passing boundary tests",
@@ -54,17 +47,18 @@
         "docs/build-loop/receipts/002-s0.md",
         "docs/build-loop/receipts/002-s0.json",
         "docs/build-loop/receipts/003-contracts.md",
-        "docs/build-loop/receipts/003-contracts.json"
+        "docs/build-loop/receipts/003-contracts.json",
+        "docs/build-loop/receipts/010-postgres-service.json"
       ],
-      "code_revision": "85bdf828806305f1eff5005466eccbb6ec1fa366",
-      "verification_note": "Targeted contract checks pass; combined regression pending shared capacity."
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
+      "verification_note": "Admitted component regression passed on unchanged pure sources. S0 additionally passed real PostgreSQL17.11 commit/rollback/restart. Component verification does not imply integrated runtime/model/domain completion."
     },
     {
       "id": "S0",
       "depends_on": [
         "S0-fixtures"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "required_evidence": [
         "fixture hashes",
         "local toolchain/owned PostgreSQL route"
@@ -73,32 +67,35 @@
         "docs/build-loop/receipts/001-s0.md",
         "docs/build-loop/receipts/001-s0.json",
         "docs/build-loop/receipts/002-s0.md",
-        "docs/build-loop/receipts/002-s0.json"
+        "docs/build-loop/receipts/002-s0.json",
+        "docs/build-loop/receipts/010-postgres-service.json"
       ],
-      "code_revision": "dc22fac699970146512ee7226c53320f4b623faa",
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
       "verified_components": {
         "frozen_fixture_integrity": "passed",
         "unit_tests": "9 passed under gate",
         "isolated_python_environment": "created and interpreter verified",
-        "postgres_smoke": "not_run; admission blocked"
-      }
+        "postgres_smoke": "passed PostgreSQL17.11 commit/rollback/restart, owned cleanup confirmed"
+      },
+      "verification_note": "Admitted component regression passed on unchanged pure sources. S0 additionally passed real PostgreSQL17.11 commit/rollback/restart. Component verification does not imply integrated runtime/model/domain completion."
     },
     {
       "id": "S1-contracts",
       "depends_on": [
         "S0-fixtures"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "required_evidence": [
         "C02",
         "C03"
       ],
       "receipts": [
         "docs/build-loop/receipts/003-contracts.md",
-        "docs/build-loop/receipts/003-contracts.json"
+        "docs/build-loop/receipts/003-contracts.json",
+        "docs/build-loop/receipts/010-postgres-service.json"
       ],
-      "code_revision": "85bdf828806305f1eff5005466eccbb6ec1fa366",
-      "verification_note": "Targeted contract checks pass; combined regression pending shared capacity."
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
+      "verification_note": "Admitted component regression passed on unchanged pure sources. S0 additionally passed real PostgreSQL17.11 commit/rollback/restart. Component verification does not imply integrated runtime/model/domain completion."
     },
     {
       "id": "S1-service",
@@ -107,7 +104,7 @@
         "S0",
         "S1-v2-contracts"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "required_evidence": [
         "C01 deterministic",
         "C04",
@@ -115,21 +112,27 @@
         "C07",
         "C12"
       ],
-      "receipts": [],
-      "code_revision": null
+      "receipts": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
+      "verification_note": "13 real DB checks passed on prior source; latest conflict-response change plus2 new edge checks await admitted15-check rerun. Full v2 reconciliation/authority/error coverage pending."
     },
     {
       "id": "S1-races",
       "depends_on": [
         "S1-service"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "required_evidence": [
         "C06",
         "C08"
       ],
-      "receipts": [],
-      "code_revision": null
+      "receipts": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
+      "verification_note": "13 real DB checks passed on prior source; latest conflict-response change plus2 new edge checks await admitted15-check rerun. Full v2 reconciliation/authority/error coverage pending."
     },
     {
       "id": "S2-recovery",
@@ -250,7 +253,7 @@
       "depends_on": [
         "S0-fixtures"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "required_evidence": [
         "RT-V01",
         "RT-V02",
@@ -258,32 +261,34 @@
         "combined regression"
       ],
       "receipts": [
-        "docs/build-loop/receipts/007-upgrade-checkpoint.json"
+        "docs/build-loop/receipts/007-upgrade-checkpoint.json",
+        "docs/build-loop/receipts/010-postgres-service.json"
       ],
-      "code_revision": "55ed491",
-      "verification_note": "14 targeted component checks passed previously; combined regression and service reconciliation pending."
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
+      "verification_note": "Admitted component regression passed on unchanged pure sources. S0 additionally passed real PostgreSQL17.11 commit/rollback/restart. Component verification does not imply integrated runtime/model/domain completion."
     },
     {
       "id": "S3-model-protocol",
       "depends_on": [
         "S1-v2-contracts"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "required_evidence": [
         "RT-M01 protocol",
         "C13 scripted faults",
         "combined regression"
       ],
       "receipts": [
-        "docs/build-loop/receipts/008-research-protocol.json"
+        "docs/build-loop/receipts/008-research-protocol.json",
+        "docs/build-loop/receipts/010-postgres-service.json"
       ],
-      "code_revision": "29ff22a0e282a6a88020e416fa2ad24d2a156772",
-      "verification_note": "11 lightweight protocol checks pass; prepared during DB wait, not verified runtime/service/model stage."
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
+      "verification_note": "Admitted component regression passed on unchanged pure sources. S0 additionally passed real PostgreSQL17.11 commit/rollback/restart. Component verification does not imply integrated runtime/model/domain completion."
     },
     {
       "id": "E1-AgentDojo-component",
       "depends_on": [],
-      "status": "in_progress",
+      "status": "verified",
       "required_evidence": [
         "RUNTIME-E1 pin/inventory/mapping",
         "RUNTIME-E2 selected reference equivalence",
@@ -291,10 +296,11 @@
         "combined regression"
       ],
       "receipts": [
-        "docs/build-loop/receipts/007-upgrade-checkpoint.json"
+        "docs/build-loop/receipts/007-upgrade-checkpoint.json",
+        "docs/build-loop/receipts/010-postgres-service.json"
       ],
-      "code_revision": "55ed491",
-      "verification_note": "7 selected component checks passed previously; exposed official labels plus authored minimal state, not full harness or model evidence."
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
+      "verification_note": "Admitted component regression passed on unchanged pure sources. S0 additionally passed real PostgreSQL17.11 commit/rollback/restart. Component verification does not imply integrated runtime/model/domain completion."
     },
     {
       "id": "S4-agentdojo-reference",
@@ -317,7 +323,7 @@
       "depends_on": [
         "S1-v2-contracts"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "required_evidence": [
         "RT-I01 passive closed package schema",
         "local ID/ACL/hash/cutoff/span binding",
@@ -325,10 +331,11 @@
         "combined regression"
       ],
       "receipts": [
-        "docs/build-loop/receipts/009-passive-import.json"
+        "docs/build-loop/receipts/009-passive-import.json",
+        "docs/build-loop/receipts/010-postgres-service.json"
       ],
-      "code_revision": "480c30a4327bf2f50e2c235834f85ca89db3722d",
-      "verification_note": "11 lightweight component checks and valid/denied CLI exercised; full regression/service integration pending. Independently prepared during resource wait, not full S5 completion."
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c",
+      "verification_note": "Admitted component regression passed on unchanged pure sources. S0 additionally passed real PostgreSQL17.11 commit/rollback/restart. Component verification does not imply integrated runtime/model/domain completion."
     }
   ],
   "acceptance": {
@@ -340,53 +347,79 @@
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/003-contracts.json",
-        "tests/contracts/test_proposal.py"
+        "tests/contracts/test_proposal.py",
+        "docs/build-loop/receipts/010-postgres-service.json"
       ],
-      "remaining": "Gated full regression and actual service/tool enforcement integration."
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-03": {
       "status": "partial",
       "evidence": [
         "docs/build-loop/receipts/003-contracts.json",
-        "tests/contracts/test_canonicalization.py"
+        "tests/contracts/test_canonicalization.py",
+        "docs/build-loop/receipts/010-postgres-service.json"
       ],
-      "remaining": "Gated full regression and actual execution-time approval enforcement."
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-04": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-05": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-06": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-07": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-08": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-09": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-10": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-11": {
       "status": "not_run",
       "evidence": []
     },
     "AC-12": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-13": {
       "status": "partial",
@@ -397,8 +430,11 @@
       "remaining": "Full regression, persistent service integration, actual adapter/provider failure and no committed effects observers."
     },
     "AC-14": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/010-postgres-service.json"
+      ],
+      "remaining": "Latest service rerun and full criterion matrix; hook faults do not prove process recovery, partial tenant checks do not prove all isolation, nonemptyv2 reconciliation remains pending."
     },
     "AC-15": {
       "status": "not_run",
@@ -507,13 +543,19 @@
       "date": "2026-11-09T18:09:00.647674+00:00",
       "summary": "Implemented passive local import-to-v2 component; 11 tests and valid/denied CLI passed. Full regression and real PostgreSQL not admitted; all DB/model gates preserved.",
       "code_revision": "480c30a4327bf2f50e2c235834f85ca89db3722d"
+    },
+    {
+      "event": "implementation_checkpoint",
+      "date": "2026-11-09T18:30:44.634381+00:00",
+      "summary": "Real PostgreSQL17.11 smoke,72 component/auth checks and prior13 DB checks passed incl HTTP,20 concurrent deliveries,both revokeorders. Cleanup repaired. Latest15-edge-check tree awaits admission. All full-stage/AC/model/domain gaps retained.",
+      "code_revision": "7bf35a9e5c3f0513008d810da7bca6ec130a117c"
     }
   ],
   "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
-    "observed_available_mib": 2862.03125,
+    "observed_available_mib": 2527.19921875,
     "minimum_available_mib": 4096,
     "mode": "lightweight status only until admission permits; no repetitive receipts or failed-iteration increments"
   },
