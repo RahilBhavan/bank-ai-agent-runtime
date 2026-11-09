@@ -38,6 +38,21 @@ def adapter(transport):
 
 
 class ChatAdapterTests(unittest.TestCase):
+    def test_instruction_role_is_operator_pinned_and_hash_bound(self):
+        hashes=[]
+        for role in ['system','developer']:
+            transport=FixtureTransport(HTTPReply(200,native(),None))
+            configured=ChatAdapter(identity(),SCHEMAS,{'max_completion_tokens':256},transport,instruction_role=role)
+            result=run_research(configured,{'read_evidence':lambda _:{}},lambda _:'fixture-proposal',
+                                tool_schemas=SCHEMAS,prompt='same prompt')
+            self.assertEqual(result['kind'],'proposal_prepared')
+            self.assertEqual(transport.requests[0]['messages'][0]['role'],role)
+            hashes.append(result['attempts'][0]['message_profile_hash'])
+            self.assertFalse(result['attempts'][0]['actual_model_run'])
+        self.assertNotEqual(*hashes)
+        with self.assertRaisesRegex(ProtocolError,'invalid_instruction_role'):
+            ChatAdapter(identity(),SCHEMAS,{'max_completion_tokens':256},FixtureTransport(),instruction_role='user')
+
     def test_worker_timeout_status_keeps_typed_reason(self):
         import subprocess
         from unittest.mock import patch

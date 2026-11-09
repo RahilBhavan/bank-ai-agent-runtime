@@ -82,8 +82,9 @@ class HTTPTransport:
 
 
 class ChatAdapter:
-    def __init__(self,identity:ModelIdentity,tool_schemas,decoding,transport):
+    def __init__(self,identity:ModelIdentity,tool_schemas,decoding,transport,*,instruction_role='system'):
         if identity.mode=='scripted_fixture':raise ProtocolError('actual_mode_required')
+        if instruction_role not in ('system','developer'):raise ProtocolError('invalid_instruction_role')
         if (not isinstance(tool_schemas,dict) or not tool_schemas
                 or not set(tool_schemas)<=_READ_TOOLS|{'propose_case'}
                 or any(not isinstance(v,dict) or v.get('type')!='object' for v in tool_schemas.values())):
@@ -105,8 +106,10 @@ class ChatAdapter:
         # Freeze caller-owned settings before hashing or constructing requests.
         self._schemas=loads(canonical_json(tool_schemas));self._decoding=loads(canonical_json(decoding))
         self._identity=identity;self._transport=transport
+        self._instruction_role=instruction_role
         self.tool_schema_hash=_digest(self._schemas)
         self.decoding_settings_hash=_digest(self._decoding)
+        self.message_profile_hash=_digest({'instruction_role':instruction_role})
         self.wire_profile='chat-completions-subset.v1'
 
     @property
@@ -115,7 +118,7 @@ class ChatAdapter:
     def _messages(self,history):
         messages=[]
         for item in history:
-            if item['role']=='system':messages.append({'role':'system','content':item['content']})
+            if item['role']=='system':messages.append({'role':self._instruction_role,'content':item['content']})
             elif item['role']=='assistant':
                 event=item['event'];ids=item.get('call_ids',())
                 if event['kind']!='tool_calls' or len(ids)!=len(event['calls']):raise ProtocolError('invalid_model_history')

@@ -136,6 +136,7 @@ def run_research(adapter: ModelAdapter, read_tools: Mapping[str, Callable[[dict]
                   'registered_tools': sorted([*read_tools, 'propose_case']),
                   'wire_profile':getattr(adapter,'wire_profile','model-event.v1'),
                   'decoding_settings_hash':getattr(adapter,'decoding_settings_hash',None),
+                  'message_profile_hash':getattr(adapter,'message_profile_hash',None),
                   'actual_model_run': False}
     for turn in range(8):
         attempt = {**provenance, 'turn': str(turn + 1),
