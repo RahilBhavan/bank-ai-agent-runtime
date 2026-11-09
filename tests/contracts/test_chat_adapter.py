@@ -170,6 +170,7 @@ class ChatAdapterTests(unittest.TestCase):
             transport=HTTPTransport(f'http://127.0.0.1:{server.server_port}/slow',backend_kind='protocol_fixture',timeout=0.3)
             started=time.monotonic();result,effects=self.run_adapter(transport)
             self.assertEqual(result['code'],'provider_timeout');self.assertEqual(effects,[])
+            self.assertTrue(entered.is_set(),'fixture must observe the request before its response is delayed')
             self.assertLess(time.monotonic()-started,3)
         finally:
             server.shutdown();server.server_close();thread.join(2)
