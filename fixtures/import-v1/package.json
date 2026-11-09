@@ -1,0 +1,39 @@
+{
+  "schema_version": "credit-evidence.import.v1",
+  "origin": {
+    "project": "authored-fixture",
+    "version": "1"
+  },
+  "issuer_id": "issuer-acme",
+  "as_of": "2026-11-02T00:00:00Z",
+  "artifacts": [
+    {
+      "source_id": "upstream-doc",
+      "source_uri": "https://example.invalid/authored",
+      "content_utf8": "Acme debt terms need review.",
+      "bytes_hash": "sha256:430bdcb3f3da1e5f551e4e2bf9ef124bf5211f6bc8fe784d6396d42b5ae93380",
+      "available_at": "2026-11-01T00:00:00Z",
+      "period": "FY2026",
+      "spans": [
+        {
+          "span_id": "upstream-span",
+          "start_byte": 0,
+          "end_byte": 28
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "Debt terms require review.",
+      "period": "FY2026",
+      "evidence_refs": [
+        {
+          "artifact_id": "upstream-doc",
+          "span_id": "upstream-span"
+        }
+      ]
+    }
+  ],
+  "manifest_hash": "sha256:b475dc4aabe0d83a1abe2823a4bc369a935fd9e4f1bf5e8b27b374b6f6b56af0"
+}

@@ -63,3 +63,13 @@ Lightweight focused check (from repository root, using the scratch venv):
 ```
 
 The full combined suite still uses the shared gate and includes all test directories. The fixture loop's test output is not an actual-model result. [AgentDojo source/mapping and replay limits](specs/agentdojo-adapter.md) describe the independent component origin and its authored minimal state.
+
+## Passive local evidence import
+
+The standalone pure adapter validates inline UTF-8 source bytes, hashes/spans, approved local source hashes, issuer/period/cutoff and a closed versioned package. It assigns local artifact/span IDs and subject-scoped ACL metadata and prepares v2; it does not approve or save a case. No URL is fetched. The local caller supplies trusted context/issuer/source-hash allowlist/ACL revision. That fixture configuration is not authentication, domain validation or current DB authority.
+
+```sh
+/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m bank_agent.import_adapter fixtures/import-v1/package.json --context fixtures/import-v1/context.json --issuer issuer-acme --allow-source sha256:430bdcb3f3da1e5f551e4e2bf9ef124bf5211f6bc8fe784d6396d42b5ae93380 --acl-revision 1
+```
+
+The command returns `proposal_prepared`, `authorization:not_evaluated`, `case_committed:false`, `model_run:false`. Replacing the allowlist hash with all zeros returns `source_denied` and exit 2. [Schema](../schemas/credit-evidence.import.v1.json) and [wire contract](specs/import-adapter.md) describe limits and remaining service integration. The authored fixture is development evidence only; no sibling project is accessed.

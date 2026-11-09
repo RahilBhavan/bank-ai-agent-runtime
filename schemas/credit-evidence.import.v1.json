@@ -1,0 +1,217 @@
+{
+  "$defs": {
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "span_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Span Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "span_id"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "ImportArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_uri": {
+          "maxLength": 2048,
+          "pattern": "^https://[^\\s]+$",
+          "title": "Source Uri",
+          "type": "string"
+        },
+        "content_utf8": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Content Utf8",
+          "type": "string"
+        },
+        "bytes_hash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Bytes Hash",
+          "type": "string"
+        },
+        "available_at": {
+          "title": "Available At",
+          "type": "string"
+        },
+        "period": {
+          "pattern": "^[A-Za-z0-9_-]{1,32}$",
+          "title": "Period",
+          "type": "string"
+        },
+        "spans": {
+          "items": {
+            "$ref": "#/$defs/ImportSpan"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Spans",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_uri",
+        "content_utf8",
+        "bytes_hash",
+        "available_at",
+        "period",
+        "spans"
+      ],
+      "title": "ImportArtifact",
+      "type": "object"
+    },
+    "ImportClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "period": {
+          "pattern": "^[A-Za-z0-9_-]{1,32}$",
+          "title": "Period",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "evidence_refs",
+        "period"
+      ],
+      "title": "ImportClaim",
+      "type": "object"
+    },
+    "ImportSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "span_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Span Id",
+          "type": "string"
+        },
+        "start_byte": {
+          "maximum": 65536,
+          "minimum": 0,
+          "title": "Start Byte",
+          "type": "integer"
+        },
+        "end_byte": {
+          "maximum": 65536,
+          "minimum": 0,
+          "title": "End Byte",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "span_id",
+        "start_byte",
+        "end_byte"
+      ],
+      "title": "ImportSpan",
+      "type": "object"
+    },
+    "Origin": {
+      "additionalProperties": false,
+      "properties": {
+        "project": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Project",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[1-9][0-9]{0,8}$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project",
+        "version"
+      ],
+      "title": "Origin",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "credit-evidence.import.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "origin": {
+      "$ref": "#/$defs/Origin"
+    },
+    "issuer_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Issuer Id",
+      "type": "string"
+    },
+    "as_of": {
+      "title": "As Of",
+      "type": "string"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ImportArtifact"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/ImportClaim"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Claims",
+      "type": "array"
+    },
+    "manifest_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Manifest Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "origin",
+    "issuer_id",
+    "as_of",
+    "artifacts",
+    "claims",
+    "manifest_hash"
+  ],
+  "title": "ImportPackage",
+  "type": "object"
+}
