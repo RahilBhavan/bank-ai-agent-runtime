@@ -1,0 +1,241 @@
+{
+  "schema_version": "build-receipt.v1",
+  "created_at": "2026-11-09T22:28:03.197580+00:00",
+  "code_revision": "98901fa2f04b204d79703af0d846f17e5425f44d",
+  "documentation_revision": "f9401231f5d26b810694c67771af459813c5ca50",
+  "stage": "S3-provider-adapters; owned infrastructure reconciliation",
+  "source_validation_status": "93 component checks pass on exact current runtime source; actual144-check PostgreSQL regression pending",
+  "source_manifests": {
+    "docs/build-loop/receipts/015-source-hashes.json": "cd56003cc7e11c708a922cb9935ff54cfaae7b526c96d318ceedc0f38716c44b",
+    "docs/build-loop/receipts/015-null-red-hashes.json": "bf4def6544f6c0becfadee55aaa6f1fd2e7f070bff75c4deb4eb84afdf921b0d"
+  },
+  "logs": {
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-red.log": {
+      "sha256": "7e9771a97112605e27d8265d4d8a3f00b33bb050acbd8096a1d7b031ec825b58",
+      "bytes": 1119
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-targeted.log": {
+      "sha256": "e475cee5075b1b4432940c748a8accea5d4fb39045fd022d4731345bd2318424",
+      "bytes": 3354
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-wire-red.log": {
+      "sha256": "65dee0da6e88a0e749e4ffb92c1090aa7fd456e43d41f787eff385bc034e07fb",
+      "bytes": 5867
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-targeted-final.log": {
+      "sha256": "d5ec0134895a2c22afed32ac53975e9ac0b667ca8b26dd04bd60dd8e490b246f",
+      "bytes": 5013
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-components.log": {
+      "sha256": "6746aa9ca15d40e02211f635010438ee8d7480235918768a68e02d6f1f159825",
+      "bytes": 14109
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-components-final.log": {
+      "sha256": "b104d5f48843d49065a696a684fa96a83a43e57c03cf3ebf5f3ef738c358b60a",
+      "bytes": 14111
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-null-red.log": {
+      "sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df",
+      "bytes": 61
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-null-direct-red.log": {
+      "sha256": "9eb6cfe0b31bad13a1b4fd57e40733cad6e7fd2540378bcec0793adfa44573d8",
+      "bytes": 1648
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-null-direct-green.log": {
+      "sha256": "f881b0fedd8ef19adc8a1dfd7826b21791ef4b06db8461ecc6ad185c5077b6d1",
+      "bytes": 241
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-components-latest.log": {
+      "sha256": "0de337c034b5dbf445628607e3aaa6abf00e44c5714b5404b7a5b2235d1cec8f",
+      "bytes": 14108
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-role-red.log": {
+      "sha256": "20b4a208a1a387b60831b5307d526463e78afc08f0dd3e936ce3021e75c697a4",
+      "bytes": 992
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-role-green.log": {
+      "sha256": "50a2191f27bed46879aba2b087fe3e4b4b16e9a37da547901ae135cf14979392",
+      "bytes": 269
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-components-role-final.log": {
+      "sha256": "9edc41d523b609d9515caf9b6baa3ca2443f60644c38342c9d6b1ab85bc8a346",
+      "bytes": 14277
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-owned-reconciliation.json": {
+      "sha256": "a16252181a44e2687c8398cd7ab4b2c4a2943c9cb9babf40d6ff4e908136c40f",
+      "bytes": 418
+    }
+  },
+  "checks": [
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter -v > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-red.log 2>&1",
+      "exit": 1,
+      "result": "Test-first module import failed because adapter did not yet exist; not twelve exercised failures."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter tests.contracts.test_model_protocol -v > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-targeted.log 2>&1",
+      "exit": 130,
+      "result": "Interrupted only this owned test process with SIGINT after it hung before HTTP-server startup. Stack identifies HTTPServer.server_bind -> socket.getfqdn/gethostbyaddr. No suite pass or model call."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter tests.contracts.test_model_protocol tests.contracts.test_loopback_http -v > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-wire-red.log 2>&1",
+      "exit": 1,
+      "result": "26 ran; one concrete timeout-code regression failed (provider_timeout incorrectly wrapped as provider_unavailable)."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter tests.contracts.test_model_protocol tests.contracts.test_loopback_http -v > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-targeted-final.log 2>&1",
+      "exit": 0,
+      "result": "28 targeted checks passed after timeout classification repair."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/run_component_tests.py > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-components-final.log 2>&1",
+      "exit": 0,
+      "result": "92 component checks passed on24f6c80, zero skips. Real loopback HTTP fixtures; no model backend."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter.ChatAdapterTests.test_invalid_native_output_never_prepares -v > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-null-red.log 2>&1",
+      "exit": 75,
+      "result": "Single-test gate wait timed out before admission; no test executed."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter.ChatAdapterTests.test_invalid_native_output_never_prepares -v > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-null-direct-red.log 2>&1",
+      "exit": 1,
+      "result": "Lightweight pure boundary check run directly per runner policy,0.002s: null choice caused uncaught AttributeError on exact155ca53 source."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter.ChatAdapterTests.test_invalid_native_output_never_prepares -v > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-null-direct-green.log 2>&1",
+      "exit": 0,
+      "result": "Same pure boundary check passed after typed choice/message validation; no network/server/DB involved."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/run_component_tests.py > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-components-latest.log 2>&1",
+      "exit": 0,
+      "result": "92 passed on2f1554e,zero skips,including null-response corrections."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter.ChatAdapterTests.test_instruction_role_is_operator_pinned_and_hash_bound -v > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-role-red.log 2>&1",
+      "exit": 1,
+      "result": "Lightweight pure test first: missing instruction_role configuration raised TypeError; no backend/model request."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter.ChatAdapterTests.test_instruction_role_is_operator_pinned_and_hash_bound -v > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-role-green.log 2>&1",
+      "exit": 0,
+      "result": "Explicit system/developer wire role and distinct profile hashes passed; unsupported role denied; fixture stays not-actual-model."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/run_component_tests.py > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-015-components-role-final.log 2>&1",
+      "exit": 0,
+      "result": "93 full unit/protocol component checks passed on98901fa,zero skips. No integration/database tests included."
+    }
+  ],
+  "diagnostics": [
+    {
+      "command": "kill -INT 2140096",
+      "result": "Owned test exited130; stack retained in targeted log. Later TERM attempt found it already exited; no other job stopped."
+    },
+    {
+      "command": "Bounded subprocess: python -c 'import faulthandler,socket;faulthandler.dump_traceback_later(1);print(socket.getfqdn(\"127.0.0.1\"),flush=True)' with subprocess timeout2s",
+      "result": "Timed out; faulthandler stack at socket.getfqdn/gethostbyaddr; no host DNS configuration change."
+    },
+    {
+      "command": "AF_UNIX /var/run/docker.sock HTTP/1.0 GET /containers/bank-agent-integration-9bbf8505fec1/json;timeout3s",
+      "result": "404 twice; default Docker context/host confirmed. Exact nonce-bound owned scratch path removed; no container/daemon/other resource stopped."
+    },
+    {
+      "command": "AF_UNIX /var/run/docker.sock HTTP/1.0 GET /version;timeout3s",
+      "result": {
+        "Version": "29.7.2",
+        "ApiVersion": "1.55",
+        "MinAPIVersion": "1.40",
+        "Os": "linux",
+        "Arch": "amd64"
+      }
+    },
+    {
+      "command": "AF_UNIX /var/run/docker.sock HTTP/1.0 GET /v1.55/images/postgres%40sha256%3Aeee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb/json;timeout3s",
+      "result": "200; exact pinned postgres image cached,linux/amd64. No acquisition."
+    }
+  ],
+  "owned_cleanup_reconciled": {
+    "observed_at": "2026-11-09T22:10:07.418919+00:00",
+    "container": "bank-agent-integration-9bbf8505fec1",
+    "owner_nonce": "9bbf8505fec14d5b9932b128c397f366",
+    "local_docker_http_status": "HTTP/1.0 404 Not Found",
+    "container_state": "absent_at_inspection",
+    "owned_directory": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/pg-9bbf8505",
+    "directory_removed": true,
+    "other_resources_changed": false
+  },
+  "primary_source": {
+    "schema_version": "primary-source-card.v1",
+    "source_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
+    "retrieved_at": "2026-11-09T22:20:42.513381+00:00",
+    "method": "official-domain web search, then opened official API reference; initial web/direct-fetch failures retained in receipt015",
+    "document_title": "Create chat completion | OpenAI API Reference",
+    "artifact_kind": "builder-authored source notes, not a byte-for-byte copy of the documentation",
+    "facts": [
+      "The reference defines nonstreaming chat messages, function calls with IDs, correlated tool replies and completion usage counters.",
+      "The output-token bound includes reasoning tokens; supported parameters depend on the selected model.",
+      "The reference recommends developer-role instructions for newer models and Responses for new platform features."
+    ],
+    "inferences": [
+      "The implemented function-call/usage subset matches the documented structural fields; a selected backend/model still needs compatibility checks.",
+      "Explicit instruction-role pinning is implemented/tested; selecting the appropriate backend profile still requires model-specific compatibility checks."
+    ],
+    "limits": [
+      "No actual API/backend request or SDK/model acquisition occurred.",
+      "No pricing/access/retention permission inferred; user spending/data authority remains separate.",
+      "Original source-byte hash not captured by web extraction; this saved note has its own file hash in receipt015.",
+      "Documentation examples do not select or change this project owner model or application backend."
+    ]
+  },
+  "new_interfaces": [
+    "ChatAdapter experimental nonstreaming function-tool profile with explicit target identity and frozen schemas/settings/instruction role",
+    "HTTPTransport requires declared backend regime; only loopback fixtures used; authority reference is provenance,not actual permission",
+    "Private one-request HTTP child,no redirects/proxy routing/retries,communication deadline,secret via stdin/header",
+    "ProviderReply additive internal metadata: call IDs,execution kind,usage counts,wire hashes; untrusted model-event.v1 unchanged",
+    "Literal-only LoopbackHTTPServer without reverse DNS; current case HTTP integration still needs PostgreSQL regression",
+    "Component runner refuses zero tests/skips and intentionally excludes DB tests"
+  ],
+  "findings": [
+    {
+      "id": "RT-M02",
+      "status": "exercised-with-exact-evidence",
+      "evidence": "93-component run and selected native/HTTP controls; no actual model result"
+    },
+    {
+      "id": "RT-M03",
+      "status": "exercised-with-exact-evidence",
+      "evidence": "Explicit role/profile hashes; original default retained,no configured model change"
+    },
+    {
+      "id": "RT-N01",
+      "status": "exercised-with-exact-evidence",
+      "evidence": "Interrupted stack,bounded DNS probe,patched-DNS startup test and actual loopback HTTP controls"
+    },
+    {
+      "id": "RT-OPS02",
+      "status": "addressed-in-design",
+      "evidence": "BUILD-PLAN current next task; local Docker API responds and image is cached; harness fallback not implemented yet"
+    }
+  ],
+  "provenance": "Coding model authored native JSON/model names/token counts,loopback fixtures,oracles,approval callback and adapter code. Official API documentation provides structural facts only. No evaluated-model output,external domain labels,human-value observations or independent review. Existing council allowance unchanged.",
+  "limits": [
+    "No actual model/backend request,usage authority,SDK/model download or real-model/provider compatibility experiment.",
+    "No hard real-time guarantee for OS process creation/termination; remote inference/charges may continue after timeout.",
+    "Usage reference string is not user permission or case approval; no self-authored approval closes a gate.",
+    "Original documentation byte hash not captured; source notes/URL/date have their own hashes,not a false original-source-byte pin.",
+    "Early uncommitted26-check red tree was not fully archived; exact log retained. Later null-response red has captured full runtime manifest matching155ca53.",
+    "Latest real PostgreSQL result remains117 tests on earlierd42c6eb source. Current144 total includes51 unexecuted DB checks.",
+    "Full S1/S2/runtime/import/trace/release/AgentDojo and FINAL-local remain unfinished; all live/domain/human gates unchanged."
+  ],
+  "next_action": "Implement RT-OPS02 minimal owned local-Docker-API harness using API1.55 and cached pinned image,retaining all isolation/owner/resource/admission limits; run actual PostgreSQL smoke and144 combined checks with zero skips,then finish S1 and durable S2. Existing schedule remains enabled.",
+  "final_lightweight_checks": {
+    "local_links_resolved": 57,
+    "AC_ids_retained": 16,
+    "source_spec_manifest_log_hashes": "match",
+    "static_full_test_method_inventory": 144,
+    "inventory_limit": "Only93 unit/protocol checks executed on this source;51 integration checks remain PostgreSQL-pending."
+  }
+}
