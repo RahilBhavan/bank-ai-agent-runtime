@@ -48,3 +48,11 @@ class OperatorCLITests(DatabaseFixture):
         p=self.approved();self.command(p,'prepare')
         code,result=self.command(p,'cancel');self.assertEqual((code,result['code']),(4,'run_cancelled'))
         self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_c14_cli_cancel_after_commit_preserves_original(self):
+        p=self.approved();self.command(p,'prepare')
+        code,first=self.command(p,'dispatch');self.assertEqual(code,0)
+        code,cancelled=self.command(p,'cancel')
+        self.assertEqual((code,cancelled['kind']),(0,'committed'))
+        self.assertEqual(cancelled['result'],first['result'])
+        self.assertEqual(self.service.observe_counts(),{'cases':1,'actions':1,'consumed':1,'committed_events':1})

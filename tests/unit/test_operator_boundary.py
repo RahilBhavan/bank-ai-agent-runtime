@@ -37,3 +37,17 @@ class OperatorBoundaryTests(unittest.TestCase):
                 (str(path),'test_'+'a'*32,False,{}),(str(path),'test_'+'a'*32,True,{'PGHOSTADDR':'203.0.113.1'}),
                 (str(path),'test_'+'a'*32,True,{'PGSERVICE':'production'})]:
             with self.assertRaises(OperatorError):owned_connection(socket_dir,schema,sandbox=sandbox,environ=env)
+
+    def test_cli_rejects_ambient_credentials_without_echoing(self):
+        import os
+        import subprocess
+        import sys
+        env={k:v for k,v in os.environ.items() if not k.startswith('PG')}
+        env['PGPASSWORD']='synthetic_private_operator_canary'
+        path=Path.home()/'scratch/bank-ai-agent-runtime/build-loop/pg-aaaaaaaa/s'
+        result=subprocess.run([sys.executable,'-m','bank_agent.operator','--sandbox','--socket-dir',str(path),
+            '--schema','test_'+'a'*32,'request_must_not_be_opened.json'],capture_output=True,text=True,env=env,timeout=5)
+        self.assertEqual(result.returncode,2)
+        self.assertEqual(json.loads(result.stdout),{'kind':'invalid','code':'ambient_database_configuration_denied'})
+        self.assertEqual(result.stderr,'')
+        self.assertNotIn(env['PGPASSWORD'],result.stdout+result.stderr)
