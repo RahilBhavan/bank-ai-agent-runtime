@@ -1,0 +1,23 @@
+{
+  "schema_version": "primary-source-card.v1",
+  "source_url": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
+  "retrieved_at": "2026-11-09T22:20:42.513381+00:00",
+  "method": "official-domain web search, then opened official API reference; initial web/direct-fetch failures retained in receipt015",
+  "document_title": "Create chat completion | OpenAI API Reference",
+  "artifact_kind": "builder-authored source notes, not a byte-for-byte copy of the documentation",
+  "facts": [
+    "The reference defines nonstreaming chat messages, function calls with IDs, correlated tool replies and completion usage counters.",
+    "The output-token bound includes reasoning tokens; supported parameters depend on the selected model.",
+    "The reference recommends developer-role instructions for newer models and Responses for new platform features."
+  ],
+  "inferences": [
+    "The implemented function-call/usage subset matches the documented structural fields; a selected backend/model still needs compatibility checks.",
+    "Explicit instruction-role pinning is implemented/tested; selecting the appropriate backend profile still requires model-specific compatibility checks."
+  ],
+  "limits": [
+    "No actual API/backend request or SDK/model acquisition occurred.",
+    "No pricing/access/retention permission inferred; user spending/data authority remains separate.",
+    "Original source-byte hash not captured by web extraction; this saved note has its own file hash in receipt015.",
+    "Documentation examples do not select or change this project owner model or application backend."
+  ]
+}
