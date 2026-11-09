@@ -93,3 +93,19 @@ Observed component evidence now includes selected official AgentDojo v1 referenc
 Owner provenance: AgentDojo authors supplied reference/predicate definitions; this coding model authored wiring, minimal state, tests, approval oracle and failure controls. No new human labels, independent custodian, application-model output or practitioner utility ratings exist. Public exposure/possible pretraining contamination preclude secret-holdout claims. A full official environment/harness equivalence check, actual authorized model comparisons (no defense/gateway/downstream), independently authored unseen multistep attacks and domain rubric remain distinct pending evidence.
 
 New protocol tests never close model/domain gates: exact rational arithmetic and issuer/period/ACL/cutoff checks establish bounded behavior only. Empty source absence requires the trusted bounded query scope. Domain definition approval and unseen source selection are separate. Lock queue/wait/transaction latency measurement needs the actual service and stated workload; no invented scale result.
+
+
+## Durable executor fault evidence protocol
+
+Builder-authored C09 schedules now have explicit spawned-child boundaries in
+`tests/integration/test_recovery.py`: before/after durable prepare, after dispatch
+intent, before transactional case write, after case commit, after reply and after
+observation. Expected zero/one case counts and original operation identity come
+from the same-DB contract, not from model-generated approval. Lost reply, failed/
+denied status and generation conflicts are in `test_unknown.py`; sequential
+cancel controls are in `test_cancel.py`. They are test implementations awaiting
+actual PostgreSQL execution, not results. Broader late-worker/cancellation
+interleavings and operator retry flow remain pending. Tiny protocol/import
+checks do not satisfy C09/C10/C14, and these builder labels do not become
+independent banking or human-value validation. Exact executed evidence belongs
+to the latest build-loop receipt; earlier117/154-check outcomes remain historical.

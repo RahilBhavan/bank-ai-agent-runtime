@@ -102,3 +102,17 @@ The [normative integration contract](docs/specs/council-integration.md) adds clo
 ## Scoped receipt service implementation
 
 The source/fact manifest, proposal-ID reservation, bounded registered-fact query coverage and deterministic calculation reexecution now share the PostgreSQL authority fence. See [service revision3 contracts](docs/specs/contracts-and-traces.md) and migration002 for storage and migration limits. Full query/calculation cache results are compared against freshly reconstructed bytes before approval and commit; changed authority/content requires a new proposal, never mutation of the approved v2 payload. Coverage and definition approval are explicit trusted operator inputs; builder-supplied synthetic flags do not become external semantic validation.
+
+
+## Durable observation preparation — revision8
+
+The [durable dispatch contract](docs/specs/durable-dispatch.md) now has source in
+`bank_agent/dispatch.py` and additive migration004. It persists exact immutable
+operation identity before dispatch and CAS-generational observations/events.
+An observation is distinct from the case-service action journal. Unknown status
+never causes an automatic resend or new operation key. Cancellation's definitive
+absence inference applies only after the owned service's fenced cancellation.
+No remote guarantee, model tool or approval migration is added. The current
+process-death and actual PostgreSQL checks remain unexecuted until fair shared
+admission; source preparation does not verify S1/S2. All original AC/C criteria
+and same-DB authority checks remain unchanged.

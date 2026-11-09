@@ -128,3 +128,24 @@ of the [v1.53 reference](https://docs.docker.com/reference/api/engine/version/v1
 explain create/start exec and non-TTY stream framing. The v1.55 page was not
 retrievable through the research tool. Local API 1.55 smoke results provide our
 actual compatibility evidence; these documentation observations alone do not.
+
+
+## Durable executor source interface (verification pending)
+
+`bank_agent.dispatch.DurableExecutor` wraps the owned `CaseService` and uses its
+PostgreSQL connection for prepared identity and durable observation events.
+Call `prepare(worker, proposal_id, action_hash)` before `dispatch`; after an
+uncertain result or restart use `reconcile` with the same proposal ID. Inspect
+unknown/manual work; this component deliberately does not automatically resend.
+`cancel` goes through the case service's same-DB security fence and preserves
+any committed case. These are trusted operator/executor APIs, never model tools
+or approval endpoints. Production DB-role isolation is not implemented.
+
+The unchanged gated `scripts/postgres_integration.py --all` command now includes
+spawned-child death schedules and durable observation controls. Child tests
+require the guarded runner entry point; importing `__mp_main__` must not start
+a recursive suite. Current exact commands/results and remaining checks are in
+[receipt018](build-loop/receipts/018-durable-dispatch.md). Until PostgreSQL
+actually executes these tests, treat this as source preparation, not verified
+recovery. CLI/operator retry integration and broader late-worker cancellation
+schedules remain next after the combined suite is admitted.

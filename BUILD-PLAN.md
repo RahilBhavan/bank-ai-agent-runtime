@@ -78,3 +78,12 @@ missing process-death evidence leaves C09/C10/C14 partial. The builder owns thes
 synthetic schedules and labels; no human/model/domain approval is implied.
 
 RT-OPS02 checkpoint (receipt016): local API harness implemented; PostgreSQL17.11 smoke passed. The first combined run executed154 checks,153 passing and one invalid C07 test fixture. The fixture now uses schema-valid `policy-v2`; a corrected rerun exited75 before admission. S1 remains unpromoted until that regression passes. Capacity/fairness waiting is not an implementation-failure iteration.
+
+Direct user continuation checkpoint: durable dispatch source and test-first
+process-death schedules can be prepared while the shared test slot is occupied.
+This does not mark S1 dependencies verified or advance S2's verification gate.
+The [durable dispatch contract](docs/specs/durable-dispatch.md) specifies storage,
+CAS generations, unknown/manual observations, cancellation limits and evidence
+ownership. Next actual check is the combined PostgreSQL suite, including the
+unchanged corrected S1 tests, before any stage promotion. Explicit recovery
+retry/operator flow and broader late-worker/cancel interleavings remain open.

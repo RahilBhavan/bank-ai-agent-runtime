@@ -96,3 +96,17 @@ RT-M02 is **exercised-with-exact-evidence** for the experimental HTTP wire profi
 ## RT-OPS02 owned harness evidence — receipt016
 
 **Exercised-with-exact-evidence** for the narrow host-controller component: pinned cached image, nonce/project ownership checks, strict protocol/exec failures, real PostgreSQL17.11 commit/rollback/restart and owned cleanup. No shared service/configuration or evaluated/model access to the Docker socket. Builder owns code, protocol fixtures and expected outcomes. First combined run:154 executed,153 passed, one C07 positive-control fixture error (numeric policy ID violated the unchanged schema). The fixture correction is committed; its rerun was not admitted. RT-A04 policy-change positive evidence and full S1 promotion remain pending. API compatibility is observed locally; Docker CLI root cause, durable S2, actual models, full official benchmark and independent/domain/human-value proof remain open. No new council round or quality score. [Exact receipt](../build-loop/receipts/016-owned-postgres-api.json).
+
+
+## RT-REC01 — durable executor preparation
+
+**Addressed-in-design**, source prepared with additive migration004, current
+schema/state/failure contract in [durable dispatch](durable-dispatch.md). Seven
+spawned-process crash oracles, dropped reply/failed status/generation/scope
+oracles and cancellation controls are authored before behavior implementation.
+Two targeted regressions were observed before their respective repairs:
+malformed commit timestamps and test-runner import side effects. These are
+builder protocol checks; actual database/process execution is pending shared
+admission and cannot promote S1/S2 or C09/C10/C14. The builder owns code, fault
+schedules and expected labels. Existing independent/domain/model gates, used
+council allowance and parent-only correction provenance remain unchanged.
