@@ -101,3 +101,30 @@ The service now reserves immutable proposal IDs before issuing context-bound que
 `--all` runs component and database suites with the actual owned PostgreSQL DSN. The runner fails on any skip, zero tests or failure. Migrations now track source hashes, apply new numbered files and refuse changed applied bytes. This is a serialized operator bootstrap; concurrent initial bootstrap and automatically adopting older untracked schemas are not supported. No external deployment/migration is performed. Receipt011 distinguishes checked source from anything still awaiting admission.
 
 The receipt service's self-check additionally found and reproduced two concrete negative cases: a future-fact existence distinction and a missing fact-to-source resource constraint. Eligibility filtering now occurs before fact resolution, and migration003 enforces the resource-qualified source FK. These checks are developer-authored diagnostics, not independent security review or a claim that all side channels are closed.
+
+## Owned Docker API harness (RT-OPS02)
+
+The PostgreSQL scripts now use the local Unix-socket Engine API at explicit
+version 1.55 through `scripts/owned_postgres.py`. This is a trusted host test
+controller; the Docker socket is never mounted into PostgreSQL or passed to a
+model/tool. It inspects the pinned cached image and has no pull operation. Each
+container has a fresh nonce/project label; every operation checks ownership,
+and cleanup checks that deletion completed before reporting success. Limits
+remain 512 MiB, 0.5 CPU, 128 PIDs, 32 MiB shared memory, network:none and no published
+ports. Integration mounts only its exact nonce-bound disk socket directory.
+The smoke check uses no host mount and verifies commit/rollback/restart.
+
+The controller fails closed on HTTP errors, malformed/truncated exec streams,
+nonzero command exit or unconfirmed cleanup. An interrupted run prints its
+container/nonce before creation so the next owner can inspect that exact
+resource. Do not list/remove arbitrary containers or restart Docker to recover
+this harness. The API route resolves the observed CLI hang without claiming its
+root cause is diagnosed. CLI availability is no longer a prerequisite for these
+local tests. Current results and exact source hashes belong to the latest receipt.
+
+Primary protocol reference: [Docker Engine API](https://docs.docker.com/reference/api/engine/).
+The first-party reference identifies version-prefixed endpoints; search excerpts
+of the [v1.53 reference](https://docs.docker.com/reference/api/engine/version/v1.53/)
+explain create/start exec and non-TTY stream framing. The v1.55 page was not
+retrievable through the research tool. Local API 1.55 smoke results provide our
+actual compatibility evidence; these documentation observations alone do not.

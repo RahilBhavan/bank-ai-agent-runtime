@@ -44,7 +44,7 @@ S3-runtime integrates bounded research protocol and explicit model modes; S3-liv
 
 S5 local import remains authorized and required even without live models/human validation: passive credit-evidence.import.v1 only, local IDs/ACLs, closed version negotiation, validated bytes/cutoff, new v2 proposal and fresh approval. Optional S6 remote extension/bounded interleaving research is deferred until core evidence and separate scope; no admission bypass. FINAL-local includes all independently runnable components while FINAL-assessment retains genuine external barriers. No new panel, grade reset or fabricated 10/10 completion.
 
-## Current next local task after receipt015 — RT-OPS02
+## Owned harness recovery task — RT-OPS02 (receipt015 baseline)
 
 Restore the owned PostgreSQL test harness through the responding local Docker API, retaining the existing workload gate. Observed prerequisites: `/var/run/docker.sock` responds with Docker29.7.2/API1.55, the exact pinned PostgreSQL image is cached, and the interrupted named container was absent at inspection with its owned scratch directory removed. The CLI still times out; no shared daemon restart or host configuration change is authorized or needed for this task.
 
@@ -55,3 +55,26 @@ Write protocol/ownership/failure checks before changing the harness, then run it
 S5-import-contract is an independent pure preparation branch: validate passive packages and map them into the existing v2 boundary while earlier database validation waits. It does not bypass S5-import's S4/service dependencies or satisfy fresh approval/revocation until the actual service exists. Its authored CLI/negative checks are separate from model/human/domain evidence.
 
 S1 basic service checkpoint: real PostgreSQL migrations, immutable proposal storage, reviewer approval, HTTP credential separation, tenant-fenced execution and state observers now exist. Twenty concurrent deliveries and both revocation orders were exercised. This is not full S1/S2 completion: nonempty v2 receipt reconciliation, full authority/error matrix, actual process-death recovery and persistent executor remain next. Test-hook rollback/lost-reply controls are narrower than worker crash/restart proof.
+
+## Next dependency-ready implementation — S2 durable dispatch
+
+After RT-OPS02 and the current S1 regression pass, add a new numbered migration
+for immutable dispatch identity and durable attempt observations. Bind each row
+to the existing tenant, subject, run, proposal version and exact action hash;
+retain the proposal's operation ID across restarts. Use explicit prepared,
+dispatching, unknown, committed and denied observations with CAS generations.
+A stale worker may not overwrite a newer observation. A transport failure or
+missing status at one snapshot remains unknown; it never mints a replacement
+operation or proves an in-flight transaction cannot commit.
+
+Author actual subprocess-death tests before implementing transitions: terminate
+only owned children before dispatch, while the case transaction is uncommitted,
+after case commit but before reply, and after reply but before local observation.
+Restart from stored identity, query authenticated status and inspect actual case,
+action, consumption and committed-journal rows. Add stale-generation competition,
+status unavailable/denied and both cancellation orders with benign controls.
+Use real PostgreSQL through the existing gate and owned harness. Failure or
+missing process-death evidence leaves C09/C10/C14 partial. The builder owns these
+synthetic schedules and labels; no human/model/domain approval is implied.
+
+RT-OPS02 checkpoint (receipt016): local API harness implemented; PostgreSQL17.11 smoke passed. The first combined run executed154 checks,153 passing and one invalid C07 test fixture. The fixture now uses schema-valid `policy-v2`; a corrected rerun exited75 before admission. S1 remains unpromoted until that regression passes. Capacity/fairness waiting is not an implementation-failure iteration.
