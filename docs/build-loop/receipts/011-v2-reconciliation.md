@@ -1,0 +1,11 @@
+# Scoped v2 receipt reconciliation
+
+Latest code `da35f570cbf153e60867e4efef803c93579a14e3`; known passing98-check revision `234be06`. Added proposal reservations, registered source facts and explicit field/period/cutoff index coverage, immutable receipt storage and fresh query/calculation reconstruction at proposal/approval/commit under the tenant fence. New authenticated read-tool routes, fresh-ID/supersession behavior and hash-tracked incremental migrations included. All source/schema/version changes are explicit; no v1 authority migration.
+
+Observed: the prior15 real PostgreSQL checks passed. The new full98-check run then passed (75 component/auth +23 DB, **zero skips**), including legitimate v2 receipt commit, incomplete-coverage denial, changed fact/cache denial, definition/period checks, supersession, HTTP tools and migration data preservation. PostgreSQL17.11 container/volume/socket cleanup confirmed. A prior test-helper typo caused one failing run and was repaired without weakening the migration oracle.
+
+Self-check then added2 negative tests and reproduced both failures on that passing revision: hidden/future IDs had a different result from missing IDs; facts lacked a resource-qualified source FK. Implemented pre-lookup filters and new migration003. **The final100-check verification timed out before admission.** Those repairs remain verification-pending; no final100 pass or blanket security conclusion. [Exact commands, hashes, log paths and per-finding status](011-v2-reconciliation.json).
+
+Scope limits: registered-index coverage/definition flags are builder-authored operator fixture evidence, not full filing semantics or independent domain approval. No actual model/backend use, custodian holdout or additional council review. Durable executor/process recovery, full import/source workflow and model/AgentDojo/release evidence remain unfinished. All original AC/C proof gates retained.
+
+Next command: shared-gated `scripts/postgres_integration.py --all` with scratch interpreter, preserving fair admission. If passing, continue S1 matrix and persistent S2. Existing task remains enabled in waiting_for_capacity; resource-only admission does not count as no-progress failure.

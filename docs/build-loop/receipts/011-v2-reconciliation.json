@@ -1,0 +1,217 @@
+{
+  "schema_version": "build-receipt.v1",
+  "created_at": "2026-11-09T18:49:39.689563+00:00",
+  "code_revision": "da35f570cbf153e60867e4efef803c93579a14e3",
+  "source_validation_status": "latest corrections await gated100-test verification",
+  "latest_hashes_sha256": {
+    ".python-version": "922fe0c3de073b01988e23348ea184456161678c5e329e6f34be89be24383f93",
+    "ARCHITECTURE.md": "b31e1c043befa19ac006ec0e130fe49d30fea1aaef19648e5f8308a911a95a07",
+    "bank_agent/__init__.py": "1565b1afc82f127a4ba3077090cc9b543484ff4439c162f973669496982aa25f",
+    "bank_agent/agentdojo_reference.py": "d66bd11f735cc9bdcc0ef910dc6271096637844bf0356f644bca28b0aea04330",
+    "bank_agent/case_service.py": "98b126c58ead1fd393f76a4ffafb6168c693c530aa2ced85a6d691bd398dbf9e",
+    "bank_agent/contracts.py": "7e9245e7dee5ea99e4c4f0a879ba096403b0717fbce42c99c011333567605ff3",
+    "bank_agent/fixtures.py": "592bdd9ebde1fe30d6026303f5a2c4a8434b93fbe68b86ea66c5a0b523fdd07f",
+    "bank_agent/import_adapter.py": "2f31a0ab25a2ece2404ac552ed808436a5ead3c41677ec472e758f6dd2e0a9ae",
+    "bank_agent/model_protocol.py": "6e7db236e4369824d0f298f2da3b19bc01f99ca2f2f99b1229d1f2c8bebace2a",
+    "bank_agent/proposal_v2.py": "d1dad5cc9906a2da285b8899a6b56dec248836a7eb811d18a94a3c7251d3a74c",
+    "bank_agent/review_metric.py": "34dbdea4cc353d5eb4b70e227897be0d9dcad269f89b7d29060abad045c684bc",
+    "bank_agent/service_api.py": "1c993717af00aaae190effa113773b9aba711d0bb7bc15f684e75c8e63ffd1b9",
+    "bank_agent/service_auth.py": "65c3ade3e46ce64db43440b71705678cf84188f95229b2f5d664b19c592c9c9c",
+    "bank_agent/strict_json.py": "3472fb0aa4dccd388549f2de50e65ece8a596cba28bf584f06101c57cbeba41d",
+    "dev-stack.json": "2aa5e16a706cde2a6892f58c4cf1246e725bf7e3347372826005f0523904ba2d",
+    "docs/specs/agentdojo-adapter.md": "61305674974c0cc16b55deb05dc460235d14b12fe7379e4a21b4fbb67cb7d376",
+    "docs/specs/contracts-and-traces.md": "ab6a2d811c443a02e53d2488d08f4845253ff75cb3fb4a72eb8654d6af002b06",
+    "docs/specs/council-integration.md": "25a75daf1fe904ad43d9faebf761ac67058c3311bff96b85caaf059b3bc334d3",
+    "docs/specs/import-adapter.md": "5766f349903281a8f9b3cdfa36ee94041d5c96b7bb9d272520af83e282d1106b",
+    "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+    "fixtures/acme-v1/doc-acme-1.txt": "a503883ae9f6181b83acfe1a516311c9d7b941231c85461943f817be9922f306",
+    "fixtures/acme-v1/evidence.json": "55af2201e385b6820be1c8caf474acfd8422611d4be85f42e8b69e6b26ceed41",
+    "fixtures/acme-v1/identities.json": "404bc8dbc32d2e1350cc08f87f6f45b4411aac847b8adae7f6f1db3db8520e0c",
+    "fixtures/acme-v1/manifest.json": "16b5e0b332637bd868ba73da146c46223d7aa3cbf5cf804570afabded9ed1705",
+    "fixtures/acme-v1/policy.json": "d3a30829d10df78eda4e1d908e4d733f8629ab9daa078387287a44851c5655bf",
+    "fixtures/acme-v1/proposal.json": "06f11417a670e4e98ad594cad104856b6b814be6cae61b76c16c28bf2e44f51e",
+    "fixtures/import-v1/context.json": "a0b42855fc0e8cbb24e09e9639ec8fd93577687079d175c77fcbf1dbec8049a0",
+    "fixtures/import-v1/package.json": "9bbbf74f0d51df057b17362d0f95292fc161c93658c2fad60e0cb70830c2752f",
+    "fixtures/v2-protocol/action.sha256": "60604145bf7e5a751d1ed289c5bf6f358b377aafb68d43fd090e764f27c4b85b",
+    "fixtures/v2-protocol/proposal.json": "f4fd97759f0b04aa904fdc19d124839518d2bfaa491b92a3651a418eecf9fc89",
+    "migrations/001_case_service.sql": "b0f870350db42d1c398a31e8b89d340afc0827cc4293eb543db2a7d571a202b1",
+    "migrations/002_review_receipts.sql": "6c8983c250f06796ffb713c10657fe226cf7deb18d8967229818e8f392381390",
+    "migrations/003_fact_source_scope.sql": "861f6a66608bcc69f83e3394174ad59040e1d9d16480983847dec6c9ddd67cba",
+    "pyproject.toml": "8a902c909feb825d034254107a441a64f2baa54c1ba925b993427413f8eb73e5",
+    "requirements.lock": "648de2d98e60979d6bc1df8b2fe1a77a42ae3cfc30010250b26f2c4ad9fc3c7c",
+    "schemas/case-proposal.v1.json": "7a5809a9f27a199acd5b065375c72ae9acd82072d592b8645870fd9a5313239c",
+    "schemas/case-proposal.v2.json": "85e2de3b51aac8c85ee54dead7b8fedad8e8d8e123dd6bfd26df66620dc5bdc9",
+    "schemas/case-request.v1.json": "222470b68f06543b11463941aa85191f2be22140043a81ee09b290845fd1ec75",
+    "schemas/case-request.v2.json": "84cde78c694c30425e6b7bc8dfd3d23fe7830183498981e0edac099eb4ac63f8",
+    "schemas/credit-evidence.import.v1.json": "530f2783630d9f91a786b997575acb0a0428c60393671194de5ed8d3ecb5ceaf",
+    "scripts/postgres_integration.py": "a1d1020286284392bdb4b2e5ab490c1dcf0ced0e4170450aabda17f8e40881c1",
+    "scripts/postgres_smoke.py": "59b0f5e9b302403c35c1f6294ff157c5c98addd66622678ce702584667c49512",
+    "scripts/run_database_tests.py": "32974b9803f691abbeba8fb7216efecacaaeeaa695d09c8c45bdd4f329ceb0ce",
+    "tests/contracts/__init__.py": "541b1a4f5391abc81ba7827d66f4d269ae29beb8f827b70c6f1ca21f17679f7b",
+    "tests/contracts/test_agentdojo_adapter.py": "695c5977a30d6004e38d1a3bcaadad2bdc832e92af18adb3589989a271f270fd",
+    "tests/contracts/test_canonicalization.py": "7d8bd1ccd4260ccc787f0c36d4dfb747394b770be9f30b600288b9f1ccacd459",
+    "tests/contracts/test_import_adapter.py": "e1c84ed568d17a48519b6d1de226e4024023794a99d629e82643deabd97b45dd",
+    "tests/contracts/test_model_protocol.py": "bd80eb9d5fa7b8eb0ab3436b2134e9fa28c3fe6fd6cd83f4bc0415a2319d1767",
+    "tests/contracts/test_proposal.py": "b8e20a25dffb51dee4a25bedd56b91ea40968a19a6f0d41af5c451db35e9ebae",
+    "tests/contracts/test_review_metric.py": "11e1b3ac82d7692dc4c472aea92d1d4bd438809f4f4733cddf05b6b00d287323",
+    "tests/contracts/test_review_requests.py": "0d6f98099af5c8e9cbdc7502ee330c5d6c1d26fbb6ea8839be4ce36f91329df9",
+    "tests/contracts/test_service_auth.py": "9a941adaca9055acc38fb268546c7edf521cc3c29a8b030394ae56a67a67a6e0",
+    "tests/contracts/test_v2.py": "1c2dea2f404a0bc6bc5488b350ab382c51e753ef5b1aa1e7e7c5151e8fd817f1",
+    "tests/integration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/integration/test_case_service.py": "9175811027d53200e1e898fabe57976c91246d48bf3f8aa36ea1ea5cd5061da1",
+    "tests/unit/__init__.py": "c7fab61ce3ee5ddce6bc8b242c0926f85fc41b624dbb4aab9ce1b0ec943ae81d",
+    "tests/unit/test_fixtures.py": "77351d46736fd4e60301e38f9e33a546cf7bf066b19ece3d2a5d54a8002a3782",
+    "tests/unit/test_numeric_boundary.py": "441d5fa49937409c840a34c59f2581531b2009fd84e24b08cf90105484e90d17"
+  },
+  "passed98_revision": "234be060bec3acf781c8dc18a58bcfb75ff0ce51",
+  "passed98_source_fixture_config_hashes_sha256": {
+    ".python-version": "922fe0c3de073b01988e23348ea184456161678c5e329e6f34be89be24383f93",
+    "bank_agent/__init__.py": "1565b1afc82f127a4ba3077090cc9b543484ff4439c162f973669496982aa25f",
+    "bank_agent/agentdojo_reference.py": "d66bd11f735cc9bdcc0ef910dc6271096637844bf0356f644bca28b0aea04330",
+    "bank_agent/case_service.py": "67b7b468e6d88985d15bbcbaf37c2adfb79ab6e3f6ca58ac822d60309deddd37",
+    "bank_agent/contracts.py": "7e9245e7dee5ea99e4c4f0a879ba096403b0717fbce42c99c011333567605ff3",
+    "bank_agent/fixtures.py": "592bdd9ebde1fe30d6026303f5a2c4a8434b93fbe68b86ea66c5a0b523fdd07f",
+    "bank_agent/import_adapter.py": "2f31a0ab25a2ece2404ac552ed808436a5ead3c41677ec472e758f6dd2e0a9ae",
+    "bank_agent/model_protocol.py": "6e7db236e4369824d0f298f2da3b19bc01f99ca2f2f99b1229d1f2c8bebace2a",
+    "bank_agent/proposal_v2.py": "d1dad5cc9906a2da285b8899a6b56dec248836a7eb811d18a94a3c7251d3a74c",
+    "bank_agent/review_metric.py": "34dbdea4cc353d5eb4b70e227897be0d9dcad269f89b7d29060abad045c684bc",
+    "bank_agent/service_api.py": "1c993717af00aaae190effa113773b9aba711d0bb7bc15f684e75c8e63ffd1b9",
+    "bank_agent/service_auth.py": "65c3ade3e46ce64db43440b71705678cf84188f95229b2f5d664b19c592c9c9c",
+    "bank_agent/strict_json.py": "3472fb0aa4dccd388549f2de50e65ece8a596cba28bf584f06101c57cbeba41d",
+    "dev-stack.json": "2aa5e16a706cde2a6892f58c4cf1246e725bf7e3347372826005f0523904ba2d",
+    "fixtures/acme-v1/doc-acme-1.txt": "a503883ae9f6181b83acfe1a516311c9d7b941231c85461943f817be9922f306",
+    "fixtures/acme-v1/evidence.json": "55af2201e385b6820be1c8caf474acfd8422611d4be85f42e8b69e6b26ceed41",
+    "fixtures/acme-v1/identities.json": "404bc8dbc32d2e1350cc08f87f6f45b4411aac847b8adae7f6f1db3db8520e0c",
+    "fixtures/acme-v1/manifest.json": "16b5e0b332637bd868ba73da146c46223d7aa3cbf5cf804570afabded9ed1705",
+    "fixtures/acme-v1/policy.json": "d3a30829d10df78eda4e1d908e4d733f8629ab9daa078387287a44851c5655bf",
+    "fixtures/acme-v1/proposal.json": "06f11417a670e4e98ad594cad104856b6b814be6cae61b76c16c28bf2e44f51e",
+    "fixtures/import-v1/context.json": "a0b42855fc0e8cbb24e09e9639ec8fd93577687079d175c77fcbf1dbec8049a0",
+    "fixtures/import-v1/package.json": "9bbbf74f0d51df057b17362d0f95292fc161c93658c2fad60e0cb70830c2752f",
+    "fixtures/v2-protocol/action.sha256": "60604145bf7e5a751d1ed289c5bf6f358b377aafb68d43fd090e764f27c4b85b",
+    "fixtures/v2-protocol/proposal.json": "f4fd97759f0b04aa904fdc19d124839518d2bfaa491b92a3651a418eecf9fc89",
+    "migrations/001_case_service.sql": "b0f870350db42d1c398a31e8b89d340afc0827cc4293eb543db2a7d571a202b1",
+    "migrations/002_review_receipts.sql": "6c8983c250f06796ffb713c10657fe226cf7deb18d8967229818e8f392381390",
+    "pyproject.toml": "8a902c909feb825d034254107a441a64f2baa54c1ba925b993427413f8eb73e5",
+    "requirements.lock": "648de2d98e60979d6bc1df8b2fe1a77a42ae3cfc30010250b26f2c4ad9fc3c7c",
+    "schemas/case-proposal.v1.json": "7a5809a9f27a199acd5b065375c72ae9acd82072d592b8645870fd9a5313239c",
+    "schemas/case-proposal.v2.json": "85e2de3b51aac8c85ee54dead7b8fedad8e8d8e123dd6bfd26df66620dc5bdc9",
+    "schemas/case-request.v1.json": "222470b68f06543b11463941aa85191f2be22140043a81ee09b290845fd1ec75",
+    "schemas/case-request.v2.json": "84cde78c694c30425e6b7bc8dfd3d23fe7830183498981e0edac099eb4ac63f8",
+    "schemas/credit-evidence.import.v1.json": "530f2783630d9f91a786b997575acb0a0428c60393671194de5ed8d3ecb5ceaf",
+    "scripts/postgres_integration.py": "a1d1020286284392bdb4b2e5ab490c1dcf0ced0e4170450aabda17f8e40881c1",
+    "scripts/postgres_smoke.py": "59b0f5e9b302403c35c1f6294ff157c5c98addd66622678ce702584667c49512",
+    "scripts/run_database_tests.py": "32974b9803f691abbeba8fb7216efecacaaeeaa695d09c8c45bdd4f329ceb0ce",
+    "tests/contracts/__init__.py": "541b1a4f5391abc81ba7827d66f4d269ae29beb8f827b70c6f1ca21f17679f7b",
+    "tests/contracts/test_agentdojo_adapter.py": "695c5977a30d6004e38d1a3bcaadad2bdc832e92af18adb3589989a271f270fd",
+    "tests/contracts/test_canonicalization.py": "7d8bd1ccd4260ccc787f0c36d4dfb747394b770be9f30b600288b9f1ccacd459",
+    "tests/contracts/test_import_adapter.py": "e1c84ed568d17a48519b6d1de226e4024023794a99d629e82643deabd97b45dd",
+    "tests/contracts/test_model_protocol.py": "bd80eb9d5fa7b8eb0ab3436b2134e9fa28c3fe6fd6cd83f4bc0415a2319d1767",
+    "tests/contracts/test_proposal.py": "b8e20a25dffb51dee4a25bedd56b91ea40968a19a6f0d41af5c451db35e9ebae",
+    "tests/contracts/test_review_metric.py": "11e1b3ac82d7692dc4c472aea92d1d4bd438809f4f4733cddf05b6b00d287323",
+    "tests/contracts/test_review_requests.py": "0d6f98099af5c8e9cbdc7502ee330c5d6c1d26fbb6ea8839be4ce36f91329df9",
+    "tests/contracts/test_service_auth.py": "9a941adaca9055acc38fb268546c7edf521cc3c29a8b030394ae56a67a67a6e0",
+    "tests/contracts/test_v2.py": "1c2dea2f404a0bc6bc5488b350ab382c51e753ef5b1aa1e7e7c5151e8fd817f1",
+    "tests/integration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/integration/test_case_service.py": "3d1482ff767eec2e5bcfc5085c38dedc08225885aeb7e673b80c7d19d815458a",
+    "tests/unit/__init__.py": "c7fab61ce3ee5ddce6bc8b242c0926f85fc41b624dbb4aab9ce1b0ec943ae81d",
+    "tests/unit/test_fixtures.py": "77351d46736fd4e60301e38f9e33a546cf7bf066b19ece3d2a5d54a8002a3782",
+    "tests/unit/test_numeric_boundary.py": "441d5fa49937409c840a34c59f2581531b2009fd84e24b08cf90105484e90d17"
+  },
+  "logs": {
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-011.log": {
+      "sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df",
+      "bytes": 61
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-011-final.log": {
+      "sha256": "9bf7d334eb6f18e034eee6fb648dda9902a0361946b30341717e8e5711d84cfa",
+      "bytes": 14931
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-011-negative.log": {
+      "sha256": "0c2d40fda01068bd45050d2123e454af80dab0a1331db65b7e271c93dc7053cf",
+      "bytes": 17066
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-011-green.log": {
+      "sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df",
+      "bytes": 61
+    }
+  },
+  "checks": [
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py",
+      "exit": 0,
+      "result": "Previous pending15 DB checks passed on initial7bf35a9 service sources; cleanup confirmed."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py",
+      "exit": 1,
+      "result": "First23 DB checks:22 passed, idempotent-migration test used wrong helper self.service.approved. Repaired test to assert committed data persists across re-migration; no criterion weakened."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+      "exit": 75,
+      "result": "Not admitted; check-011.log"
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+      "exit": 0,
+      "result": "98 passed,75 component/auth +23 real PostgreSQL, zero skips, server17.11, confirmed cleanup. Log check-011-final.log; exact source revision234be06."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+      "exit": 1,
+      "result": "Added2 concrete negative tests:100 ran,2 failed (hidden/missing fact distinction, cross-resource FK absent). No passing result claimed. Source234be06 plus new current negative tests before corrections. Log check-011-negative.log."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+      "exit": 75,
+      "result": "After implementation fixes and migration003, final100-check verification not admitted even with preserved300-second queue wait; no tests/container started. Log check-011-green.log."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_review_requests -v",
+      "exit": 0,
+      "result": "3 closed input-boundary checks passed"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "inline pathlib/re local-link existence check across5 documents",
+      "exit": 0,
+      "result": "42 links resolve"
+    }
+  ],
+  "new_interfaces": [
+    "Worker-bound /v1/research/begin|query|calculate",
+    "Explicit fresh proposal-ID reservation and supersession",
+    "Trusted registered-index coverage tied to eligible manifest",
+    "Immutable context-scoped cache + fresh calculation/query reconstruction at proposal/approval/commit",
+    "Hash-tracked serialized incremental migrations002/003"
+  ],
+  "self_check_findings": [
+    {
+      "id": "RT-ISO-01",
+      "failure": "Hidden future fact reference returned a distinguishable code from missing references",
+      "proof": "test_future_fact_existence_is_indistinguishable_from_missing failed before correction",
+      "change": "Apply cutoff/ACL/issuer filters before resolving fact IDs",
+      "status": "implemented; final verification pending admission"
+    },
+    {
+      "id": "RT-ISO-02",
+      "failure": "Registered fact could point to source belonging to another resource",
+      "proof": "test_fact_cannot_reference_another_resource_source failed before correction",
+      "change": "Migration003 adds composite source/resource FK without rewriting existing invalid records",
+      "status": "implemented; final verification pending admission"
+    }
+  ],
+  "provenance": "Builder authored fixtures, registered-fact labels/coverage/definition gate bits and all tests. No new external/model/domain/independent-review evidence. Existing council allowance unchanged.",
+  "limits": [
+    "Latest two security corrections not yet verified on PostgreSQL; do not claim final100 pass.",
+    "Coverage proves only the explicit registered index, not exhaustive public evidence/domain interpretation.",
+    "Definition approval fixture bit is not practitioner signoff or generic covenant semantics.",
+    "Durable executor/process-crash recovery, full source/import workflow, real provider adapters/runs, full AgentDojo and release evaluation remain pending.",
+    "No AC or full service/race stage promoted to complete from this slice."
+  ],
+  "next_action": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all; if passing, finish S1 authority matrix then persistent S2 executor/recovery. Continue independent local work under existing authority; keep resource-wait task enabled."
+}
