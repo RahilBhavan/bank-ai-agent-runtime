@@ -258,6 +258,27 @@ class CaseService:
                         (env.tenant_id,proposal_id,env.proposal_version,snap.action_hash,reviewer.subject_id))
         return {'kind':'approval_recorded','proposal_id':proposal_id}
 
+    def revoke_approval(self, reviewer: Reviewer, proposal_id: str, action_hash: str):
+        """Prospective exact-action revocation; cannot undo a consumed action."""
+        with self.connect() as con:
+            self._fence(con,reviewer.tenant_id)
+            _,snap=self._load(con,reviewer.tenant_id,proposal_id)
+            env=snap.envelope
+            self._permit(con,reviewer.tenant_id,reviewer.subject_id,env.resource_id,'case.approve',role='reviewer')
+            self._permit(con,reviewer.tenant_id,reviewer.subject_id,env.resource_id,'evidence.read')
+            if not hmac.compare_digest(action_hash,snap.action_hash):raise ServiceError('hash_mismatch')
+            approval=con.execute('SELECT * FROM approval WHERE tenant_id=%s AND proposal_id=%s AND version=%s FOR UPDATE',
+                                 (env.tenant_id,proposal_id,env.proposal_version)).fetchone()
+            if approval is None:raise ServiceError('approval_required')
+            if approval['action_hash']!=snap.action_hash:raise ServiceError('hash_mismatch')
+            if approval['consumed_action_id'] is not None:
+                return {'kind':'already_committed','proposal_id':proposal_id}
+            if not approval['revoked']:
+                con.execute('UPDATE approval SET revoked=true WHERE tenant_id=%s AND proposal_id=%s AND version=%s',
+                            (env.tenant_id,proposal_id,env.proposal_version))
+                con.execute('UPDATE tenant_security SET epoch=epoch+1 WHERE tenant_id=%s',(env.tenant_id,))
+        return {'kind':'approval_revoked','proposal_id':proposal_id}
+
     @staticmethod
     def _result(row):
         return {'kind':'committed','action_id':row['action_id'],'case_id':row['case_id'],

@@ -70,12 +70,15 @@ def create_server(service, verifier: SyntheticTokenVerifier, *, host='127.0.0.1'
                 worker=verifier.worker(auth);_parse(self.body(),EmptyRequest)
                 service.cancel(worker)
                 return {'kind':'cancel_requested'}
-            match=re.fullmatch(r'/v1/proposals/([A-Za-z][A-Za-z0-9_-]{0,63})(?:/(approve|execute|status))?',path)
+            match=re.fullmatch(r'/v1/proposals/([A-Za-z][A-Za-z0-9_-]{0,63})(?:/(approve|revoke|execute|status))?',path)
             if match is None:raise ServiceError('not_found')
             proposal_id,operation=match.groups()
             if self.command=='POST' and operation=='approve':
                 reviewer=verifier.reviewer(auth);request=_parse(self.body(),HashRequest)
                 return service.approve(reviewer,proposal_id,request.action_hash)
+            if self.command=='POST' and operation=='revoke':
+                reviewer=verifier.reviewer(auth);request=_parse(self.body(),HashRequest)
+                return service.revoke_approval(reviewer,proposal_id,request.action_hash)
             if self.command=='POST' and operation=='execute':
                 worker=verifier.worker(auth);request=_parse(self.body(),HashRequest)
                 return service.execute(worker,proposal_id,request.action_hash)

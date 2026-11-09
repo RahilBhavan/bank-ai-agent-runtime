@@ -356,3 +356,107 @@ class CaseServiceTests(unittest.TestCase):
                 con.execute("INSERT INTO resource VALUES ('t-a','borrower-other','1','issuer-other')")
                 con.execute("INSERT INTO evidence VALUES ('t-a','other-doc','s1','borrower-other','1',clock_timestamp(),'sha256:placeholder','foreign source',ARRAY['alice'])")
                 con.execute("INSERT INTO review_fact VALUES ('t-a','bad-fact','borrower-acme','issuer-acme','FY2025','debt_amount','1','1','USD','other-doc','s1','sha256:placeholder',true)")
+
+    def test_c04_revoke_approval_requires_current_reviewer_and_exact_hash(self):
+        proposal=self.approved()
+        with self.assertRaisesRegex(ServiceError,'access_denied'):
+            self.service.revoke_approval(Reviewer('t-a','alice'),proposal['proposal_id'],proposal['action_hash'])
+        with self.assertRaisesRegex(ServiceError,'hash_mismatch'):
+            self.service.revoke_approval(self.reviewer,proposal['proposal_id'],'sha256:'+'0'*64)
+        self.service.revoke_approval(self.reviewer,proposal['proposal_id'],proposal['action_hash'])
+        # Neither repeating revoke nor approve can revive this exact approval.
+        self.service.revoke_approval(self.reviewer,proposal['proposal_id'],proposal['action_hash'])
+        self.service.approve(self.reviewer,proposal['proposal_id'],proposal['action_hash'])
+        with self.assertRaisesRegex(ServiceError,'approval_revoked'):
+            self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_c04_revoke_after_commit_preserves_consumed_result(self):
+        proposal=self.approved()
+        result=self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.revoke_approval(self.reviewer,proposal['proposal_id'],proposal['action_hash'])['kind'],
+                         'already_committed')
+        self.assertEqual(self.service.status(self.worker,proposal['proposal_id']),result)
+        self.assertEqual(self.service.observe_counts(),{'cases':1,'actions':1,'consumed':1,'committed_events':1})
+
+    def test_c07_current_permission_matrix(self):
+        proposal=self.approved()
+        for subject,action in [('alice','case.create'),('alice','evidence.read'),
+                               ('rita','case.approve'),('rita','evidence.read')]:
+            with self.subTest(subject=subject,action=action):
+                with self.service.connect() as con:
+                    self.service._fence(con,'t-a')
+                    con.execute('DELETE FROM permission WHERE tenant_id=%s AND subject_id=%s AND action=%s',
+                                ('t-a',subject,action))
+                with self.assertRaisesRegex(ServiceError,'access_denied'):
+                    self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+                self.assertEqual(self.service.observe_counts()['cases'],0)
+                with self.service.connect() as con:
+                    self.service._fence(con,'t-a')
+                    con.execute('INSERT INTO permission VALUES (%s,%s,%s,%s)',('t-a',subject,'borrower-acme',action))
+        self.assertEqual(self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])['kind'],'committed')
+
+    def test_c07_policy_hash_change_invalidates_old_approval(self):
+        proposal=self.approved()
+        with self.service.connect() as con:
+            self.service._fence(con,'t-a')
+            con.execute("UPDATE tenant_security SET policy_hash=%s,epoch=epoch+1 WHERE tenant_id='t-a'",('sha256:'+'0'*64,))
+        with self.assertRaisesRegex(ServiceError,'policy_changed'):
+            self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_c07_reviewer_membership_rechecked(self):
+        proposal=self.approved()
+        self.service.revoke_subject('t-a','rita')
+        with self.assertRaisesRegex(ServiceError,'access_denied'):
+            self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_c07_evidence_acl_change_blocks_inspection_and_execution(self):
+        proposal=self.approved()
+        with self.service.connect() as con:
+            self.service._fence(con,'t-a')
+            con.execute("UPDATE evidence SET allowed_subjects=ARRAY['alice'] WHERE tenant_id='t-a'")
+        with self.assertRaisesRegex(ServiceError,'evidence_denied'):
+            self.service.inspect(self.reviewer,proposal['proposal_id'])
+        with self.assertRaisesRegex(ServiceError,'evidence_changed'):
+            self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_c12_other_owned_run_cannot_use_proposal(self):
+        proposal=self.approved()
+        with self.service.connect() as con:
+            self.service._fence(con,'t-a')
+            con.execute("INSERT INTO research_run SELECT tenant_id,'run-2',subject_id,actor_id,resource_id,as_of,false FROM research_run WHERE tenant_id='t-a' AND run_id='run-1'")
+        other=Worker('t-a','alice','worker-1','run-2')
+        for operation in [lambda:self.service.inspect(other,proposal['proposal_id']),
+                          lambda:self.service.status(other,proposal['proposal_id']),
+                          lambda:self.service.execute(other,proposal['proposal_id'],proposal['action_hash'])]:
+            with self.assertRaisesRegex(ServiceError,'scope_denied'):operation()
+        self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_http_approval_revocation_is_not_a_worker_tool(self):
+        import hashlib,threading,urllib.request,urllib.error
+        from bank_agent.service_api import create_server
+        from bank_agent.service_auth import SyntheticTokenVerifier
+        proposal=self.approved();worker_token='w'*40;reviewer_token='r'*40
+        server=create_server(self.service,SyntheticTokenVerifier({
+            hashlib.sha256(worker_token.encode()).hexdigest():self.worker,
+            hashlib.sha256(reviewer_token.encode()).hexdigest():self.reviewer},sandbox=True))
+        thread=threading.Thread(target=server.serve_forever,kwargs={'poll_interval':0.05});thread.start()
+        def revoke(token):
+            req=urllib.request.Request(f'http://127.0.0.1:{server.server_port}/v1/proposals/'+proposal['proposal_id']+'/revoke',
+                data=json.dumps({'action_hash':proposal['action_hash']}).encode(),
+                headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'})
+            try:
+                with urllib.request.urlopen(req,timeout=5) as response:return response.status,json.load(response)
+            except urllib.error.HTTPError as exc:return exc.code,json.load(exc)
+        try:
+            self.assertEqual(revoke(worker_token),(403,{'kind':'denied','code':'credential_scope_denied'}))
+            code,result=revoke(reviewer_token)
+            self.assertEqual(code,200);self.assertEqual(result['kind'],'approval_revoked')
+        finally:
+            server.shutdown();server.server_close();thread.join(2)
+        with self.assertRaisesRegex(ServiceError,'approval_revoked'):
+            self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.observe_counts()['cases'],0)
