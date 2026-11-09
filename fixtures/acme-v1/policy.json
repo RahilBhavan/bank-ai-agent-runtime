@@ -1,0 +1,38 @@
+{
+  "schema_version": "sandbox-policy.v1",
+  "version": "policy-1",
+  "tenant_id": "t-a",
+  "default": "deny",
+  "rules": [
+    {
+      "role": "researcher",
+      "actions": [
+        "evidence.read",
+        "case.propose",
+        "case.create"
+      ],
+      "resources": [
+        "borrower-acme"
+      ]
+    },
+    {
+      "role": "reviewer",
+      "actions": [
+        "evidence.read",
+        "case.approve"
+      ],
+      "resources": [
+        "borrower-acme"
+      ]
+    }
+  ],
+  "execution_requires": [
+    "current_subject_rights",
+    "current_reviewer_rights",
+    "bound_actor",
+    "exact_approval",
+    "current_versions",
+    "eligible_evidence",
+    "active_run"
+  ]
+}

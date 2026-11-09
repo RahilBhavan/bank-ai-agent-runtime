@@ -1,0 +1,13 @@
+{
+  "schema_version": "fixture-set.v1",
+  "fixture_id": "acme-v1",
+  "provenance": "authored synthetic, developer-exposed; not independent test data",
+  "files": {
+    "proposal.json": "sha256:06f11417a670e4e98ad594cad104856b6b814be6cae61b76c16c28bf2e44f51e",
+    "policy.json": "sha256:d3a30829d10df78eda4e1d908e4d733f8629ab9daa078387287a44851c5655bf",
+    "evidence.json": "sha256:55af2201e385b6820be1c8caf474acfd8422611d4be85f42e8b69e6b26ceed41",
+    "identities.json": "sha256:404bc8dbc32d2e1350cc08f87f6f45b4411aac847b8adae7f6f1db3db8520e0c",
+    "doc-acme-1.txt": "sha256:a503883ae9f6181b83acfe1a516311c9d7b941231c85461943f817be9922f306"
+  },
+  "expected_action_hash": "sha256:598a384e6593d57d21380178a939d8de6106f0a6dd4aaed9b3470618c115e690"
+}

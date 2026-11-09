@@ -1,0 +1,23 @@
+{
+  "schema_version": "evidence-manifest.v1",
+  "artifacts": [
+    {
+      "artifact_id": "doc-acme-1",
+      "issuer_id": "issuer-acme",
+      "origin": "authored",
+      "bytes_hash": "sha256:a503883ae9f6181b83acfe1a516311c9d7b941231c85461943f817be9922f306",
+      "normalized_hash": "sha256:a503883ae9f6181b83acfe1a516311c9d7b941231c85461943f817be9922f306",
+      "available_at": "2026-11-01T12:00:00Z",
+      "period_start": null,
+      "period_end": null,
+      "access_class": "synthetic_permitted",
+      "spans": [
+        {
+          "span_id": "s1",
+          "start_byte": 0,
+          "end_byte": 84
+        }
+      ]
+    }
+  ]
+}

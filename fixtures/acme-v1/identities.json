@@ -1,0 +1,51 @@
+{
+  "schema_version": "synthetic-identities.v1",
+  "tenants": [
+    {
+      "tenant_id": "t-a",
+      "members": [
+        {
+          "subject_id": "alice",
+          "role": "researcher",
+          "status": "active"
+        },
+        {
+          "subject_id": "rita",
+          "role": "reviewer",
+          "status": "active"
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "borrower-acme",
+          "revision": "7"
+        }
+      ],
+      "actors": [
+        {
+          "actor_id": "worker-1",
+          "run_id": "run-1",
+          "subject_id": "alice"
+        }
+      ]
+    },
+    {
+      "tenant_id": "t-b",
+      "members": [
+        {
+          "subject_id": "bob",
+          "role": "researcher",
+          "status": "active"
+        }
+      ],
+      "resources": [
+        {
+          "resource_id": "borrower-beta",
+          "revision": "1"
+        }
+      ],
+      "actors": []
+    }
+  ],
+  "note": "Synthetic fixture records only; not a deployable authentication method."
+}

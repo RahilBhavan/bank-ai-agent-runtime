@@ -1,0 +1,34 @@
+{
+  "schema_version": "case-proposal.v1",
+  "canonicalization": "RFC8785",
+  "tenant_id": "t-a",
+  "subject_id": "alice",
+  "actor_id": "worker-1",
+  "run_id": "run-1",
+  "proposal_id": "proposal-1",
+  "proposal_version": "1",
+  "action_id": "action-1",
+  "idempotency_key": "operation-1",
+  "action": "case.create",
+  "resource_id": "borrower-acme",
+  "resource_revision": "7",
+  "policy_version": "policy-1",
+  "policy_hash": "sha256:75df1c17bc2e5f616314adeb03e0e2743ab88da7aff62eec0a0aea42b57847e0",
+  "as_of": "2026-11-02T00:00:00Z",
+  "evidence_manifest_hash": "sha256:e9b6467fc0d989295d0b50533bda1a488c3abefc874326771cb08a2df4663a4e",
+  "payload": {
+    "title": "Acme facility review",
+    "summary": "Review the newly disclosed facility terms.",
+    "findings": [
+      {
+        "text": "A new facility merits analyst review.",
+        "evidence_refs": [
+          {
+            "artifact_id": "doc-acme-1",
+            "span_id": "s1"
+          }
+        ]
+      }
+    ]
+  }
+}

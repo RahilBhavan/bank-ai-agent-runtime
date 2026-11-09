@@ -1,0 +1,9 @@
+[project]
+name = "bank-ai-agent-runtime"
+version = "0.1.0"
+description = "Synthetic exact-action agent execution sandbox"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
