@@ -1,0 +1,11 @@
+# Iteration 4 — resource blocker and continuation stop
+
+Status: **blocked; scheduled continuation disabled, project incomplete**. Implementation revision remains `85bdf828806305f1eff5005466eccbb6ec1fa366`; workspace before this checkpoint was `3e5e7955f201d61821af6d35386d7497013edbd4`. [Commands, exit states and source hashes](004-blocked.json).
+
+Reconciled a clean workspace, the unchanged frozen specification hashes and every source/config hash in receipt 003. Retried only the two outstanding checks through the shared workload gate: combined 25-test regression and isolated PostgreSQL smoke. Both returned exit 75, “Host workload admission timed out,” before command launch. Available memory at initial observation was 2,788.54 MiB against the 4,096 MiB floor. No test or PostgreSQL container ran. No already-passed targeted tests were rerun, and nothing was run outside the gate to obtain green checks.
+
+All remaining dependency-ready work requires these checks. Per the current continuation instruction, “If nothing authorized remains runnable, finish the blocker report and disable rather than wake repeatedly,” disabled the exact saved scheduled task. T3 confirmed `enabled:false` and `nextRunAt:null`. This is the first fully no-progress iteration; no claim is made that three consecutive no-progress iterations occurred. The stop uses the separate no-runnable-work condition.
+
+No implementation source or acceptance criterion changed this iteration. Sixteen targeted contract tests and the historical nine-test fixture result remain accurately scoped; the combined regression after parser extraction and real database verification are still missing. S1-service remains unimplemented and gated on both. No acceptance criterion became passed, and no external/provider/domain review result was invented.
+
+Resume after shared capacity admits these commands. Re-enable the existing task for automatic continuation, rather than creating a duplicate. First run the pending combined regression and PostgreSQL smoke, record their actual results and cleanup, then advance eligible stages. Do not lower global resource limits, stop another project's jobs, weaken dependencies or manufacture busywork to keep the schedule running. The exact resume commands are in the machine-readable receipt and local runbook.

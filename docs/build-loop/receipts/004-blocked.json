@@ -1,0 +1,57 @@
+{
+  "iteration": 4,
+  "status": "blocked",
+  "code_revision": "85bdf828806305f1eff5005466eccbb6ec1fa366",
+  "workspace_revision": "3e5e7955f201d61821af6d35386d7497013edbd4",
+  "recorded_at": "2026-11-09T17:08:49.970803+00:00",
+  "source_hashes": {
+    "bank_agent/contracts.py": "7e9245e7dee5ea99e4c4f0a879ba096403b0717fbce42c99c011333567605ff3",
+    "bank_agent/strict_json.py": "3472fb0aa4dccd388549f2de50e65ece8a596cba28bf584f06101c57cbeba41d",
+    "bank_agent/fixtures.py": "592bdd9ebde1fe30d6026303f5a2c4a8434b93fbe68b86ea66c5a0b523fdd07f",
+    "tests/contracts/test_proposal.py": "b8e20a25dffb51dee4a25bedd56b91ea40968a19a6f0d41af5c451db35e9ebae",
+    "tests/contracts/test_canonicalization.py": "7d8bd1ccd4260ccc787f0c36d4dfb747394b770be9f30b600288b9f1ccacd459",
+    "requirements.lock": "6bac62ef7a0988e725659e307921e57d03e947c672dc2dc3257be4bd3e518d80",
+    "pyproject.toml": "e23336e151108f6d9b52c0c8eec4b1bc2066b21f87c30e630172cd719da55a39",
+    "schemas/case-request.v1.json": "222470b68f06543b11463941aa85191f2be22140043a81ee09b290845fd1ec75",
+    "schemas/case-proposal.v1.json": "7a5809a9f27a199acd5b065375c72ae9acd82072d592b8645870fd9a5313239c",
+    "fixtures/acme-v1/manifest.json": "16b5e0b332637bd868ba73da146c46223d7aa3cbf5cf804570afabded9ed1705"
+  },
+  "source_hashes_rechecked": true,
+  "frozen_spec_hashes_rechecked": true,
+  "admission_snapshot": {
+    "available_mib": 2788.54296875,
+    "min_available_mib": 4096,
+    "reason": "available memory below admission floor"
+  },
+  "checks": [
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest discover -s tests -v",
+      "exit_code": 75,
+      "executed": false,
+      "output": "Workload admission failed: Host workload admission timed out"
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- python3 scripts/postgres_smoke.py",
+      "exit_code": 75,
+      "executed": false,
+      "output": "Workload admission failed: Host workload admission timed out"
+    }
+  ],
+  "scheduler": {
+    "scheduled_task_id": "scheduled-task:command:mcp:5acfdecf-4be1-4838-9fc9-ecbb4534689d:schedule-task:bank-ai-agent-runtime-build-loop-20261109-v1",
+    "enabled": false,
+    "next_run_at": null,
+    "disable_confirmed_by_tool": true
+  },
+  "stop_reason": "No dependency-ready work can proceed under the shared gate; current user prompt instructs disabling when no authorized work remains runnable. This is the first fully no-progress iteration, not a claimed three-iteration threshold.",
+  "implementation_changed": false,
+  "test_results_changed": false,
+  "resume_prerequisite": "Sufficient fair shared workload admission; no permission to alter host policy or terminate other project jobs.",
+  "resume_steps": [
+    "Re-enable the existing task if automatic continuation is wanted; do not create a second schedule.",
+    "Run the exact two pending gated checks.",
+    "Verify S0-fixtures/S1-contracts only after combined regression passes, and S0 only after real PostgreSQL smoke passes.",
+    "Proceed to S1-service after both dependencies are verified."
+  ],
+  "limits": "No check executed this iteration. Existing targeted pass results are preserved, not upgraded to a complete regression. No case service, production readiness, live-provider result or independent validation claimed."
+}
