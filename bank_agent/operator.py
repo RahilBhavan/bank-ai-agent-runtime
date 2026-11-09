@@ -62,7 +62,7 @@ def owned_connection(socket_dir,schema,*,sandbox,environ):
     if (path.parent.parent!=base or path.name!='s' or not re.fullmatch('pg-[a-f0-9]{8}',path.parent.name)
             or path.resolve()!=path):raise OperatorError('owned_socket_required')
     return make_conninfo(host=str(path),port='5432',user='postgres',dbname='postgres',
-                         connect_timeout='2',sslmode='disable',passfile='/dev/null')
+                         connect_timeout='2',sslmode='disable',password='unused_owned_sandbox_fixture')
 
 
 def exit_code(result):
