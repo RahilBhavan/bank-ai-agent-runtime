@@ -15,3 +15,9 @@ Preflight checks passed: 12 unique acyclic stages with S0 selected; all 16 accep
 The scheduled task is created once with an idempotent client request ID. No preexisting schedules existed in this project. Binding uses `bindToCurrentThread:true`; no separate thread or model settings were created. Enabled/next-run state will be recorded from the activation response below. A future scheduled iteration—not setup—starts S0.
 
 Scope-sensitive changes for Rahil's review: AGENTS.md now records local build/scheduler authority, preserving all other boundaries. README, product metadata, build guidance and Q1 reflect that later instruction. The 16 acceptance criteria did not change. Original review/checksums are explicitly historical and remain verifiable through the planning baseline commit.
+
+## Activation result
+
+T3 returned `enabled:true`, the exact intended existing-thread binding, interval `300000` ms, and first `nextRunAt:2026-11-09T16:44:37.273Z` (November 9 at 11:44:37 AM EST). Last run is `never` at setup: the schedule is active, but S0/application implementation has not yet executed. The saved prompt matches the scheduler response exactly. Task ID is persisted in BUILD-STATE.json so future iterations can disable the exact task without listing schedules.
+
+Setup is complete. The loop will implement, check and checkpoint the stage graph. It stops on completion/user stop, or reports and disables when only unavailable authorization/validation remains; it never marks missing live-provider or human evidence as passing.
