@@ -1,0 +1,83 @@
+{
+  "stage": "S0",
+  "status": "in_progress",
+  "iteration": 1,
+  "recorded_at": "2026-11-09T16:50:55.380410+00:00",
+  "code_revision": "6d2f6a63fa87a3d6f2ae992c54de64e304c31ef7",
+  "code_tree": "f6bfb0aaa217293dd4c94b9ffbe73003f2bc043d",
+  "environment": {
+    "python": "3.14.7",
+    "docker_server_observed": "29.7.2",
+    "postgres_server": "not_run"
+  },
+  "hashes": {
+    "bank_agent/fixtures.py": "60d4a56b19ea164f48ac8c762f162f7a4c445e6dc5f4092a71a5f757fd02880f",
+    "scripts/postgres_smoke.py": "59b0f5e9b302403c35c1f6294ff157c5c98addd66622678ce702584667c49512",
+    "tests/unit/test_fixtures.py": "77351d46736fd4e60301e38f9e33a546cf7bf066b19ece3d2a5d54a8002a3782",
+    "pyproject.toml": "ca1f319b887bec6193c2e4c24d8c189367d99fecb621d9b57a72f83e6a55c0ab",
+    ".python-version": "922fe0c3de073b01988e23348ea184456161678c5e329e6f34be89be24383f93",
+    "dev-stack.json": "1a876c0df5024915a8e1f48e42185839d00bc5f188b28b733489ea805d71fd14",
+    "fixtures/acme-v1/manifest.json": "16b5e0b332637bd868ba73da146c46223d7aa3cbf5cf804570afabded9ed1705"
+  },
+  "checks": [
+    {
+      "command": "python3 -m bank_agent.fixtures fixtures/acme-v1",
+      "exit_code": 0,
+      "result": {
+        "kind": "verified",
+        "files_checked": 5,
+        "action_hash": "sha256:598a384e6593d57d21380178a939d8de6106f0a6dd4aaed9b3470618c115e690",
+        "manifest_hash": "sha256:16b5e0b332637bd868ba73da146c46223d7aa3cbf5cf804570afabded9ed1705"
+      }
+    },
+    {
+      "command": "fixture CLI against owned scratch copy with changed artifact",
+      "exit_code": 2,
+      "expected_rejection": true,
+      "result": {
+        "kind": "invalid",
+        "code": "fixture_hash_mismatch"
+      }
+    },
+    {
+      "command": "fixture CLI against owned scratch copy with duplicate manifest key",
+      "exit_code": 2,
+      "expected_rejection": true,
+      "result": {
+        "kind": "invalid",
+        "code": "duplicate_json_key"
+      }
+    },
+    {
+      "command": "python3 -m py_compile bank_agent/fixtures.py scripts/postgres_smoke.py tests/unit/test_fixtures.py",
+      "exit_code": 0,
+      "scope": "syntax only"
+    },
+    {
+      "command": "timeout --signal=TERM --kill-after=5s 40s /usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime -- python3 -m unittest discover -s tests/unit -v",
+      "exit_code": 124,
+      "executed": false,
+      "output": "Workload admission failed: Interrupted before launch"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "resource_observation": {
+    "available_mib": 2461.30078125,
+    "floor_mib": 4096,
+    "admission_blocked": "available memory below admission floor",
+    "own_queued_tickets_after_timeout": []
+  },
+  "pending": [
+    "unit suite",
+    "isolated PostgreSQL commit/rollback/restart smoke",
+    "application schemas and service ACs"
+  ],
+  "next_commands": [
+    "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- python3 -m unittest discover -s tests/unit -v",
+    "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- python3 scripts/postgres_smoke.py"
+  ],
+  "limits": "Fixture integrity only. General canonicalization, proposal validation, service authorization and PostgreSQL behavior remain unverified. No application acceptance criterion is marked passed."
+}

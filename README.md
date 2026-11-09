@@ -1,6 +1,6 @@
 # Bank AI — Agent Execution & Evaluation
 
-**Build loop authorized · 2026-11-09 · implementation not yet started.**
+**Build loop active · S0 implementation in progress · 2026-11-09.**
 
 Rahil requested a loop to build the project after the planning handoff. [BUILD-LOOP.md](BUILD-LOOP.md) governs current execution; [BUILD-STATE.json](BUILD-STATE.json) records resumable progress and actual checks. The documents below remain the design baseline; domain/security approval is not implied by build authorization.
 
@@ -23,4 +23,4 @@ The flagship is standalone. A versioned evidence import may later connect the [c
 
 Primary public sources were read on November 9, 2026. Three existing repositories were inspected read-only at pinned commits, including selected live source via GitHub API. No repository was run. Proposed tests, benchmark sizes and release thresholds below are specifications, not experiment results. Self-checks cover packet consistency and links; security, domain and independent reviews remain pending.
 
-The next scheduled iteration starts S0 and advances the dependency-ordered implementation. No deadline or effort budget was supplied. The earlier planning-only stop is superseded by the new local build-loop instruction; paid provider usage, production identity/deployment and external actions keep their separate gates. [Setup receipt](docs/build-loop/setup-receipt.md) records the active schedule and checks. Planning-era integrity evidence remains at the baseline commit recorded in state.
+S0 now includes a frozen fixture loader and isolated PostgreSQL smoke tooling. Fixture CLI checks passed; the unit suite and database smoke await shared capacity. See the [local runbook](docs/run-local.md) and [latest receipt](docs/build-loop/receipts/001-s0.md). The next iteration resumes S0 before advancing the dependency-ordered implementation. No deadline or effort budget was supplied. The earlier planning-only stop is superseded by the new local build-loop instruction; paid provider usage, production identity/deployment and external actions keep their separate gates. [Setup receipt](docs/build-loop/setup-receipt.md) records the active schedule and checks. Planning-era integrity evidence remains at the baseline commit recorded in state.

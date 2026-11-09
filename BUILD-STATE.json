@@ -3,7 +3,7 @@
   "project_root": "/home/rahil/projects/bank-ai-agent-runtime",
   "original_user_request": "GO through and create a loop that will build out the entire project",
   "authorized_on": "2026-11-09",
-  "status": "ready",
+  "status": "in_progress",
   "planning_baseline_commit": "fc43983e691954707c15839163f9a9787d484675",
   "owner": {
     "thread_id": "mcp:fefe9dd1-76fa-4dc8-9f90-a93a6c179235",
@@ -18,22 +18,34 @@
     "project_id": "mcp:1001c930-095e-405b-8cc8-4bfb2868fc27",
     "last_run_status": "never"
   },
-  "iteration": 0,
+  "iteration": 1,
   "next_stage": "S0",
-  "last_receipt": "docs/build-loop/setup-receipt.md",
+  "last_receipt": "docs/build-loop/receipts/001-s0.md",
   "same_blocker_count": 0,
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "host-capacity",
+      "stage": "S0",
+      "kind": "resource_admission",
+      "reason": "Shared gate available memory below 4096 MiB floor; unit tests did not launch. PostgreSQL smoke remains pending.",
+      "continue_when": "Shared workload gate admits the queued project fairly",
+      "requires_user_input": false
+    }
+  ],
   "stages": [
     {
       "id": "S0",
       "depends_on": [],
-      "status": "pending",
+      "status": "in_progress",
       "required_evidence": [
         "fixture hashes",
         "local toolchain/owned PostgreSQL route"
       ],
-      "receipts": [],
-      "code_revision": null
+      "receipts": [
+        "docs/build-loop/receipts/001-s0.md",
+        "docs/build-loop/receipts/001-s0.json"
+      ],
+      "code_revision": "6d2f6a63fa87a3d6f2ae992c54de64e304c31ef7"
     },
     {
       "id": "S1-contracts",
@@ -296,6 +308,12 @@
       "event": "loop_enabled",
       "date": "2026-11-09",
       "summary": "T3 confirmed enabled, same-thread binding, five-minute interval; first S0 run scheduled for 2026-11-09T16:44:37.273Z. Setup checks passed; application not yet implemented."
+    },
+    {
+      "event": "implementation_checkpoint",
+      "date": "2026-11-09T16:50:55.380973+00:00",
+      "summary": "S0 frozen fixtures and integrity boundary implemented; valid/tamper/duplicate CLI checks passed. Full unit suite and real PostgreSQL smoke await shared capacity; no application AC passes claimed.",
+      "code_revision": "6d2f6a63fa87a3d6f2ae992c54de64e304c31ef7"
     }
   ]
 }
