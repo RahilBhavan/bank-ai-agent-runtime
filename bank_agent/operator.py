@@ -80,7 +80,9 @@ def main(argv=None):
     args=parser.parse_args(argv)
     try:
         dsn=owned_connection(args.socket_dir,args.schema,sandbox=args.sandbox,environ=os.environ)
-        with args.request.open('rb') as stream:command=parse_command(stream.read(65537))
+        try:
+            with args.request.open('rb') as stream:command=parse_command(stream.read(65537))
+        except OSError as exc:raise OperatorError('input_unavailable') from exc
         service=CaseService(dsn,schema=args.schema)
         executor=DurableExecutor(service);worker=command.context.principal()
         if command.operation=='prepare':
@@ -91,7 +93,7 @@ def main(argv=None):
     except OperatorError as exc:result={'kind':'invalid','code':str(exc)};code=2
     except ServiceError as exc:result={'kind':'denied','code':safe_code(exc)};code=4
     except (psycopg.Error,TimeoutError,ConnectionError):result={'kind':'unknown','code':'outcome_unknown'};code=3
-    except OSError:result={'kind':'invalid','code':'input_unavailable'};code=2
+    except OSError:result={'kind':'unknown','code':'outcome_unknown'};code=3
     print(canonical_json(result).decode('utf-8'))
     return code
 
