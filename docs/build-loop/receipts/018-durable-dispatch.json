@@ -1,0 +1,145 @@
+{
+  "schema_version": "build-receipt.v1",
+  "created_at": "2026-11-09T23:08:13.229809+00:00",
+  "stage": "S2 durable observation source preparation; S1 dependencies remain verification-pending",
+  "code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+  "documentation_revision": "36107e40b1594d57ee86f9623e7bc5d2bdbe845d",
+  "source_manifests": {
+    "docs/build-loop/receipts/018-import-red-hashes.json": "84846782047d5c1148822472303bbf55bf9966a3bb6f354b6d51936f694b8739",
+    "docs/build-loop/receipts/018-source-hashes.json": "9840f652f769fac81dff021825da8095712da66b85547fe2bbe1b2cde6724e12",
+    "docs/build-loop/receipts/018-timestamp-red-hashes.json": "2c579b37c8a0e56e69002218e9b5e5021558d851befa5eea299f4df6c2c7eae3"
+  },
+  "checks": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.integration.test_recovery.RecoveryTests.test_c09_death_after_prepare > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-red.log 2>&1",
+      "exit": 1,
+      "result": "Test-first module load failed: dispatch module absent. No actual process or DB test executed; initial uncommitted test bytes were not separately captured."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_dispatch_observation.DispatchObservationTests.test_malformed_commit_time_rejects > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-time-red.log 2>&1",
+      "exit": 1,
+      "code_revision": "4703c1acc598b69ef391d9a14eb51b3f2a1f5329",
+      "result": "One pure method failed: malformed committed_at was accepted."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_dispatch_observation.DispatchObservationTests.test_malformed_commit_time_rejects > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-time-green.log 2>&1",
+      "exit": 0,
+      "code_revision": "6f00da017a73462a0aa3e2a474e45bddb66c59e9",
+      "result": "One pure timestamp boundary method passed after UTC parsing fix."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_database_runner_import.DatabaseRunnerImportTests.test_spawn_import_does_not_discover_or_require_dsn > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-import-red.log 2>&1",
+      "exit": 1,
+      "code_revision": "e0482ca2223adb6cf9fba33632357db49b9e9100",
+      "result": "One import method errored: __mp_main__ import executed DSN check. This is import evidence,not a child-process/database run."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_database_runner_import.DatabaseRunnerImportTests.test_spawn_import_does_not_discover_or_require_dsn > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-import-green.log 2>&1",
+      "exit": 0,
+      "code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+      "result": "One guarded import method passed; no DSN or recursive test discovery."
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_dispatch_observation.DispatchObservationTests.test_exact_commit_identity_and_closed_shape > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-identity-green.log 2>&1",
+      "exit": 0,
+      "code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+      "result": "One pure method passed valid receipt positive control plus changed identity/hash/kind/unknown-field negatives."
+    },
+    {
+      "command": "env -u BANK_AGENT_TEST_DSN /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/run_database_tests.py > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-missing-dsn.log 2>&1",
+      "exit": 1,
+      "code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+      "result": "Expected CLI rejection without real DSN preserved. No test run or DB pass."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-combined.log 2>&1",
+      "exit": 75,
+      "code_revision": "6f00da017a73462a0aa3e2a474e45bddb66c59e9",
+      "result": "Owned superseded admission wait interrupted before launch to fix spawn-runner import. Exact command PID643556 matched, pidfd SIGINT only this owned wrapper; no admitted job/container or other project changed. No tests ran."
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all > /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-final.log 2>&1",
+      "exit": 75,
+      "code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+      "result": "300-second shared admission timeout; no tests ran, no owned PostgreSQL container created."
+    }
+  ],
+  "logs": {
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-capacity.json": {
+      "sha256": "f90367ee685889b3edb83436a87a0b5848776592126bad3674c9625e9197e903",
+      "bytes": 2703
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-combined.log": {
+      "sha256": "6a32e6e0f6ca2b105dc3b8f0ebcd9b202ead413ff7577e81746acc38f0bc34c1",
+      "bytes": 53
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-final.log": {
+      "sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df",
+      "bytes": 61
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-identity-green.log": {
+      "sha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "bytes": 98
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-import-green.log": {
+      "sha256": "d10ffbd9f0faa72cd6837063279524e199b59fbc3d035051302a1e8dbc4b36ad",
+      "bytes": 98
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-import-red.log": {
+      "sha256": "361922c14f1fbf8f62e91a919c0387cf2bb03c0e1f8a4152c4bf5b09d8e08448",
+      "bytes": 1146
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-missing-dsn.log": {
+      "sha256": "03481440a21f1b7378cac146c14ebf9a0be730e044f77d886a3007ab879dd5d8",
+      "bytes": 64
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-red.log": {
+      "sha256": "b1b11da936acad72c0129d26869f07044634415fd97f88b39de3af0c5873cea4",
+      "bytes": 750
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-time-green.log": {
+      "sha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "bytes": 98
+    },
+    "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-018-time-red.log": {
+      "sha256": "f72f05969a87cca9986624c353bf192bb29c1bbb31481bf0ea069078e3b021b0",
+      "bytes": 764
+    }
+  },
+  "implemented": [
+    "Migration004 dispatch operation projection and append-only observation events; exact prior proposal/action/key retained",
+    "Prepared-before-send, generation-CAS observations, no automatic resend from unknown",
+    "Matching closed commit observation, typed unknown/denied/manual states and same-DB cancellation observation",
+    "Seven authored child-death schedules, four unknown/scope/generation checks, two cancellation controls; none executed yet",
+    "Spawn-safe guarded database test entry point; missing-DSN and zero/skipped/failing-suite gates retained"
+  ],
+  "inventory_not_execution": {
+    "contracts": 84,
+    "unit": 24,
+    "integration": 64,
+    "combined": 172
+  },
+  "observed_targeted_methods_passed": 3,
+  "database_tests_executed_this_iteration": 0,
+  "model_runs": 0,
+  "source_notes": {
+    "url": "https://docs.python.org/3.14/library/multiprocessing.html#safe-importing-of-main-module",
+    "retrieved_title_version": "Python3.14.10",
+    "owned_interpreter": "Python3.14.7",
+    "fact": "Spawn/forkserver main modules must be importable without process-start side effects; guarded entry point documented.",
+    "inference": "The previous top-level database runner would recursively discover on spawn; targeted import test actually reproduced its DSN side effect. Full child compatibility awaits actual gated tests.",
+    "limitation": "Original documentation bytes/hash not captured. No interpreter upgrade or vendor/model change."
+  },
+  "evidence_ownership": {
+    "builder": "Single gpt-6.1-sol owner authored code,fixtures,expected labels,fault schedules and receipts. No independent annotator/reviewer result.",
+    "domain_human": "Existing independent security/domain and human-value validation remains pending.",
+    "benchmark": "No new AgentDojo acquisition/run/score. Reference replay remains exposed component evidence,not a model run or banking validation."
+  },
+  "remaining": [
+    "Full172-check PostgreSQL regression including prior corrected S1 control",
+    "Actual child-death,loss/status,CAS and cancellation checks; no C09/C10/C14 promotion",
+    "Broader stale-worker/cancellation schedules and operator retry flow,CLI/runtime integration",
+    "Remaining S3/S4/S5/FINAL-local stages; provider/live and independent/domain prerequisites separately gated"
+  ],
+  "next_action": "Existing continuation waits for fair shared admission,then runs scripts/postgres_integration.py --all on current runtime. Diagnose actual failures before any stage promotion; continue remaining local implementation. No second loop or schedule."
+}

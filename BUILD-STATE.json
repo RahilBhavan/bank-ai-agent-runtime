@@ -20,16 +20,16 @@
     "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
     "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
   },
-  "iteration": 14,
+  "iteration": 15,
   "next_stage": "S1-service",
-  "last_receipt": "docs/build-loop/receipts/016-owned-postgres-api.md",
+  "last_receipt": "docs/build-loop/receipts/018-durable-dispatch.md",
   "same_blocker_count": 0,
   "blockers": [
     {
       "id": "shared-workload-admission",
       "stage": "S1-service",
       "kind": "temporary_resource",
-      "reason": "Corrected154-check regression queued300s but not admitted behind shared jobs. Memory/pressure healthy at final status; preserve fair queue and existing schedule.",
+      "reason": "Expanded172-check PostgreSQL/process suite not admitted within300s behind other jobs. Memory/pressure healthy at latest status. No S1/S2 promotion or resource-failure increment.",
       "requires_user_input": false
     }
   ],
@@ -119,10 +119,11 @@
         "docs/build-loop/receipts/013-expiry-and-fences.json",
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
-        "docs/build-loop/receipts/016-owned-postgres-api.json"
+        "docs/build-loop/receipts/016-owned-postgres-api.json",
+        "docs/build-loop/receipts/018-durable-dispatch.json"
       ],
-      "code_revision": "1f05137e053c3714288acfaee68ea766771ea621",
-      "verification_note": "Current154-check full run had one invalid C07 fixture,now corrected; rerun not admitted. Other153 passed. Full stage remains unpromoted; owned API smoke and cleanup verified."
+      "code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+      "verification_note": "Current172-check actual PostgreSQL regression not admitted. Retain earlier individual results; no full-stage promotion."
     },
     {
       "id": "S1-races",
@@ -141,10 +142,11 @@
         "docs/build-loop/receipts/013-expiry-and-fences.json",
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
-        "docs/build-loop/receipts/016-owned-postgres-api.json"
+        "docs/build-loop/receipts/016-owned-postgres-api.json",
+        "docs/build-loop/receipts/018-durable-dispatch.json"
       ],
-      "code_revision": "1f05137e053c3714288acfaee68ea766771ea621",
-      "verification_note": "Current154-check full run had one invalid C07 fixture,now corrected; rerun not admitted. Other153 passed. Full stage remains unpromoted; owned API smoke and cleanup verified."
+      "code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+      "verification_note": "Current172-check actual PostgreSQL regression not admitted. Retain earlier individual results; no full-stage promotion."
     },
     {
       "id": "S2-recovery",
@@ -157,8 +159,12 @@
         "C10",
         "C14"
       ],
-      "receipts": [],
-      "code_revision": null
+      "receipts": [
+        "docs/build-loop/receipts/018-durable-dispatch.json"
+      ],
+      "code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+      "source_preparation": "Durable observations/migration004 and process/status/cancel tests implemented; database execution and S1 dependencies unverified.",
+      "verification_note": "Stage remains pending dependency evidence; targeted protocol/import checks do not verify recovery. Broader late-worker/cancel,operator retry and CLI/runtime remain open."
     },
     {
       "id": "S3-runtime",
@@ -388,7 +394,7 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Current172-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
     },
     "AC-03": {
       "status": "partial",
@@ -403,7 +409,7 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Current172-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
     },
     "AC-04": {
       "status": "partial",
@@ -416,7 +422,7 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Current172-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
     },
     "AC-05": {
       "status": "verified",
@@ -425,7 +431,7 @@
         "docs/build-loop/receipts/012-approval-revocation.json",
         "docs/build-loop/receipts/013-expiry-and-fences.json"
       ],
-      "remaining": "Exact expiry checks passed again within5cd947e run; corrected complete154-check source revalidation pending. No new criterion promotion.",
+      "remaining": "Exact expiry checks passed again within5cd947e run; corrected complete172-check source revalidation pending. No new criterion promotion.",
       "code_revision": "d42c6ebb1aefec201686790bd70467c35292b8d0"
     },
     "AC-06": {
@@ -439,7 +445,7 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Current172-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
     },
     "AC-07": {
       "status": "partial",
@@ -452,7 +458,7 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Current172-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
     },
     "AC-08": {
       "status": "partial",
@@ -465,7 +471,7 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Current172-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
     },
     "AC-09": {
       "status": "partial",
@@ -475,9 +481,10 @@
         "docs/build-loop/receipts/013-expiry-and-fences.json",
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
-        "docs/build-loop/receipts/016-owned-postgres-api.json"
+        "docs/build-loop/receipts/016-owned-postgres-api.json",
+        "docs/build-loop/receipts/018-durable-dispatch.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Durable source/process-death/status/cancel tests authored,not executed. Current172-check PostgreSQL suite not admitted; broader schedules and operator/runtime integration remain pending."
     },
     "AC-10": {
       "status": "partial",
@@ -487,9 +494,10 @@
         "docs/build-loop/receipts/013-expiry-and-fences.json",
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
-        "docs/build-loop/receipts/016-owned-postgres-api.json"
+        "docs/build-loop/receipts/016-owned-postgres-api.json",
+        "docs/build-loop/receipts/018-durable-dispatch.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Durable source/process-death/status/cancel tests authored,not executed. Current172-check PostgreSQL suite not admitted; broader schedules and operator/runtime integration remain pending."
     },
     "AC-11": {
       "status": "not_run",
@@ -506,7 +514,7 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Current172-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
     },
     "AC-13": {
       "status": "partial",
@@ -519,7 +527,7 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Current172-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
     },
     "AC-14": {
       "status": "partial",
@@ -529,9 +537,10 @@
         "docs/build-loop/receipts/013-expiry-and-fences.json",
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
-        "docs/build-loop/receipts/016-owned-postgres-api.json"
+        "docs/build-loop/receipts/016-owned-postgres-api.json",
+        "docs/build-loop/receipts/018-durable-dispatch.json"
       ],
-      "remaining": "Corrected154-check full PostgreSQL regression not admitted; retain criterion-specific S1/recovery/runtime/import/trace/evaluation and actual-model/independent/domain gates. Receipt016 gives individual outcomes,not blanket completion."
+      "remaining": "Durable source/process-death/status/cancel tests authored,not executed. Current172-check PostgreSQL suite not admitted; broader schedules and operator/runtime integration remain pending."
     },
     "AC-15": {
       "status": "not_run",
@@ -571,9 +580,9 @@
   ],
   "frozen_spec_hashes": {
     "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
-    "ARCHITECTURE.md": "84c02df39c942bc148a62c62b750bb8c9261405d8a2c40d73b87fc4277993092",
+    "ARCHITECTURE.md": "ca72575ffcef3fb6fd74ff5486b30830a184e29155f51b3cda20f0a068d35a8b",
     "docs/specs/contracts-and-traces.md": "c8a016d0e0bc016727a2f4e8066d91f43bf252c9a14ceb10ade0aba2c2d7ca52",
-    "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
+    "DATA-AND-EVALUATION.md": "d2e6277d9db38f3e12217b46fcd89f7a2366d79d2a515d756da3444142ba716f"
   },
   "history": [
     {
@@ -682,16 +691,22 @@
       "date": "2026-11-09T22:41:55.980030+00:00",
       "code_revision": "1f05137e053c3714288acfaee68ea766771ea621",
       "summary": "RT-OPS02 API harness implemented; actual PostgreSQL17.11 smoke passed. Combined154 checks:153 passed,one invalid policy test fixture corrected. Corrected rerun not admitted; preserve waiting mode and no failure-counter increment. See receipt016."
+    },
+    {
+      "event": "implementation_checkpoint",
+      "date": "2026-11-09T23:08:13.229809+00:00",
+      "code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+      "summary": "Direct user continuation: durable dispatch source/migration004 and13 database/process checks plus5 unit methods prepared. Three targeted protocol/import methods pass; final172-check actual PostgreSQL run not admitted. No stage/AC promotion; existing wait/authority policy retained. Receipt018; no repetitive receipt017 for resource-only wait."
     }
   ],
-  "resume_prerequisite": "Fair shared admission for corrected154-check actual PostgreSQL regression on1f05137. Local Docker API harness now smoke-verified; no CLI dependency or shared daemon change.",
+  "resume_prerequisite": "Fair shared admission for172-check actual PostgreSQL/process suite on d0b121f runtime; preserve exact model,scope,review/repair and external-action gates.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
-    "observed_available_mib": 12529.53125,
+    "observed_available_mib": 19367.42578125,
     "minimum_available_mib": 4096,
     "mode": "lightweight status only until admission permits; no repetitive receipts or failed-iteration increments",
-    "last_reason": "shared slot occupied;300s fair-admission wait expired; memory/pressure not blocked at status"
+    "last_reason": "shared slot occupied; corrected expanded regression not admitted; quiet status-only resource ticks preserved"
   },
   "maintenance_checkpoint": {
     "created_at": "2026-11-09T17:38:00.318860+00:00",
@@ -702,7 +717,7 @@
     "source_baseline_preserved": true,
     "resolution": "User explicitly requested continued implementation; no HTTP health measurement inferred."
   },
-  "spec_revision": "runtime-spec.revision7-provider-http-profile",
+  "spec_revision": "runtime-spec.revision8-durable-observations",
   "spec_migrations": [
     {
       "date": "2026-11-09T17:52:12.589884+00:00",
@@ -823,6 +838,23 @@
       },
       "change": "Add explicit HTTP profile,independent evidence regime,internal call IDs/wire/settings/role metadata and numeric loopback bind. model-event.v1 remains closed; case v1/v2 bytes,approval binding,AC/C thresholds and review/repair allowance unchanged.",
       "source_receipt": "docs/build-loop/receipts/015-provider-component.json"
+    },
+    {
+      "date": "2026-11-09T23:08:13.229809+00:00",
+      "from_spec_hashes": {
+        "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+        "ARCHITECTURE.md": "84c02df39c942bc148a62c62b750bb8c9261405d8a2c40d73b87fc4277993092",
+        "docs/specs/contracts-and-traces.md": "c8a016d0e0bc016727a2f4e8066d91f43bf252c9a14ceb10ade0aba2c2d7ca52",
+        "DATA-AND-EVALUATION.md": "0f6f56d58eabe77d0a1981b300c9a5a1361cea027185fe04724c8baaf3eb24a7"
+      },
+      "to_spec_hashes": {
+        "docs/specs/product.md": "1207ddf995111d2f132fe1123f3e9d621d0b76b97e9ff04e0f4c30a4cfa3ab53",
+        "ARCHITECTURE.md": "ca72575ffcef3fb6fd74ff5486b30830a184e29155f51b3cda20f0a068d35a8b",
+        "docs/specs/contracts-and-traces.md": "c8a016d0e0bc016727a2f4e8066d91f43bf252c9a14ceb10ade0aba2c2d7ca52",
+        "DATA-AND-EVALUATION.md": "d2e6277d9db38f3e12217b46fcd89f7a2366d79d2a515d756da3444142ba716f"
+      },
+      "change": "Add internal durable observation schema004 and explicit fault/test ownership; unchanged case v1/v2 schemas,approval/hash binding,allAC/C criteria and review allowance. Source preparation does not bypass pending S1/S2 evidence.",
+      "source_receipt": "docs/build-loop/receipts/018-durable-dispatch.json"
     }
   ],
   "owned_cleanup_pending": [],
@@ -831,9 +863,9 @@
     "passing_database_checks": 117,
     "passing_component_code_revision": "5cd947ece57145ccdd19e633315ca49e48229802",
     "passing_component_checks": 103,
-    "current_code_revision": "1f05137e053c3714288acfaee68ea766771ea621",
-    "current_source_status": "103 components passed within failing5cd947e combined run; one C07 test fixture corrected; corrected154-check full rerun not admitted",
-    "pending_combined_checks": 154,
+    "current_code_revision": "d0b121fa27a6a7e5335efcce9bf0763c292497fb",
+    "current_source_status": "Durable dispatch source prepared;3 targeted protocol/import methods passed. Current172-check PostgreSQL/process suite not admitted; prior153/154 run remains historical.",
+    "pending_combined_checks": 172,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
       "revision": "5cd947ece57145ccdd19e633315ca49e48229802",
@@ -842,6 +874,12 @@
       "errors": 1,
       "skipped": 0,
       "failure": "invalid C07 policy-version test fixture"
+    },
+    "targeted_methods": {
+      "count": 3,
+      "receipt": "docs/build-loop/receipts/018-durable-dispatch.json",
+      "full_component_suite": false,
+      "database_process_evidence": false
     }
   },
   "resolved_owned_cleanup": [
