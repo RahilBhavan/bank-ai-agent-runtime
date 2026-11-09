@@ -72,3 +72,9 @@ to stderr warnings; later statements in those failed methods were not executed.
 The complete repaired run exercised those remaining CLI assertions. This closes
 RT-OPS03's bounded operator implementation checks; broader runtime/fault matrices
 and all external validation claims remain separate.
+
+Connection-source limits: the environment/password-file behavior above is based
+on first-party libpq documentation and observed configuration/error controls.
+No syscall audit of credential-file access was performed. The receipt records
+client libpq separately from PostgreSQL server version; matching documentation
+and an empty stderr are not universal secret-isolation evidence.
