@@ -30,7 +30,8 @@ Separate *implemented functionality*, *executed integration checks*, *real-model
 
 The executable stage graph is in state. Original criteria/test names remain in [product](docs/specs/product.md); authored cases and metrics in [evaluation](DATA-AND-EVALUATION.md).
 
-- **S0:** freeze contract/fixture inputs, pin local stack, isolate dependency environment and owned PostgreSQL availability. Exit: reproducible local commands and exact fixture hashes; no global service/sibling mutation.
+- **S0-fixtures:** freeze authored inputs, pin the local Python environment and verify fixture boundary tests. This component can pass independently of database availability.
+- **S0:** establish owned PostgreSQL availability/commit/rollback/restart verification, retaining the original database gate. S1-service requires S0 as well as S1-contracts; no SQL guarantees can be claimed without it.
 - **S1-contracts:** closed schemas, RFC 8785 canonicalizer and immutable proposal/evidence manifest. Exit: C02/C03 and official canonicalization vectors, including duplicate-key and Unicode/numeric edge behavior.
 - **S1-service:** real PostgreSQL migrations, scoped identity, inspect/approve/execute/status API and atomic case journal. Exit: deterministic C01/C04/C05/C07/C12 with database rows.
 - **S1-races:** scoped idempotency and shared security fence. Exit: C06/C08, 20 duplicate requests, both revocation orderings, direct service attempts and real lock evidence.

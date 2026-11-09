@@ -2,47 +2,24 @@
 import argparse
 import hashlib
 import json
-import math
 from pathlib import Path
 from typing import Any
+
+from .strict_json import JsonBoundaryError, loads
 
 
 class FixtureError(ValueError):
     """Invalid fixture boundary input, safe to report without source content."""
 
 
-def _pairs(items: list[tuple[str, Any]]) -> dict[str, Any]:
-    result = {}
-    for key, value in items:
-        if key in result:
-            raise FixtureError("duplicate_json_key")
-        result[key] = value
-    return result
-
-
 def parse_json(raw: bytes) -> Any:
-    """Reject ambiguous JSON before using its values for provenance."""
-    if len(raw) > 65536:
-        raise FixtureError("fixture_too_large")
+    """Retain fixture-specific error names over the shared JSON boundary."""
     try:
-        return json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs,
-                          parse_constant=lambda _: _reject_constant(),
-                          parse_float=_finite_float)
-    except FixtureError:
-        raise
-    except (ValueError, RecursionError) as exc:
-        raise FixtureError("invalid_fixture_json") from exc
-
-
-def _finite_float(token: str) -> float:
-    value = float(token)
-    if not math.isfinite(value):
-        raise FixtureError("nonfinite_json_number")
-    return value
-
-
-def _reject_constant() -> None:
-    raise FixtureError("nonfinite_json_number")
+        return loads(raw)
+    except JsonBoundaryError as exc:
+        code = {"body_too_large": "fixture_too_large",
+                "invalid_json": "invalid_fixture_json"}.get(str(exc), str(exc))
+        raise FixtureError(code) from exc
 
 
 def byte_digest(raw: bytes) -> str:

@@ -33,3 +33,21 @@ At the initial S0 checkpoint, only fixture CLI checks and syntax checks have run
 ## Latest S0 checkpoint
 
 Iteration 2: all nine fixture boundary unit tests passed under the shared gate. JSON overflow and oversized integer conversion now yield typed CLI errors; they do not emit tracebacks. An isolated Python 3.14.7 environment exists at `~/scratch/bank-ai-agent-runtime/build-loop/.venv`; no third-party runtime packages have been installed. Real PostgreSQL smoke still awaits admission, and no application AC is passed. See [receipt 002](build-loop/receipts/002-s0.md). Resume only the pending database smoke unless new changes invalidate the unit results.
+
+## Proposal contracts (S1-contracts, implementation in progress)
+
+The pure contract module is independent of PostgreSQL. The stage graph now separates S0-fixtures from the S0 database gate; S1-service still requires both S0 and S1-contracts. The shared JSON parser extraction requires the existing fixture tests to pass again in the combined gated regression before either component is declared verified at this revision.
+
+Dependencies are pinned in `pyproject.toml` and `requirements.lock` (including distribution hashes). They were installed as binary wheels in the owned scratch environment, without a source build or global Python changes. To reproduce from the repo root:
+
+```sh
+UV_CACHE_DIR=~/scratch/bank-ai-agent-runtime/build-loop/uv-cache uv pip install --python ~/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python --only-binary=:all: --require-hashes -r requirements.lock
+~/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m bank_agent.contracts fixtures/acme-v1/proposal.json
+/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest discover -s tests -v
+```
+
+The contract CLI inspects schema/canonical hash and explicitly reports `authorization:not_evaluated`. It cannot create an approval or case. The model-facing CaseRequest excludes identity and action credentials. `prepare_proposal` receives server-resolved context/eligible evidence, validates destination/references, and creates a deeply immutable snapshot whose canonical bytes include all action fields. A content-binding check is only one necessary execution check; the service must still authenticate, apply current authority/expiry/revocation, deduplicate and commit atomically.
+
+Schemas in `schemas/` are derived from the Pydantic models, which remain authoritative. Strict JSON preprocessing rejects duplicate keys and nonfinite/overflow input before model parsing; strict types forbid coercion and unknown/nested fields. Text is preserved without Unicode normalization. Timestamp/version/digest shape, content sizes and evidence span count are bounded. Pydantic strict validation is documented in the [first-party guide](https://pydantic.dev/docs/validation/latest/concepts/strict_mode/).
+
+Canonicalization uses Trail of Bits' `rfc8785==0.1.4` (Apache-2.0); Pydantic 2.14.3 is MIT. Wheel license files were inspected. The [RFC 8785 sections 3.2.2–3.2.3 examples](https://www.rfc-editor.org/rfc/rfc8785.html) ground numeric serialization and UTF-16 property-order tests; other binding/mutation cases are developer-authored. This is selected-vector testing, not exhaustive conformance certification. No external model was run.
