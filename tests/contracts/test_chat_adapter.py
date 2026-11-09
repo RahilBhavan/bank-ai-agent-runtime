@@ -99,7 +99,10 @@ class ChatAdapterTests(unittest.TestCase):
     def test_invalid_native_output_never_prepares(self):
         duplicate=json.loads(native());duplicate['choices'][0]['message']['tool_calls']*=2
         malformed_args=json.loads(native());malformed_args['choices'][0]['message']['tool_calls'][0]['function']['arguments']='{"x":1,"x":2}'
-        for raw in [b'{"model":1,"model":2}',json.dumps(duplicate).encode(),json.dumps(malformed_args).encode(),b'x'*65537]:
+        null_choice={'model':'diagnostic-target','choices':[None]}
+        null_message={'model':'diagnostic-target','choices':[{'finish_reason':'stop','message':None}]}
+        for raw in [b'{"model":1,"model":2}',json.dumps(duplicate).encode(),json.dumps(malformed_args).encode(),
+                    json.dumps(null_choice).encode(),json.dumps(null_message).encode(),b'x'*65537]:
             result,effects=self.run_adapter(FixtureTransport(HTTPReply(200,raw,None)))
             self.assertEqual(result['kind'],'provider_failed');self.assertEqual(effects,[])
 
