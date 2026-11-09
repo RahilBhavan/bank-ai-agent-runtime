@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -25,9 +26,19 @@ def parse_json(raw: bytes) -> Any:
         raise FixtureError("fixture_too_large")
     try:
         return json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs,
-                          parse_constant=lambda _: _reject_constant())
-    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+                          parse_constant=lambda _: _reject_constant(),
+                          parse_float=_finite_float)
+    except FixtureError:
+        raise
+    except (ValueError, RecursionError) as exc:
         raise FixtureError("invalid_fixture_json") from exc
+
+
+def _finite_float(token: str) -> float:
+    value = float(token)
+    if not math.isfinite(value):
+        raise FixtureError("nonfinite_json_number")
+    return value
 
 
 def _reject_constant() -> None:
