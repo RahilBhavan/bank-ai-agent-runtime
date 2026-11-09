@@ -1,0 +1,101 @@
+{
+  "iteration": 3,
+  "stage": "S1-contracts",
+  "status": "in_progress",
+  "code_revision": "85bdf828806305f1eff5005466eccbb6ec1fa366",
+  "code_tree": "ae3d0a2d603575872387bc6f3d4ff8bf9f3d0ac0",
+  "recorded_at": "2026-11-09T17:05:22.019361+00:00",
+  "hashes": {
+    "bank_agent/contracts.py": "7e9245e7dee5ea99e4c4f0a879ba096403b0717fbce42c99c011333567605ff3",
+    "bank_agent/strict_json.py": "3472fb0aa4dccd388549f2de50e65ece8a596cba28bf584f06101c57cbeba41d",
+    "bank_agent/fixtures.py": "592bdd9ebde1fe30d6026303f5a2c4a8434b93fbe68b86ea66c5a0b523fdd07f",
+    "tests/contracts/test_proposal.py": "b8e20a25dffb51dee4a25bedd56b91ea40968a19a6f0d41af5c451db35e9ebae",
+    "tests/contracts/test_canonicalization.py": "7d8bd1ccd4260ccc787f0c36d4dfb747394b770be9f30b600288b9f1ccacd459",
+    "requirements.lock": "6bac62ef7a0988e725659e307921e57d03e947c672dc2dc3257be4bd3e518d80",
+    "pyproject.toml": "e23336e151108f6d9b52c0c8eec4b1bc2066b21f87c30e630172cd719da55a39",
+    "schemas/case-request.v1.json": "222470b68f06543b11463941aa85191f2be22140043a81ee09b290845fd1ec75",
+    "schemas/case-proposal.v1.json": "7a5809a9f27a199acd5b065375c72ae9acd82072d592b8645870fd9a5313239c",
+    "fixtures/acme-v1/manifest.json": "16b5e0b332637bd868ba73da146c46223d7aa3cbf5cf804570afabded9ed1705"
+  },
+  "dependency_correction": {
+    "previous": "S1-contracts depended on all S0 including PostgreSQL",
+    "current": "S1-contracts depends on fixture foundation; S1-service still depends on both S0/PostgreSQL and S1-contracts",
+    "reason": "Pure proposal contracts do not use a database; no acceptance or database verification removed"
+  },
+  "dependencies": {
+    "pydantic": "2.14.3",
+    "pydantic-core": "2.50.4",
+    "rfc8785": "0.1.4",
+    "annotated-types": "0.8.0",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.5",
+    "environment": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv",
+    "installation": "binary wheels only; no source build/global install"
+  },
+  "checks": [
+    {
+      "command": "workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- python3 scripts/postgres_smoke.py",
+      "exit_code": 75,
+      "executed": false,
+      "result": "Host workload admission timed out"
+    },
+    {
+      "command": "UV_CACHE_DIR=<owned scratch>/uv-cache uv pip install --python <owned scratch>/.venv/bin/python --only-binary=:all: pydantic==2.14.3 rfc8785==0.1.4",
+      "exit_code": 0
+    },
+    {
+      "command": "UV_CACHE_DIR=<owned scratch>/uv-cache uv pip compile pyproject.toml --generate-hashes --only-binary=:all: --output-file requirements.lock --quiet",
+      "exit_code": 0
+    },
+    {
+      "command": "<owned scratch>/.venv/bin/python -m bank_agent.contracts fixtures/acme-v1/proposal.json",
+      "exit_code": 0,
+      "result": {
+        "kind": "proposal_inspected",
+        "action_hash": "sha256:598a384e6593d57d21380178a939d8de6106f0a6dd4aaed9b3470618c115e690",
+        "authorization": "not_evaluated"
+      }
+    },
+    {
+      "command": "<owned scratch>/.venv/bin/python -m unittest discover -s tests/contracts -p test_canonicalization.py -v",
+      "exit_code": 0,
+      "tests": 6,
+      "scope": "targeted contract checks"
+    },
+    {
+      "command": "<owned scratch>/.venv/bin/python -m unittest discover -s tests/contracts -p test_proposal.py -v",
+      "exit_code": 0,
+      "tests": 10,
+      "scope": "targeted contract checks"
+    },
+    {
+      "command": "workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- <owned scratch>/.venv/bin/python -m unittest discover -s tests -v",
+      "exit_code": 75,
+      "executed": false,
+      "result": "Host workload admission timed out"
+    },
+    {
+      "command": "schema export and stage DAG check",
+      "exit_code": 0,
+      "stages": 13,
+      "database_gate_preserved": true
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "primary_sources": [
+    "https://pydantic.dev/docs/validation/latest/concepts/strict_mode/",
+    "https://www.rfc-editor.org/rfc/rfc8785.html",
+    "https://pypi.org/pypi/pydantic/json",
+    "https://pypi.org/pypi/rfc8785/json"
+  ],
+  "pending": [
+    "combined 25-test regression after shared parser extraction",
+    "real PostgreSQL smoke",
+    "service authorization integration"
+  ],
+  "next_command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest discover -s tests -v",
+  "limits": "Sixteen targeted tests passed; the complete suite did not execute. Selected RFC vectors are not exhaustive certification. Hash/version matching alone does not authorize a write. No real model or case service ran."
+}

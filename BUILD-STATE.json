@@ -18,24 +18,50 @@
     "project_id": "mcp:1001c930-095e-405b-8cc8-4bfb2868fc27",
     "last_run_status": "never"
   },
-  "iteration": 2,
-  "next_stage": "S0",
-  "last_receipt": "docs/build-loop/receipts/002-s0.md",
+  "iteration": 3,
+  "next_stage": "S0-fixtures",
+  "last_receipt": "docs/build-loop/receipts/003-contracts.md",
   "same_blocker_count": 0,
   "blockers": [
     {
       "id": "host-capacity",
       "stage": "S0",
       "kind": "resource_admission",
-      "reason": "Nine fixture tests passed under gate; real PostgreSQL smoke admission timed out before launch twice.",
-      "continue_when": "Shared workload gate admits the PostgreSQL smoke command fairly",
+      "reason": "Real PostgreSQL smoke not admitted; S1-service retains this dependency.",
+      "requires_user_input": false
+    },
+    {
+      "id": "combined-regression",
+      "stage": "S0-fixtures",
+      "kind": "resource_admission",
+      "reason": "Shared parser extraction and new contracts need the combined 25-test regression; full-suite admission timed out.",
       "requires_user_input": false
     }
   ],
   "stages": [
     {
-      "id": "S0",
+      "id": "S0-fixtures",
       "depends_on": [],
+      "status": "in_progress",
+      "required_evidence": [
+        "frozen fixture hashes",
+        "9 passing boundary tests",
+        "isolated Python environment"
+      ],
+      "receipts": [
+        "docs/build-loop/receipts/002-s0.md",
+        "docs/build-loop/receipts/002-s0.json",
+        "docs/build-loop/receipts/003-contracts.md",
+        "docs/build-loop/receipts/003-contracts.json"
+      ],
+      "code_revision": "85bdf828806305f1eff5005466eccbb6ec1fa366",
+      "verification_note": "Targeted contract checks pass; combined regression pending shared capacity."
+    },
+    {
+      "id": "S0",
+      "depends_on": [
+        "S0-fixtures"
+      ],
       "status": "in_progress",
       "required_evidence": [
         "fixture hashes",
@@ -58,20 +84,25 @@
     {
       "id": "S1-contracts",
       "depends_on": [
-        "S0"
+        "S0-fixtures"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "required_evidence": [
         "C02",
         "C03"
       ],
-      "receipts": [],
-      "code_revision": null
+      "receipts": [
+        "docs/build-loop/receipts/003-contracts.md",
+        "docs/build-loop/receipts/003-contracts.json"
+      ],
+      "code_revision": "85bdf828806305f1eff5005466eccbb6ec1fa366",
+      "verification_note": "Targeted contract checks pass; combined regression pending shared capacity."
     },
     {
       "id": "S1-service",
       "depends_on": [
-        "S1-contracts"
+        "S1-contracts",
+        "S0"
       ],
       "status": "pending",
       "required_evidence": [
@@ -213,12 +244,20 @@
       "evidence": []
     },
     "AC-02": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/003-contracts.json",
+        "tests/contracts/test_proposal.py"
+      ],
+      "remaining": "Gated full regression and actual service/tool enforcement integration."
     },
     "AC-03": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/003-contracts.json",
+        "tests/contracts/test_canonicalization.py"
+      ],
+      "remaining": "Gated full regression and actual execution-time approval enforcement."
     },
     "AC-04": {
       "status": "not_run",
@@ -328,6 +367,17 @@
       "date": "2026-11-09T16:56:19.584653+00:00",
       "summary": "S0 numeric JSON boundary defects repaired with red/green tests; full 9-test fixture suite passed under gate. Scratch venv created; PostgreSQL smoke remains unexecuted after two admission timeouts.",
       "code_revision": "dc22fac699970146512ee7226c53320f4b623faa"
+    },
+    {
+      "event": "dependency_correction",
+      "date": "2026-11-09",
+      "summary": "Split verified S0-fixtures from pending S0 PostgreSQL smoke. Pure S1-contracts now depends only on fixtures; S1-service explicitly still requires both S0 database verification and S1-contracts. No AC or database gate weakened."
+    },
+    {
+      "event": "implementation_checkpoint",
+      "date": "2026-11-09T17:05:22.026897+00:00",
+      "summary": "Implemented independent typed proposal/canonicalization/binding module; 16 targeted tests passed. Preserved database gate and all ACs. Combined 25-test regression and PostgreSQL smoke await admission.",
+      "code_revision": "85bdf828806305f1eff5005466eccbb6ec1fa366"
     }
   ]
 }
