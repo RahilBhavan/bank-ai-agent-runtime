@@ -1,0 +1,24 @@
+# Bank AI — Agent Execution & Evaluation
+
+**Completed draft planning packet · 2026-11-09 · not user-approved or implemented.**
+
+An enterprise AI engineer can demonstrate a model researching a company and saving an explicitly approved internal credit-review case in a synthetic service. The trigger is a request to prepare a review after a new company document arrives. The outcome is one authorized, evidence-linked case, or a specific denial/uncertain outcome that can be investigated. The persona and workflow demand are hypotheses, not customer interviews.
+
+Recommendation: a bounded model loop over typed read tools, immutable proposals, and a case service that checks exact approval and current authorization in its own commit transaction. Use Python, PostgreSQL, ordinary HTTP and a narrow versioned policy interface. Keep the model outside the enforcement boundary. No blockchain, reputation score or new shared platform is needed. A gateway receipt never substitutes for observing a committed case.
+
+The flagship is standalone. A versioned evidence import may later connect the [credit monitor](/home/rahil/projects/bank-ai-credit-monitor); neither its implementation nor edits to it are required. This packet has no UI or visual artifacts.
+
+## Read in this order
+
+1. [Product specification](docs/specs/product.md) — persona, journey, three draft decisions, 16 acceptance criteria.
+2. [Architecture](ARCHITECTURE.md) and [contract examples](docs/specs/contracts-and-traces.md) — authority, schema, commit ordering, recovery and examples.
+3. [Data and evaluation](DATA-AND-EVALUATION.md) — paired utility/security tests, split design and proposed gates.
+4. [Build plan](BUILD-PLAN.md) — dependency-ordered slices and exact next-build task.
+5. [Threat model](RISK-AND-THREAT-MODEL.md) and [portfolio proof](PORTFOLIO-PROOF.md) — failure paths, demonstration and permissible claims.
+6. [Research](RESEARCH.md), [glossary](GLOSSARY.md), [open questions](OPEN-QUESTIONS.md), [review and hashes](REVIEW.md).
+
+## Evidence and next action
+
+Primary public sources were read on November 9, 2026. Three existing repositories were inspected read-only at pinned commits, including selected live source via GitHub API. No repository was run. Proposed tests, benchmark sizes and release thresholds below are specifications, not experiment results. Self-checks cover packet consistency and links; security, domain and independent reviews remain pending.
+
+The next action is a human scope review, followed by separate build authorization for **S1: deterministic proposal → approval → single committed case**, as specified in [BUILD-PLAN.md](BUILD-PLAN.md). No deadline or effort budget was supplied. Milestones follow dependencies and evidence, not a compressed schedule. No packages, scaffold, model calls, deployment, external issues, messages or automation were created by this planning assignment.
