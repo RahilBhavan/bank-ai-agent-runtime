@@ -1,0 +1,99 @@
+{
+  "iteration": 2,
+  "stage": "S0",
+  "status": "in_progress",
+  "recorded_at": "2026-11-09T16:56:19.583629+00:00",
+  "code_revision": "dc22fac699970146512ee7226c53320f4b623faa",
+  "code_tree": "ca9cb2a59f1265741324c942e9c1e57b90dd6dfc",
+  "hashes": {
+    "bank_agent/fixtures.py": "ec10e4b8af1c44ca8ce27b16d4d793a6be59d4be676d0c82f5fd15ea8b7fc473",
+    "tests/unit/test_fixtures.py": "77351d46736fd4e60301e38f9e33a546cf7bf066b19ece3d2a5d54a8002a3782",
+    "tests/unit/test_numeric_boundary.py": "441d5fa49937409c840a34c59f2581531b2009fd84e24b08cf90105484e90d17",
+    "scripts/postgres_smoke.py": "59b0f5e9b302403c35c1f6294ff157c5c98addd66622678ce702584667c49512",
+    "dev-stack.json": "1a876c0df5024915a8e1f48e42185839d00bc5f188b28b733489ea805d71fd14",
+    "fixtures/acme-v1/manifest.json": "16b5e0b332637bd868ba73da146c46223d7aa3cbf5cf804570afabded9ed1705"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "venv": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv",
+    "venv_python": "3.14.7",
+    "venv_isolated": true,
+    "third_party_runtime_dependencies_installed": false
+  },
+  "diagnosis": {
+    "before_fix": [
+      "5000-digit integer raises unhandled ValueError",
+      "1e400 and -1e400 accepted as infinite float"
+    ],
+    "root_cause": "JSON conversion failures were incompletely caught, and parse_constant does not intercept finite-syntax exponent overflow.",
+    "fix": "Preserve typed FixtureError, translate JSON conversion ValueError, and reject nonfinite parse_float results."
+  },
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s tests/unit -p test_numeric_boundary.py -v",
+      "phase": "before_fix",
+      "exit_code": 1,
+      "tests": 2,
+      "failures": 2,
+      "errors": 1
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/unit -p test_numeric_boundary.py -v",
+      "phase": "after_fix",
+      "exit_code": 0,
+      "tests": 2
+    },
+    {
+      "command": "fixture CLI against oversized-integer manifest",
+      "exit_code": 2,
+      "expected_rejection": true,
+      "code": "invalid_fixture_json",
+      "stderr_empty": true
+    },
+    {
+      "command": "fixture CLI against exponent-overflow manifest",
+      "exit_code": 2,
+      "expected_rejection": true,
+      "code": "nonfinite_json_number",
+      "stderr_empty": true
+    },
+    {
+      "command": "python3 -m bank_agent.fixtures fixtures/acme-v1",
+      "exit_code": 0,
+      "action_hash": "sha256:598a384e6593d57d21380178a939d8de6106f0a6dd4aaed9b3470618c115e690"
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- python3 -m unittest discover -s tests/unit -v",
+      "phase": "final_revision",
+      "exit_code": 0,
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "queue_seconds": 30.546103021129966
+    },
+    {
+      "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- python3 scripts/postgres_smoke.py",
+      "attempts": 2,
+      "exit_codes": [
+        75,
+        75
+      ],
+      "executed": false,
+      "output": "Workload admission failed: Host workload admission timed out"
+    },
+    {
+      "command": "uv venv --python /usr/bin/python3 /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "pending": [
+    "real PostgreSQL availability/commit/rollback/restart smoke",
+    "all application ACs"
+  ],
+  "next_command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 45 -- python3 scripts/postgres_smoke.py",
+  "limits": "No database smoke process was admitted, so no PostgreSQL container started. Unit results verify fixture boundaries only, not service authorization or general RFC8785."
+}

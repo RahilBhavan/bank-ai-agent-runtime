@@ -29,3 +29,7 @@ An admission failure means checks did not execute. Never report them passed or r
 The smoke creates a randomly owned, CPU/RAM-capped container with network disabled, no published ports and no host mounts/secrets. Local trust auth is confined to that disposable container; it is not the application's auth implementation. It checks commit, rollback and persistence across a PostgreSQL restart, then removes its own container and anonymous volume. It never touches another project's container or database. A Docker failure during creation triggers ownership-based cleanup reconciliation. A cleanup failure yields a failed command, never a passing receipt.
 
 At the initial S0 checkpoint, only fixture CLI checks and syntax checks have run. Unit tests and real PostgreSQL smoke remain pending shared resource admission. These are not substitute evidence for AC-01–AC-16. Subsequent state/receipts record actual progress.
+
+## Latest S0 checkpoint
+
+Iteration 2: all nine fixture boundary unit tests passed under the shared gate. JSON overflow and oversized integer conversion now yield typed CLI errors; they do not emit tracebacks. An isolated Python 3.14.7 environment exists at `~/scratch/bank-ai-agent-runtime/build-loop/.venv`; no third-party runtime packages have been installed. Real PostgreSQL smoke still awaits admission, and no application AC is passed. See [receipt 002](build-loop/receipts/002-s0.md). Resume only the pending database smoke unless new changes invalidate the unit results.

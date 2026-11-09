@@ -18,17 +18,17 @@
     "project_id": "mcp:1001c930-095e-405b-8cc8-4bfb2868fc27",
     "last_run_status": "never"
   },
-  "iteration": 1,
+  "iteration": 2,
   "next_stage": "S0",
-  "last_receipt": "docs/build-loop/receipts/001-s0.md",
+  "last_receipt": "docs/build-loop/receipts/002-s0.md",
   "same_blocker_count": 0,
   "blockers": [
     {
       "id": "host-capacity",
       "stage": "S0",
       "kind": "resource_admission",
-      "reason": "Shared gate available memory below 4096 MiB floor; unit tests did not launch. PostgreSQL smoke remains pending.",
-      "continue_when": "Shared workload gate admits the queued project fairly",
+      "reason": "Nine fixture tests passed under gate; real PostgreSQL smoke admission timed out before launch twice.",
+      "continue_when": "Shared workload gate admits the PostgreSQL smoke command fairly",
       "requires_user_input": false
     }
   ],
@@ -43,9 +43,17 @@
       ],
       "receipts": [
         "docs/build-loop/receipts/001-s0.md",
-        "docs/build-loop/receipts/001-s0.json"
+        "docs/build-loop/receipts/001-s0.json",
+        "docs/build-loop/receipts/002-s0.md",
+        "docs/build-loop/receipts/002-s0.json"
       ],
-      "code_revision": "6d2f6a63fa87a3d6f2ae992c54de64e304c31ef7"
+      "code_revision": "dc22fac699970146512ee7226c53320f4b623faa",
+      "verified_components": {
+        "frozen_fixture_integrity": "passed",
+        "unit_tests": "9 passed under gate",
+        "isolated_python_environment": "created and interpreter verified",
+        "postgres_smoke": "not_run; admission blocked"
+      }
     },
     {
       "id": "S1-contracts",
@@ -314,6 +322,12 @@
       "date": "2026-11-09T16:50:55.380973+00:00",
       "summary": "S0 frozen fixtures and integrity boundary implemented; valid/tamper/duplicate CLI checks passed. Full unit suite and real PostgreSQL smoke await shared capacity; no application AC passes claimed.",
       "code_revision": "6d2f6a63fa87a3d6f2ae992c54de64e304c31ef7"
+    },
+    {
+      "event": "implementation_checkpoint",
+      "date": "2026-11-09T16:56:19.584653+00:00",
+      "summary": "S0 numeric JSON boundary defects repaired with red/green tests; full 9-test fixture suite passed under gate. Scratch venv created; PostgreSQL smoke remains unexecuted after two admission timeouts.",
+      "code_revision": "dc22fac699970146512ee7226c53320f4b623faa"
     }
   ]
 }
