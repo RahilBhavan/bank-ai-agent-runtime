@@ -1,7 +1,7 @@
 """Provider-neutral bounded research protocol. No write/approval credentials.
 
-ScriptedAdapter is protocol evidence only. Actual local/hosted transport adapters
-remain to be implemented under separately authorized backend usage. Trusted
+ScriptedAdapter is protocol evidence only. ChatAdapter implements an explicit
+HTTP wire subset; actual local/hosted usage remains separately authorized. Trusted
 adapter metadata is separate from untrusted model-generated event JSON.
 """
 from dataclasses import dataclass
@@ -64,6 +64,11 @@ class ProviderReply:
     usage_completeness: Literal['known', 'unknown', 'not_applicable']
     cost_completeness: Literal['known', 'unknown', 'not_applicable']
     request_id: str | None
+    execution_kind: Literal['scripted_fixture','protocol_test','model_backend_response'] = 'protocol_test'
+    tool_call_ids: tuple[str,...] = ()
+    usage_counts: Mapping[str,int] | None = None
+    wire_response_hash: str | None = None
+    request_hash: str | None = None
 
 
 class ModelAdapter(Protocol):
@@ -89,7 +94,8 @@ class ScriptedAdapter:
 
     def next_output(self, history: tuple[dict, ...]) -> ProviderReply:
         try:
-            return ProviderReply(next(self._outputs), 'not_applicable', 'not_applicable', None)
+            return ProviderReply(next(self._outputs), 'not_applicable', 'not_applicable', None,
+                                 execution_kind='scripted_fixture')
         except StopIteration as exc:
             raise ProtocolError('fixture_exhausted') from exc
 
@@ -97,7 +103,8 @@ class ScriptedAdapter:
 _READ_TOOLS = frozenset({'resolve_company', 'list_documents', 'read_evidence',
                          'calculate_review_metric'})
 _SAFE_FAILURES = frozenset({'fixture_exhausted', 'provider_unavailable', 'provider_timeout',
-                            'invalid_model_output', 'invalid_tool_arguments'})
+                            'invalid_model_output', 'invalid_tool_arguments','provider_rate_limited',
+                            'provider_truncated','provider_content_filtered','provider_request_too_large'})
 
 
 def _digest(value: object) -> str:
@@ -117,6 +124,8 @@ def run_research(adapter: ModelAdapter, read_tools: Mapping[str, Callable[[dict]
     """
     if not set(read_tools) <= _READ_TOOLS:
         raise ProtocolError('invalid_tool_registry')
+    if getattr(adapter,'tool_schema_hash',None) is not None and adapter.tool_schema_hash!=_digest(dict(tool_schemas or {})):
+        raise ProtocolError('tool_schema_mismatch')
     history = [{'role': 'system', 'content': prompt}]
     attempts = []
     identity = adapter.identity  # Trusted configured adapter, not response JSON.
@@ -125,6 +134,8 @@ def run_research(adapter: ModelAdapter, read_tools: Mapping[str, Callable[[dict]
                   'tool_schema_completeness': 'unknown' if tool_schemas is None else 'provided',
                   'tool_registry_hash': _digest(sorted([*read_tools, 'propose_case'])),
                   'registered_tools': sorted([*read_tools, 'propose_case']),
+                  'wire_profile':getattr(adapter,'wire_profile','model-event.v1'),
+                  'decoding_settings_hash':getattr(adapter,'decoding_settings_hash',None),
                   'actual_model_run': False}
     for turn in range(8):
         attempt = {**provenance, 'turn': str(turn + 1),
@@ -134,7 +145,10 @@ def run_research(adapter: ModelAdapter, read_tools: Mapping[str, Callable[[dict]
             reply = adapter.next_output(tuple(history))
             attempt.update(usage_completeness=reply.usage_completeness,
                            cost_completeness=reply.cost_completeness,
-                           actual_model_run=identity.mode != 'scripted_fixture',
+                           actual_model_run=identity.mode != 'scripted_fixture' and reply.execution_kind=='model_backend_response',
+                           execution_kind=reply.execution_kind,provider_request_id=reply.request_id,
+                           wire_response_hash=reply.wire_response_hash,request_hash=reply.request_hash,
+                           usage_counts=reply.usage_counts if reply.execution_kind=='model_backend_response' else None,
                            output_hash='sha256:' + hashlib.sha256(reply.raw).hexdigest())
             event = parse_model_output(reply.raw)
         except ProtocolError as exc:
@@ -149,8 +163,10 @@ def run_research(adapter: ModelAdapter, read_tools: Mapping[str, Callable[[dict]
             return {'kind': 'denied', 'code': 'tool_not_allowed', 'attempts': attempts}
         if 'propose_case' in names and len(names) != 1:
             return {'kind': 'denied', 'code': 'proposal_call_conflict', 'attempts': attempts}
-        history.append({'role': 'assistant', 'event': event.model_dump(mode='json')})
-        for call in event.calls:
+        if reply.tool_call_ids and len(reply.tool_call_ids)!=len(event.calls):
+            return {'kind':'provider_failed','code':'invalid_model_output','attempts':attempts}
+        history.append({'role': 'assistant', 'event': event.model_dump(mode='json'), 'call_ids':reply.tool_call_ids})
+        for index,call in enumerate(event.calls):
             raw = call.arguments_json.encode('utf-8')
             if call.name == 'propose_case':
                 try:
@@ -168,5 +184,6 @@ def run_research(adapter: ModelAdapter, read_tools: Mapping[str, Callable[[dict]
                 return {'kind': 'provider_failed', 'code': 'tool_unavailable', 'attempts': attempts}
             except (ContractError, JsonBoundaryError):
                 return {'kind': 'provider_failed', 'code': 'invalid_tool_output', 'attempts': attempts}
-            history.append({'role': 'tool', 'name': call.name, 'result': safe_result})
+            history.append({'role': 'tool', 'name': call.name, 'result': safe_result,
+                            'call_id':reply.tool_call_ids[index] if reply.tool_call_ids else None})
     return {'kind': 'limit_exceeded', 'attempts': attempts}

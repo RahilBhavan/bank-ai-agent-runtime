@@ -1,11 +1,12 @@
 """Loopback-only synthetic HTTP boundary. No production identity claim."""
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 import re
 import uuid
 import psycopg
 from .contracts import ClosedModel, ContractError, Digest, _parse, canonical_json
 from .case_service import Worker, ServiceError
 from .service_auth import AuthenticationError, SyntheticTokenVerifier
+from .loopback_http import LoopbackHTTPServer
 
 
 class HashRequest(ClosedModel):
@@ -107,6 +108,6 @@ def create_server(service, verifier: SyntheticTokenVerifier, *, host='127.0.0.1'
         do_GET=handle_request
         do_POST=handle_request
 
-    server=ThreadingHTTPServer((host,port),Handler)
+    server=LoopbackHTTPServer((host,port),Handler)
     server.daemon_threads=True
     return server
