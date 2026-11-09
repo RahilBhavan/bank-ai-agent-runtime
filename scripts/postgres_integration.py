@@ -4,6 +4,7 @@ Only an owned scratch socket directory is mounted. No ports, external network,
 credentials or other services are touched. Cleanup is ownership checked.
 """
 import json
+import argparse
 import os
 from pathlib import Path
 import shutil
@@ -22,6 +23,9 @@ def run(*args):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--all',action='store_true',help='run all suites with a real DB and forbid skips')
+    args=parser.parse_args()
     nonce=uuid.uuid4().hex
     name='bank-agent-integration-'+nonce[:12]
     owned=Path.home()/'scratch/bank-ai-agent-runtime/build-loop'/('pg-'+nonce[:8])
@@ -48,11 +52,11 @@ def main():
         else:raise RuntimeError('owned_postgres_not_ready')
         if int(version.split('.')[0])!=stack['postgres_major']:raise RuntimeError('unexpected_postgres_major')
         env={**os.environ,'BANK_AGENT_TEST_DSN':dsn}
-        completed=subprocess.run([sys.executable,'scripts/run_database_tests.py'],
+        completed=subprocess.run([sys.executable,'scripts/run_database_tests.py',*(['--all'] if args.all else [])],
                                   cwd=ROOT,env=env,check=False)
         if completed.returncode:raise RuntimeError('postgres_integration_failed')
         result={'kind':'passed','server_version':version,'image':stack['postgres_image'],
-                'suite':'tests/integration','actual_postgresql':True,'network':'none','cleanup':'confirmed'}
+                'suite':'tests' if args.all else 'tests/integration','actual_postgresql':True,'network':'none','cleanup':'confirmed'}
     finally:
         inspect=subprocess.run(['docker','inspect','--format','{{index .Config.Labels "owner"}}',name],
                                capture_output=True,text=True,timeout=15)

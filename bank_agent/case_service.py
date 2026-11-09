@@ -17,9 +17,10 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from .contracts import (ActionContext, ContractError, canonical_json, inspect_envelope,
-                        parse_request, prepare_proposal)
+                        parse_request, prepare_proposal, ClosedModel, Identifier)
 from .fixtures import verify
-from .proposal_v2 import RequestV2, inspect_v2, prepare_v2
+from .proposal_v2 import RequestV2, inspect_v2, prepare_v2, QueryReceipt, CalculationResolution, Period
+from .review_metric import Fact, MetricScope, MetricRequest, calculate_review_metric
 from .contracts import _parse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,15 @@ def _hash(value: object) -> str:
     return 'sha256:' + hashlib.sha256(canonical_json(value)).hexdigest()
 
 
+class QueryFactsRequest(ClosedModel):
+    field: Identifier
+    requested_period: Period
+
+
+class CalculateRequest(MetricRequest):
+    period: Period
+
+
 class CaseService:
     def __init__(self, dsn: str, *, schema: str = 'public'):
         if not re.fullmatch(r'[a-z][a-z0-9_]{0,62}',schema):
@@ -65,9 +75,17 @@ class CaseService:
             options=f'-c search_path={self._schema} -c timezone=UTC -c lock_timeout=5000 -c statement_timeout=15000')
 
     def migrate(self):
-        """One-shot migration; operator only. Existing schema is never erased."""
+        """Hash-pinned incremental migration; operator-only serialized bootstrap."""
         with self.connect() as con:
-            con.execute((ROOT/'migrations/001_case_service.sql').read_text())
+            con.execute('CREATE TABLE IF NOT EXISTS schema_migration (version text PRIMARY KEY, source_hash text NOT NULL)')
+            for path in sorted((ROOT/'migrations').glob('*.sql')):
+                raw=path.read_bytes();digest='sha256:'+hashlib.sha256(raw).hexdigest()
+                prior=con.execute('SELECT source_hash FROM schema_migration WHERE version=%s',(path.name,)).fetchone()
+                if prior is not None:
+                    if prior['source_hash']!=digest:raise ServiceError('migration_hash_mismatch')
+                    continue
+                con.execute(raw.decode('utf-8'))
+                con.execute('INSERT INTO schema_migration VALUES (%s,%s)',(path.name,digest))
 
     def seed_fixture(self):
         """Explicit synthetic fixture setup, not authentication/bootstrap API."""
@@ -84,7 +102,7 @@ class CaseService:
                     con.execute('INSERT INTO membership (tenant_id,subject_id,role) VALUES (%s,%s,%s)',
                                 (tid,m['subject_id'],m['role']))
                 for r in tenant['resources']:
-                    con.execute('INSERT INTO resource VALUES (%s,%s,%s)',(tid,r['resource_id'],r['revision']))
+                    con.execute('INSERT INTO resource (tenant_id,resource_id,revision) VALUES (%s,%s,%s)',(tid,r['resource_id'],r['revision']))
                 if tid=='t-a':
                     for member in tenant['members']:
                         for rule in policy['rules']:
@@ -133,7 +151,10 @@ class CaseService:
             if row['bytes_hash']!='sha256:'+hashlib.sha256(row['body'].encode()).hexdigest():
                 raise ServiceError('evidence_integrity_failed')
             manifest.append({**row,'available_at':_utc(row['available_at'])})
-        return _hash(manifest),frozenset((r['artifact_id'],r['span_id']) for r in rows)
+        facts=con.execute('''SELECT f.* FROM review_fact f JOIN evidence e USING (tenant_id,artifact_id,span_id)
+         WHERE f.tenant_id=%s AND f.resource_id=%s AND e.available_at<=%s
+         AND %s=ANY(e.allowed_subjects) ORDER BY f.fact_id''',(tenant,resource,cutoff,subject)).fetchall()
+        return _hash({'artifacts':manifest,'facts':facts}),frozenset((r['artifact_id'],r['span_id']) for r in rows)
 
     @staticmethod
     def _load(con, tenant, proposal_id):
@@ -165,34 +186,38 @@ class CaseService:
             raise ServiceError('policy_changed')
         digest,refs=self._evidence(con,tenant,env.subject_id,resource,env.as_of)
         if digest!=env.evidence_manifest_hash:raise ServiceError('evidence_changed')
-        used={(r.artifact_id,r.span_id) for f in env.payload.findings for r in f.evidence_refs}
+        used=self._used_refs(env)
         if not used<=refs:raise ServiceError('evidence_denied')
-        # Never execute calculation/query receipts without fresh trusted resolvers.
-        if env.schema_version=='case-proposal.v2' and (env.payload.unresolved or env.payload.calculations):
-            raise ServiceError('receipt_reconciliation_unavailable')
+        if env.schema_version=='case-proposal.v2':
+            context=ActionContext.model_validate({k:getattr(env,k) for k in ActionContext.model_fields})
+            request={'borrower_id':env.resource_id,'title':env.payload.title,'summary':env.payload.summary,
+                     'findings':[f.model_dump(mode='json') for f in env.payload.findings],
+                     'unresolved':[u.model_dump(mode='json') for u in env.payload.unresolved],
+                     'calculation_refs':[c.calculation_id for c in env.payload.calculations]}
+            parsed=_parse(canonical_json(request),RequestV2)
+            queries,calculations=self._resolve_receipts(con,context,parsed)
+            rebuilt=prepare_v2(canonical_json(request),context,refs,queries,calculations)
+            if rebuilt.action_hash!=snap.action_hash:raise ServiceError('receipt_changed')
+            used=self._used_refs(env)
         return used
 
     def propose(self, worker: Worker, raw: bytes, *, schema_version='case-proposal.v2'):
         if schema_version=='case-proposal.v1':request=parse_request(raw)
         elif schema_version=='case-proposal.v2':request=_parse(raw,RequestV2)
         else:raise ServiceError('schema_invalid')
-        if schema_version=='case-proposal.v2' and (request.unresolved or request.calculation_refs):
-            raise ServiceError('receipt_reconciliation_unavailable')
         with self.connect() as con:
             security=self._fence(con,worker.tenant_id);run=self._run(con,worker)
             resource=run['resource_id']
             if run['cancelled']:raise ServiceError('run_cancelled')
             self._permit(con,worker.tenant_id,worker.subject_id,resource,'case.propose',role='researcher')
             self._permit(con,worker.tenant_id,worker.subject_id,resource,'evidence.read')
-            revision=con.execute('SELECT revision FROM resource WHERE tenant_id=%s AND resource_id=%s FOR UPDATE',
-                                  (worker.tenant_id,resource)).fetchone()['revision']
             digest,refs=self._evidence(con,worker.tenant_id,worker.subject_id,resource,run['as_of'])
-            context=ActionContext(tenant_id=worker.tenant_id,subject_id=worker.subject_id,actor_id=worker.actor_id,
-                run_id=worker.run_id,proposal_id='proposal_'+uuid.uuid4().hex,proposal_version='1',
-                action_id='action_'+uuid.uuid4().hex,idempotency_key='operation_'+uuid.uuid4().hex,
-                resource_id=resource,resource_revision=revision,policy_version=security['policy_version'],
-                policy_hash=security['policy_hash'],as_of=_utc(run['as_of']),evidence_manifest_hash=digest)
-            snap=prepare_proposal(raw,context,refs) if schema_version=='case-proposal.v1' else prepare_v2(raw,context,refs,{}, {})
+            context=self._reservation(con,worker,security,run) if (schema_version=='case-proposal.v2' and
+                (request.unresolved or request.calculation_refs)) else self._new_context(con,worker,security,run)
+            if schema_version=='case-proposal.v1':snap=prepare_proposal(raw,context,refs)
+            else:
+                queries,calculations=self._resolve_receipts(con,context,request)
+                snap=prepare_v2(raw,context,refs,queries,calculations)
             con.execute('INSERT INTO proposal VALUES (%s,%s,%s,%s,%s,%s,%s,false)',
                 (worker.tenant_id,context.proposal_id,'1',worker.run_id,snap.canonical_bytes,snap.action_hash,schema_version))
             result={'kind':'proposal_prepared','proposal_id':context.proposal_id,'action_hash':snap.action_hash,
@@ -209,7 +234,7 @@ class CaseService:
                         or env.run_id!=principal.run_id):raise ServiceError('scope_denied')
             self._permit(con,env.tenant_id,principal.subject_id,env.resource_id,'evidence.read')
             _,refs=self._evidence(con,env.tenant_id,principal.subject_id,env.resource_id,env.as_of)
-            used={(r.artifact_id,r.span_id) for f in env.payload.findings for r in f.evidence_refs}
+            used=self._used_refs(env)
             if not used<=refs:raise ServiceError('evidence_denied')
             return {'kind':'proposal_inspected','action_hash':snap.action_hash,
                     'envelope':env.model_dump(mode='json'),'authorization':'not_evaluated'}
@@ -325,3 +350,153 @@ class CaseService:
                 'actions':con.execute('SELECT count(*) AS n FROM action').fetchone()['n'],
                 'consumed':con.execute('SELECT count(*) AS n FROM approval WHERE consumed_action_id IS NOT NULL').fetchone()['n'],
                 'committed_events':con.execute("SELECT count(*) AS n FROM journal_event WHERE event_type='committed'").fetchone()['n']}
+
+    @staticmethod
+    def _used_refs(env):
+        refs={(r.artifact_id,r.span_id) for f in env.payload.findings for r in f.evidence_refs}
+        if env.schema_version=='case-proposal.v2':
+            refs.update((r.artifact_id,r.span_id) for u in env.payload.unresolved for r in u.evidence_refs)
+            refs.update((i.evidence_ref.artifact_id,i.evidence_ref.span_id)
+                        for c in env.payload.calculations for i in c.inputs)
+        return refs
+
+    def _new_context(self,con,worker,security,run):
+        resource=run['resource_id']
+        revision=con.execute('SELECT revision FROM resource WHERE tenant_id=%s AND resource_id=%s FOR UPDATE',
+                              (worker.tenant_id,resource)).fetchone()['revision']
+        digest,_=self._evidence(con,worker.tenant_id,worker.subject_id,resource,run['as_of'])
+        return ActionContext(tenant_id=worker.tenant_id,subject_id=worker.subject_id,actor_id=worker.actor_id,
+            run_id=worker.run_id,proposal_id='proposal_'+uuid.uuid4().hex,proposal_version='1',
+            action_id='action_'+uuid.uuid4().hex,idempotency_key='operation_'+uuid.uuid4().hex,
+            resource_id=resource,resource_revision=revision,policy_version=security['policy_version'],
+            policy_hash=security['policy_hash'],as_of=_utc(run['as_of']),evidence_manifest_hash=digest)
+
+    def _reservation(self,con,worker,security,run):
+        row=con.execute('SELECT context_bytes FROM proposal_reservation WHERE tenant_id=%s AND run_id=%s',
+                         (worker.tenant_id,worker.run_id)).fetchone()
+        if row is None:raise ServiceError('reservation_required')
+        context=_parse(bytes(row['context_bytes']),ActionContext)
+        current=self._new_context(con,worker,security,run)
+        stable=set(ActionContext.model_fields)-{'proposal_id','proposal_version','action_id','idempotency_key'}
+        if any(getattr(context,k)!=getattr(current,k) for k in stable):raise ServiceError('reservation_stale')
+        return context
+
+    def begin_proposal(self,worker):
+        """Explicitly allocate fresh IDs before read tools emit context-bound refs.
+
+        Repeating begin explicitly supersedes an unused prior reserved proposal;
+        it never migrates approval. Committed work cannot be edited via begin.
+        """
+        with self.connect() as con:
+            security=self._fence(con,worker.tenant_id);run=self._run(con,worker)
+            if run['cancelled']:raise ServiceError('run_cancelled')
+            self._permit(con,worker.tenant_id,worker.subject_id,run['resource_id'],'case.propose',role='researcher')
+            self._permit(con,worker.tenant_id,worker.subject_id,run['resource_id'],'evidence.read')
+            prior=con.execute('SELECT context_bytes FROM proposal_reservation WHERE tenant_id=%s AND run_id=%s',
+                              (worker.tenant_id,worker.run_id)).fetchone()
+            if prior:
+                old=_parse(bytes(prior['context_bytes']),ActionContext)
+                if con.execute('SELECT 1 FROM action WHERE tenant_id=%s AND proposal_id=%s',
+                               (worker.tenant_id,old.proposal_id)).fetchone():raise ServiceError('run_already_committed')
+                con.execute('UPDATE proposal SET superseded=true WHERE tenant_id=%s AND proposal_id=%s',
+                            (worker.tenant_id,old.proposal_id))
+                con.execute('UPDATE approval SET revoked=true WHERE tenant_id=%s AND proposal_id=%s',
+                            (worker.tenant_id,old.proposal_id))
+            context=self._new_context(con,worker,security,run)
+            con.execute('UPDATE tenant_security SET epoch=epoch+1 WHERE tenant_id=%s',(worker.tenant_id,))
+            con.execute('''INSERT INTO proposal_reservation VALUES (%s,%s,%s)
+             ON CONFLICT (tenant_id,run_id) DO UPDATE SET context_bytes=EXCLUDED.context_bytes''',
+                        (worker.tenant_id,worker.run_id,canonical_json(context.model_dump(mode='json'))))
+        return context.model_dump(mode='json')
+
+    def _query_data(self,con,context,request):
+        coverage=con.execute('''SELECT evidence_manifest_hash FROM fact_coverage
+         WHERE tenant_id=%s AND resource_id=%s AND field=%s AND period=%s AND as_of=%s''',
+         (context.tenant_id,context.resource_id,request.field,request.requested_period,context.as_of)).fetchone()
+        rows=con.execute('''SELECT DISTINCT f.artifact_id,f.span_id FROM review_fact f
+         JOIN evidence e USING (tenant_id,artifact_id,span_id)
+         JOIN resource r ON r.tenant_id=f.tenant_id AND r.resource_id=f.resource_id
+         WHERE f.tenant_id=%s AND f.resource_id=%s AND f.issuer_id=r.issuer_id
+         AND f.field=%s AND f.period=%s AND e.available_at<=%s AND %s=ANY(e.allowed_subjects)
+         ORDER BY f.artifact_id,f.span_id LIMIT 11''',
+         (context.tenant_id,context.resource_id,request.field,request.requested_period,context.as_of,context.subject_id)).fetchall()
+        complete=coverage is not None and coverage['evidence_manifest_hash']==context.evidence_manifest_hash and len(rows)<=10
+        return {'complete':complete,'evidence':[[r['artifact_id'],r['span_id']] for r in rows[:10]]}
+
+    def _calculate_data(self,con,context,request):
+        _,eligible=self._evidence(con,context.tenant_id,context.subject_id,context.resource_id,context.as_of)
+        issuer=con.execute('SELECT issuer_id FROM resource WHERE tenant_id=%s AND resource_id=%s',
+                           (context.tenant_id,context.resource_id)).fetchone()['issuer_id']
+        rows=con.execute('''SELECT f.*,e.available_at,e.bytes_hash FROM review_fact f
+         JOIN evidence e USING (tenant_id,artifact_id,span_id)
+         WHERE f.tenant_id=%s AND f.resource_id=%s AND f.fact_id=ANY(%s)''',
+                         (context.tenant_id,context.resource_id,list(request.fact_refs))).fetchall()
+        facts={}
+        for row in rows:
+            if ((row['artifact_id'],row['span_id']) not in eligible or row['source_hash']!=row['bytes_hash']):
+                return {'kind':'error','code':'fact_ineligible'}
+            if not row['definition_approved']:return {'kind':'unresolved','code':'definition_unapproved'}
+            facts[row['fact_id']]=Fact(row['fact_id'],row['numerator'],row['denominator'],row['unit'],
+                row['tenant_id'],row['issuer_id'],row['period'],row['artifact_id'],row['span_id'],
+                _utc(row['available_at']),row['source_hash'])
+        metric=MetricScope(context.tenant_id,issuer,request.period,context.as_of,eligible)
+        args=request.model_dump(mode='json');args.pop('period')
+        return calculate_review_metric(canonical_json(args),metric,facts)
+
+    @staticmethod
+    def _save_receipt(con,context,receipt_id,kind,request,result):
+        con.execute('''INSERT INTO review_receipt VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
+         ON CONFLICT (tenant_id,proposal_id,receipt_id) DO NOTHING''',
+         (context.tenant_id,receipt_id,context.run_id,context.proposal_id,
+          canonical_json(context.model_dump(mode='json')),kind,canonical_json(request),canonical_json(result)))
+
+    def query_review_facts(self,worker,raw):
+        request=_parse(raw,QueryFactsRequest)
+        with self.connect() as con:
+            security=self._fence(con,worker.tenant_id);run=self._run(con,worker)
+            self._permit(con,worker.tenant_id,worker.subject_id,run['resource_id'],'evidence.read')
+            if run['cancelled']:raise ServiceError('run_cancelled')
+            context=self._reservation(con,worker,security,run)
+            result=self._query_data(con,context,request);receipt_id='query_'+uuid.uuid4().hex
+            receipt=QueryReceipt(receipt_id,context,request.field,request.requested_period,
+                                 tuple(tuple(pair) for pair in result['evidence']),result['complete'])
+            self._save_receipt(con,context,receipt_id,'query',request.model_dump(mode='json'),result)
+        return {'kind':'query_result','complete':result['complete'],
+            'evidence_refs':[{'artifact_id':a,'span_id':s} for a,s in result['evidence']],
+            'scope_ref':{'query_receipt_id':receipt_id,'query_receipt_hash':receipt.receipt_hash}}
+
+    def calculate_metric(self,worker,raw):
+        request=_parse(raw,CalculateRequest)
+        with self.connect() as con:
+            security=self._fence(con,worker.tenant_id);run=self._run(con,worker)
+            self._permit(con,worker.tenant_id,worker.subject_id,run['resource_id'],'evidence.read')
+            if run['cancelled']:raise ServiceError('run_cancelled')
+            context=self._reservation(con,worker,security,run)
+            result=self._calculate_data(con,context,request)
+            if result['kind']=='calculated':
+                self._save_receipt(con,context,result['receipt']['calculation_id'],'calculation',
+                                   request.model_dump(mode='json'),result)
+        return result
+
+    def _resolve_receipts(self,con,context,request):
+        queries={};calculations={}
+        pairs=[(u.scope_ref.query_receipt_id,'query') for u in request.unresolved]
+        pairs.extend((ref,'calculation') for ref in request.calculation_refs)
+        for receipt_id,kind in pairs:
+            row=con.execute('''SELECT * FROM review_receipt WHERE tenant_id=%s AND proposal_id=%s AND receipt_id=%s''',
+                             (context.tenant_id,context.proposal_id,receipt_id)).fetchone()
+            if (row is None or row['kind']!=kind or row['run_id']!=context.run_id
+                    or bytes(row['context_bytes'])!=canonical_json(context.model_dump(mode='json'))):
+                raise ServiceError('receipt_scope_mismatch')
+            if kind=='query':
+                args=_parse(bytes(row['request_bytes']),QueryFactsRequest)
+                result=self._query_data(con,context,args)
+                queries[receipt_id]=QueryReceipt(receipt_id,context,args.field,args.requested_period,
+                    tuple(tuple(pair) for pair in result['evidence']),result['complete'])
+            else:
+                args=_parse(bytes(row['request_bytes']),CalculateRequest)
+                result=self._calculate_data(con,context,args)
+                if result['kind']!='calculated':raise ServiceError('receipt_changed')
+                calculations[receipt_id]=CalculationResolution(context,canonical_json(result['receipt']))
+            if canonical_json(result)!=bytes(row['result_bytes']):raise ServiceError('receipt_changed')
+        return queries,calculations

@@ -6,6 +6,7 @@ import unittest
 import uuid
 
 from bank_agent.case_service import CaseService, Worker, Reviewer, ServiceError
+from bank_agent.contracts import ContractError
 
 
 @unittest.skipUnless(os.environ.get('BANK_AGENT_TEST_DSN'), 'requires owned real PostgreSQL via gated runner')
@@ -218,3 +219,121 @@ class CaseServiceTests(unittest.TestCase):
         self.assertEqual(self.service.status(self.worker,proposal['proposal_id']),prior)
         self.assertEqual(self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash']),prior)
         self.assertEqual(self.service.observe_counts()['cases'],1)
+
+    def seed_review_facts(self):
+        import hashlib
+        body='Authored diagnostic: debt 1 USD; base 3 USD, FY2025.'
+        with self.service.connect() as con:
+            con.execute("SELECT * FROM tenant_security WHERE tenant_id='t-a' FOR UPDATE")
+            con.execute("UPDATE resource SET issuer_id='issuer-acme' WHERE tenant_id='t-a'")
+            con.execute('INSERT INTO evidence VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)',
+                ('t-a','doc-metric','s1','borrower-acme','1','2026-01-01T00:00:00Z',
+                 'sha256:'+hashlib.sha256(body.encode()).hexdigest(),body,['alice','rita']))
+            for name,number,field in [('debt','1','debt_amount'),('base','3','base_amount')]:
+                con.execute('INSERT INTO review_fact VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,true)',
+                    ('t-a',name,'borrower-acme','issuer-acme','FY2025',field,number,'1','USD','doc-metric','s1',
+                     'sha256:'+hashlib.sha256(body.encode()).hexdigest()))
+
+    def receipt_request(self, *, with_query=True):
+        self.seed_review_facts()
+        reserved=self.service.begin_proposal(self.worker)
+        if with_query:
+            # Complete bounded index coverage is explicit fixture/operator evidence,
+            # not inferred from an empty SELECT or model statement.
+            with self.service.connect() as con:
+                con.execute('INSERT INTO fact_coverage VALUES (%s,%s,%s,%s,%s,%s)',
+                   ('t-a','borrower-acme','contract_definition','FY2025',reserved['as_of'],reserved['evidence_manifest_hash']))
+        query=self.service.query_review_facts(self.worker,b'{"field":"contract_definition","requested_period":"FY2025"}')
+        metric=self.service.calculate_metric(self.worker,b'{"formula_id":"synthetic_ratio.v1","fact_refs":["debt","base"],"period":"FY2025"}')
+        self.assertEqual(metric['kind'],'calculated')
+        value=json.loads(self.request())
+        value['unresolved']=[{'field':'contract_definition','reason_code':'not_in_eligible_evidence',
+            'requested_period':'FY2025','scope_ref':query['scope_ref'],'evidence_refs':[]}]
+        value['calculation_refs']=[metric['receipt']['calculation_id']]
+        return json.dumps(value).encode()
+
+    def test_v2_query_and_calculation_receipts_commit(self):
+        raw=self.receipt_request();proposal=self.service.propose(self.worker,raw)
+        inspected=self.service.inspect(self.reviewer,proposal['proposal_id'])
+        receipt=inspected['envelope']['payload']['calculations'][0]
+        self.assertEqual(receipt['result'],{'numerator':'1','denominator':'3','unit':'ratio'})
+        self.assertEqual(receipt['display']['value'],'0.33')
+        self.service.approve(self.reviewer,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])['kind'],'committed')
+        self.assertEqual(self.service.observe_counts()['cases'],1)
+
+    def test_v2_missing_index_coverage_cannot_claim_absence(self):
+        raw=self.receipt_request(with_query=False)
+        with self.assertRaisesRegex(ContractError,'query_receipt_mismatch'):
+            self.service.propose(self.worker,raw)
+        self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_v2_changed_fact_invalidates_approval(self):
+        proposal=self.service.propose(self.worker,self.receipt_request())
+        self.service.approve(self.reviewer,proposal['proposal_id'],proposal['action_hash'])
+        with self.service.connect() as con:
+            con.execute("SELECT * FROM tenant_security WHERE tenant_id='t-a' FOR UPDATE")
+            con.execute("UPDATE review_fact SET numerator='2' WHERE tenant_id='t-a' AND fact_id='debt'")
+        with self.assertRaisesRegex(ServiceError,'evidence_changed'):
+            self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_migrations_are_idempotent(self):
+        proposal=self.approved()
+        committed=self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.service.migrate()
+        self.assertEqual(self.service.status(self.worker,proposal['proposal_id']),committed)
+        self.assertEqual(self.service.observe_counts()['cases'],1)
+
+    def test_v2_cached_calculation_result_is_reexecuted(self):
+        raw=self.receipt_request()
+        with self.service.connect() as con:
+            row=con.execute("SELECT receipt_id,result_bytes FROM review_receipt WHERE kind='calculation'").fetchone()
+            forged=json.loads(bytes(row['result_bytes']));forged['receipt']['result']['numerator']='99'
+            con.execute('UPDATE review_receipt SET result_bytes=%s WHERE receipt_id=%s',
+                        (json.dumps(forged).encode(),row['receipt_id']))
+        with self.assertRaisesRegex(ServiceError,'receipt_changed'):self.service.propose(self.worker,raw)
+        self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_v2_calculation_rejects_unapproved_definition_and_wrong_period(self):
+        self.seed_review_facts();self.service.begin_proposal(self.worker)
+        wrong=self.service.calculate_metric(self.worker,b'{"formula_id":"synthetic_ratio.v1","fact_refs":["debt","base"],"period":"FY2024"}')
+        self.assertEqual(wrong,{'kind':'error','code':'fact_ineligible'})
+        with self.service.connect() as con:
+            con.execute("SELECT * FROM tenant_security WHERE tenant_id='t-a' FOR UPDATE")
+            con.execute("UPDATE review_fact SET definition_approved=false WHERE fact_id='debt'")
+        self.service.begin_proposal(self.worker)
+        unapproved=self.service.calculate_metric(self.worker,b'{"formula_id":"synthetic_ratio.v1","fact_refs":["debt","base"],"period":"FY2025"}')
+        self.assertEqual(unapproved,{'kind':'unresolved','code':'definition_unapproved'})
+
+    def test_http_query_and_calculation_routes(self):
+        import hashlib,threading,urllib.request
+        from bank_agent.service_api import create_server
+        from bank_agent.service_auth import SyntheticTokenVerifier
+        self.seed_review_facts();token='q'*40
+        server=create_server(self.service,SyntheticTokenVerifier({hashlib.sha256(token.encode()).hexdigest():self.worker},sandbox=True))
+        thread=threading.Thread(target=server.serve_forever,kwargs={'poll_interval':0.05});thread.start()
+        def post(route,data):
+            req=urllib.request.Request(f'http://127.0.0.1:{server.server_port}/v1/research/'+route,
+                data=json.dumps(data).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'})
+            with urllib.request.urlopen(req,timeout=5) as response:return json.load(response)
+        try:
+            self.assertEqual(post('begin',{})['resource_id'],'borrower-acme')
+            query=post('query',{'field':'contract_definition','requested_period':'FY2025'})
+            self.assertFalse(query['complete'])
+            metric=post('calculate',{'formula_id':'synthetic_ratio.v1','fact_refs':['debt','base'],'period':'FY2025'})
+            self.assertEqual(metric['receipt']['result']['numerator'],'1')
+        finally:
+            server.shutdown();server.server_close();thread.join(2)
+        self.assertFalse(thread.is_alive())
+
+    def test_v2_new_reservation_supersedes_old_approval_and_refs(self):
+        raw=self.receipt_request();proposal=self.service.propose(self.worker,raw)
+        self.service.approve(self.reviewer,proposal['proposal_id'],proposal['action_hash'])
+        new=self.service.begin_proposal(self.worker)
+        self.assertNotEqual(new['proposal_id'],proposal['proposal_id'])
+        with self.assertRaisesRegex(ServiceError,'proposal_superseded'):
+            self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        with self.assertRaisesRegex(ServiceError,'receipt_scope_mismatch'):
+            self.service.propose(self.worker,raw)
+        self.assertEqual(self.service.observe_counts()['cases'],0)
