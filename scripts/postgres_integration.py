@@ -32,6 +32,7 @@ def main():
     dsn=f'host={sockets} user=postgres dbname=postgres connect_timeout=2'
     result=None
     controller=OwnedPostgres(nonce)
+    print(json.dumps({'owned_container':controller.name,'owner_nonce':nonce}),flush=True)
     try:
         controller.create(stack['postgres_image'],str(sockets))
         controller.start()

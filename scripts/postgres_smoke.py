@@ -18,6 +18,7 @@ def main() -> None:
     nonce = uuid.uuid4().hex
     result = None
     controller = OwnedPostgres(nonce)
+    print(json.dumps({'owned_container':controller.name,'owner_nonce':nonce}),flush=True)
     try:
         controller.create(stack['postgres_image'])
         controller.start()
