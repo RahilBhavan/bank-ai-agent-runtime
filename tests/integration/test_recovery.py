@@ -1,5 +1,8 @@
 """Builder-authored process-death schedules; require actual PostgreSQL."""
 import multiprocessing
+from concurrent.futures import ThreadPoolExecutor
+import time
+import psycopg
 from bank_agent.case_service import CaseService, Worker
 from bank_agent.dispatch import DurableExecutor
 from .support import DatabaseFixture
@@ -22,6 +25,41 @@ def paused_executor(dsn,schema,principal,proposal,stage,pipe):
 
 
 class RecoveryTests(DatabaseFixture):
+    def test_c14_commit_fence_precedes_concurrent_cancel(self):
+        proposal=self.approved()
+        context=multiprocessing.get_context('spawn');parent,child=context.Pipe()
+        process=context.Process(target=paused_executor,args=(self.dsn,self.schema,
+            ('t-a','alice','worker-1','run-1'),proposal,'before_write',child))
+        process.start();child.close()
+        try:
+            self.assertTrue(parent.poll(20))
+            self.assertEqual(parent.recv(),'at_boundary')
+            executor=DurableExecutor(self.service)
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                cancel=pool.submit(executor.cancel,self.worker,proposal['proposal_id'])
+                try:
+                    deadline=time.monotonic()+3
+                    waiting=False
+                    while time.monotonic()<deadline:
+                        with psycopg.connect(self.dsn) as con:
+                            waiting=con.execute("SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE application_name=%s AND wait_event_type='Lock')",
+                                ('bank_agent:'+self.schema,)).fetchone()[0]
+                        if waiting:break
+                        time.sleep(0.01)
+                    self.assertTrue(waiting,'cancel must wait on the real case-commit security fence')
+                finally:parent.send('resume')
+                result=cancel.result(timeout=10)
+            self.assertTrue(parent.poll(20));self.assertEqual(parent.recv(),'finished')
+            process.join(10);self.assertEqual(process.exitcode,0)
+            self.assertEqual(result['kind'],'committed')
+            self.assertEqual(result['result'],self.service.status(self.worker,proposal['proposal_id']))
+            self.assertEqual(executor.inspect(self.worker,proposal['proposal_id']),result)
+            self.assertEqual(self.service.observe_counts(),dict.fromkeys(
+                ['cases','actions','consumed','committed_events'],1))
+        finally:
+            if process.is_alive():process.kill();process.join(5)
+            parent.close()
+
     def resume_after_observation(self,stage,cancel):
         proposal=self.approved()
         context=multiprocessing.get_context('spawn');parent,child=context.Pipe()
