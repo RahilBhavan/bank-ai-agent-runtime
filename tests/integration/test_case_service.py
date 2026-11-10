@@ -324,7 +324,7 @@ class CaseServiceTests(DatabaseFixture):
         import psycopg
         with self.assertRaises(psycopg.errors.ForeignKeyViolation):
             with self.service.connect() as con:
-                con.execute("INSERT INTO resource VALUES ('t-a','borrower-other','1','issuer-other')")
+                con.execute("INSERT INTO resource (tenant_id,resource_id,revision,issuer_id) VALUES ('t-a','borrower-other','1','issuer-other')")
                 con.execute("INSERT INTO evidence VALUES ('t-a','other-doc','s1','borrower-other','1',clock_timestamp(),'sha256:placeholder','foreign source',ARRAY['alice'])")
                 con.execute("INSERT INTO review_fact VALUES ('t-a','bad-fact','borrower-acme','issuer-acme','FY2025','debt_amount','1','1','USD','other-doc','s1','sha256:placeholder',true)")
 

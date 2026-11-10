@@ -28,7 +28,7 @@ class EvidenceReadTests(DatabaseFixture):
         for mutation in ["allowed_subjects=ARRAY['rita']", "available_at='2099-01-01'", "resource_id='borrower-other'"]:
             with self.service.connect() as con:
                 if 'resource_id' in mutation:
-                    con.execute("INSERT INTO resource VALUES ('t-a','borrower-other','1','issuer-other')")
+                    con.execute("INSERT INTO resource (tenant_id,resource_id,revision,issuer_id) VALUES ('t-a','borrower-other','1','issuer-other')")
                 con.execute("UPDATE evidence SET allowed_subjects=ARRAY['alice','rita'],available_at='2026-11-01T12:00:00Z',resource_id='borrower-acme'")
                 con.execute('UPDATE evidence SET '+mutation)
             for raw in [self.raw,b'{"artifact_id":"missing","span_id":"s1"}']:
