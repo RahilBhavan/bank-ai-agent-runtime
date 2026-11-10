@@ -1,0 +1,69 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
+  "regression_revision": "b5284d4a477aa17ad94eb61fbcada32b711fa99d",
+  "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+  "exit_status": null,
+  "exit_status_note": "Original exec session result was lost during compaction; retained log reports 205 tests OK and runner passed with cleanup confirmed. No shell exit code is invented.",
+  "tests": 205,
+  "integration": 84,
+  "components": 121,
+  "skipped": 0,
+  "test_seconds": 32.891,
+  "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-026-full.log",
+  "log_sha256": "0dcd5c8d5c0e5aa5108e23c39e01f769887ea44250b09086a56bdc1043ca332f",
+  "source_manifest": "026-source-hashes.json",
+  "source_manifest_sha256": "d11f01527ed62327cb1ece58c2f0857fabe55fe7fb33c271aed7627e3b85d707",
+  "admission": {
+    "workload_admitted": {
+      "id": "1ca2c375148642c0a685cc7950f12ab6",
+      "project": "bank-ai-agent-runtime",
+      "queued_at": 1794317038883120898,
+      "state": "running",
+      "adopted": false,
+      "admitted_at": 1794317038883726119,
+      "queue_seconds": 0.000606373003392946
+    }
+  },
+  "owned": {
+    "owned_container": "bank-agent-integration-8ba4d98d4cfc",
+    "owner_nonce": "8ba4d98d4cfc47ee93d8fe287d4c6c1a"
+  },
+  "result": {
+    "kind": "passed",
+    "server_version": "17.11",
+    "image": "postgres@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
+    "suite": "tests",
+    "actual_postgresql": true,
+    "network": "none",
+    "cleanup": "confirmed",
+    "controller": "local-docker-api-1.55"
+  },
+  "focused_command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_http_faults.ResearchHTTPFaultTests.test_truncated_declared_body_rejected_even_when_json_is_complete -v",
+  "focused_evidence": {
+    "red": {
+      "path": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-026-red.log",
+      "sha256": "1b8d556234c1264ca2863199df1e68e188dd814864116d20930120ad02b9eeea",
+      "unittest_result": "FAIL: OSError not raised; 1 test"
+    },
+    "green": {
+      "path": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-026-green.log",
+      "sha256": "22220883d9c28e6aa0827afc09f201185aa8960d05a04b95f55df3e4fba8168a",
+      "unittest_result": "OK; 1 test"
+    }
+  },
+  "checks": [
+    "Truncated declared Content-Length rejected even when partial body is valid JSON",
+    "302 neither followed nor retried",
+    "Oversized, duplicate-key and nonobject responses rejected",
+    "Trickled response body cannot reset total deadline",
+    "400/401/403/404 content redacted"
+  ],
+  "limits": [
+    "Local synthetic fault server; no real model or provider usage",
+    "Separate-process service wiring still pending",
+    "Header trickle total-deadline behavior not proven",
+    "Private response socket access verified only with owned Python toolchain"
+  ],
+  "next_action": "Implement separate-process research service wiring and verify with PostgreSQL; continue paired attack/benign runtime scenarios."
+}
