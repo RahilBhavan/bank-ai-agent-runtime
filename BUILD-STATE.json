@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 21,
+  "iteration": 22,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/024-runtime-schemas.md",
+  "last_receipt": "docs/build-loop/receipts/025-research-http.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -179,10 +179,11 @@
       "receipts": [
         "docs/build-loop/receipts/022-evidence-read.json",
         "docs/build-loop/receipts/023-research-runtime.json",
-        "docs/build-loop/receipts/024-runtime-schemas.json"
+        "docs/build-loop/receipts/024-runtime-schemas.json",
+        "docs/build-loop/receipts/025-research-http.json"
       ],
-      "code_revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
-      "verification_note": "197 checks pass; direct callback research plus authoritative schema binding and pre-mutation adapter check. HTTP/process isolation and broader scenarios remain."
+      "code_revision": "41620a42ef6e2b2a360a9a81a6392a8007a207c6",
+      "verification_note": "200 checks pass with actual authenticated HTTP research port. Separate-process isolation, transport fault matrix and broader runtime scenarios remain."
     },
     {
       "id": "S4-evaluation",
@@ -901,26 +902,26 @@
   ],
   "owned_cleanup_pending": [],
   "latest_validation": {
-    "passing_database_code_revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
-    "passing_database_checks": 197,
-    "passing_component_code_revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
+    "passing_database_code_revision": "41620a42ef6e2b2a360a9a81a6392a8007a207c6",
+    "passing_database_checks": 200,
+    "passing_component_code_revision": "41620a42ef6e2b2a360a9a81a6392a8007a207c6",
     "passing_component_checks": 116,
-    "current_code_revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
-    "current_source_status": "197 checks passed, PostgreSQL17.11, zero skips, cleanup confirmed; S3 in_progress",
+    "current_code_revision": "41620a42ef6e2b2a360a9a81a6392a8007a207c6",
+    "current_source_status": "200 checks passed, PostgreSQL17.11, zero skips, cleanup confirmed; S3 HTTP component verified, stage in_progress",
     "pending_combined_checks": 0,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
-      "revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
-      "combined_executed": 197,
-      "integration_executed": 81,
-      "passed": 197,
+      "revision": "41620a42ef6e2b2a360a9a81a6392a8007a207c6",
+      "combined_executed": 200,
+      "integration_executed": 84,
+      "passed": 200,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/024-runtime-schemas.json",
+      "receipt": "docs/build-loop/receipts/025-research-http.json",
       "full_component_suite": true
     }
   },

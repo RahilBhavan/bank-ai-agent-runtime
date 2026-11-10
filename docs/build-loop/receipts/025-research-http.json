@@ -1,0 +1,53 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "41620a42ef6e2b2a360a9a81a6392a8007a207c6",
+  "runtime_revision": "9f4005c",
+  "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+  "exit_status": 0,
+  "tests": 200,
+  "integration": 84,
+  "components": 116,
+  "skipped": 0,
+  "test_seconds": 33.698,
+  "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-025-http.log",
+  "log_sha256": "dccbdf0a205e2a06d73b40b17d526affee71d08361285be17fb3945ae18b7c9c",
+  "source_manifest": "025-source-hashes.json",
+  "source_manifest_sha256": "eb03c92a8be4e7bc705846a096192c1235af8cdf3a4f21f53a5fea9a9ba00920",
+  "owned": {
+    "owned_container": "bank-agent-integration-1895113b3b97",
+    "owner_nonce": "1895113b3b97474194e63d0f604fb861"
+  },
+  "admission": {
+    "workload_admitted": {
+      "id": "cd1cc45e9d364076bc66fef350c2e594",
+      "project": "bank-ai-agent-runtime",
+      "queued_at": 1794316757477160654,
+      "state": "running",
+      "adopted": false,
+      "admitted_at": 1794316863615222037,
+      "queue_seconds": 106.13806278500124
+    }
+  },
+  "result": {
+    "kind": "passed",
+    "server_version": "17.11",
+    "image": "postgres@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
+    "suite": "tests",
+    "actual_postgresql": true,
+    "network": "none",
+    "cleanup": "confirmed",
+    "controller": "local-docker-api-1.55"
+  },
+  "checks": [
+    "Actual loopback HTTP scripted evidence-read to proposal; no case before separate approval",
+    "Bad token and current revocation deny",
+    "No model/caller worker identity,remote host or approve/execute method"
+  ],
+  "limits": [
+    "Integration tests use server thread and client in trusted host; separate-process isolation pending",
+    "No actual-model run or provider usage",
+    "Redirect/slow-body/oversized-response fault matrix remains pending; behavior implemented but not claimed tested here",
+    "Private http.client response socket access depends on owned Python toolchain; broader compatibility unproved"
+  ],
+  "next_action": "Add HTTP fault controls and separate process evidence-service wiring, then complete runtime paired attack/benign scenarios."
+}
