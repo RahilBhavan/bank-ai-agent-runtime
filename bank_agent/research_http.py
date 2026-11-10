@@ -9,8 +9,8 @@ import re
 import time
 from typing import Annotated, Literal
 from pydantic import StringConstraints, field_validator, ValidationError
-from .contracts import ClosedModel, Identifier, Version, Digest, ActionContext, _parse
-from .case_service import ServiceError, ReadEvidenceRequest
+from .contracts import ClosedModel, Identifier, Version, Digest, ActionContext, EvidenceRef, _parse
+from .case_service import ServiceError, ReadEvidenceRequest, QueryFactsRequest
 from .strict_json import loads, JsonBoundaryError
 
 
@@ -27,6 +27,18 @@ class EvidenceSpanResponse(ClosedModel):
     @field_validator('available_at')
     @classmethod
     def utc_timestamp(cls,value):return ActionContext.utc_timestamp(value)
+
+
+class QueryScopeResponse(ClosedModel):
+    query_receipt_id: Identifier
+    query_receipt_hash: Digest
+
+
+class QueryFactsResponse(ClosedModel):
+    kind: Literal['query_result']
+    complete: bool
+    evidence_refs: list[EvidenceRef]
+    scope_ref: QueryScopeResponse
 
 
 class ResearchHTTPPort:
@@ -87,7 +99,13 @@ class ResearchHTTPPort:
             raise OSError('invalid_evidence_response') from None
         return value
     def list_evidence_spans(self,worker,raw):return self._post(worker,'/v1/research/list',raw)
-    def query_review_facts(self,worker,raw):return self._post(worker,'/v1/research/query',raw)
+    def query_review_facts(self,worker,raw):
+        _parse(raw,QueryFactsRequest)
+        value=self._post(worker,'/v1/research/query',raw)
+        try:QueryFactsResponse.model_validate(value)
+        except ValidationError:
+            raise OSError('invalid_query_response') from None
+        return value
     def calculate_metric(self,worker,raw):return self._post(worker,'/v1/research/calculate',raw)
     def propose(self,worker,raw):
         result=self._post(worker,'/v1/proposals',raw)
