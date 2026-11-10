@@ -9,6 +9,7 @@ import base64
 import hashlib
 import ipaddress
 import math
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -62,8 +63,12 @@ class HTTPTransport:
         payload=canonical_json({'endpoint':self.endpoint,'token':self._token,'timeout':self.timeout,
                                 'body':base64.b64encode(body).decode('ascii')})
         try:
-            result=subprocess.run([sys.executable,'-m','bank_agent.provider_http_worker'],input=payload,
-                                  capture_output=True,timeout=self.timeout,check=False)
+            # Standalone stdlib worker, absolute path and isolated Python startup:
+            # no inherited credentials, PYTHONPATH/user site or proxy settings.
+            worker=Path(__file__).resolve().with_name('provider_http_worker.py')
+            result=subprocess.run([sys.executable,'-I',str(worker)],input=payload,
+                                  env={},close_fds=True,capture_output=True,
+                                  timeout=self.timeout,check=False)
         except subprocess.TimeoutExpired as exc:raise ProtocolError('provider_timeout') from exc
         except OSError as exc:raise ProtocolError('provider_unavailable') from exc
         if result.returncode or len(result.stdout)>66000:raise ProtocolError('provider_unavailable')
