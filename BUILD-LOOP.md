@@ -61,3 +61,7 @@ Rahil subsequently requested “Continue when memory is avaibale”. Re-enable t
 ## Independent component work while heavy verification waits
 
 Latest direct steering (“Why is there an empty response, continue implementing it”) authorizes continuing bounded lightweight implementation/integration in interactive turns while full-suite/DB admission waits. Source/code preparation does not satisfy a verified dependency or advance DB/model claims. Pure protocol components have explicit independent queue entries; S1-service retains the S0/S1 gates and runtime integration retains its existing dependency. Capacity-only scheduled ticks still follow the quiet one-status-read policy above; do not turn them into repeated repository reloads or receipts. The maintenance checkpoint's temporary yield was superseded by the user's direct continuation; no maintenance health result is invented.
+
+## Latest steering — implement when memory is available
+
+Rahil: “Go through and do it either way if there is memory”. When the lightweight sample is within memory/pressure limits, continue bounded source implementation and lightweight focused checks even if another participating job occupies the heavy slot. Queue full suites/builds/PostgreSQL checks through the fair shared gate; an occupied slot does not itself prohibit low-memory implementation. Actual memory/pressure admission blocks still use quiet waiting_for_capacity with no repetitive checkpoint or failure increment. This does not authorize bypassing the gate, stopping other projects, additional agents or provider spending.

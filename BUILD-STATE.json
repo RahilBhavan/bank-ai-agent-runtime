@@ -14,15 +14,15 @@
     "scheduled_task_id": "scheduled-task:command:mcp:5acfdecf-4be1-4838-9fc9-ecbb4534689d:schedule-task:bank-ai-agent-runtime-build-loop-20261109-v1",
     "enabled": true,
     "every_ms": 300000,
-    "next_run_at": "2026-11-09T17:20:12.883Z",
+    "next_run_at": "2026-11-10T13:18:13.862Z",
     "project_id": "mcp:1001c930-095e-405b-8cc8-4bfb2868fc27",
     "last_run_status": "succeeded",
-    "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
-    "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
+    "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
+    "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 20,
+  "iteration": 21,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/023-research-runtime.md",
+  "last_receipt": "docs/build-loop/receipts/024-runtime-schemas.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -178,10 +178,11 @@
       ],
       "receipts": [
         "docs/build-loop/receipts/022-evidence-read.json",
-        "docs/build-loop/receipts/023-research-runtime.json"
+        "docs/build-loop/receipts/023-research-runtime.json",
+        "docs/build-loop/receipts/024-runtime-schemas.json"
       ],
-      "code_revision": "7b078eb164beba875e95f2ecebd13bfa7a69ce0f",
-      "verification_note": "194 checks pass; trusted direct callback bounded research-to-proposal with separate reviewer/commit control. HTTP/process isolation, explicit schemas and broader C11-C13 scenarios remain."
+      "code_revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
+      "verification_note": "197 checks pass; direct callback research plus authoritative schema binding and pre-mutation adapter check. HTTP/process isolation and broader scenarios remain."
     },
     {
       "id": "S4-evaluation",
@@ -900,28 +901,27 @@
   ],
   "owned_cleanup_pending": [],
   "latest_validation": {
-    "passing_database_code_revision": "7b078eb164beba875e95f2ecebd13bfa7a69ce0f",
-    "passing_database_checks": 194,
-    "passing_component_code_revision": "7b078eb164beba875e95f2ecebd13bfa7a69ce0f",
-    "passing_component_checks": 113,
-    "current_code_revision": "7b078eb164beba875e95f2ecebd13bfa7a69ce0f",
-    "current_source_status": "194 checks passed, PostgreSQL17.11, zero skips, cleanup confirmed; S3 direct callback integration in progress",
+    "passing_database_code_revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
+    "passing_database_checks": 197,
+    "passing_component_code_revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
+    "passing_component_checks": 116,
+    "current_code_revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
+    "current_source_status": "197 checks passed, PostgreSQL17.11, zero skips, cleanup confirmed; S3 in_progress",
     "pending_combined_checks": 0,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
-      "revision": "7b078eb164beba875e95f2ecebd13bfa7a69ce0f",
-      "combined_executed": 194,
+      "revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
+      "combined_executed": 197,
       "integration_executed": 81,
-      "passed": 194,
+      "passed": 197,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/023-research-runtime.json",
-      "full_component_suite": true,
-      "database_process_evidence": "Prior recovery matrix plus five direct runtime integration methods."
+      "receipt": "docs/build-loop/receipts/024-runtime-schemas.json",
+      "full_component_suite": true
     }
   },
   "resolved_owned_cleanup": [

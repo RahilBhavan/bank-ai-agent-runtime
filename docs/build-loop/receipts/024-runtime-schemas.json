@@ -1,0 +1,45 @@
+{
+  "stage": "S3-runtime",
+  "code_revision": "f7023b6cb098d90804cb9f11000d9df606b96893",
+  "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+  "exit_status": 0,
+  "tests": 197,
+  "integration": 81,
+  "components": 116,
+  "skipped": 0,
+  "test_seconds": 32.63,
+  "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-024-schemas.log",
+  "log_sha256": "cecb562e303b85252340f36339720dff3d2ae6d1f25e7e3959921e83f0d4474c",
+  "source_manifest": "024-source-hashes.json",
+  "owned": {
+    "owned_container": "bank-agent-integration-77940a170f55",
+    "owner_nonce": "77940a170f554387ba91eddd02bc7705"
+  },
+  "result": {
+    "kind": "passed",
+    "server_version": "17.11",
+    "image": "postgres@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
+    "suite": "tests",
+    "actual_postgresql": true,
+    "network": "none",
+    "cleanup": "confirmed",
+    "controller": "local-docker-api-1.55"
+  },
+  "focused_check": {
+    "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_runtime_schemas -v",
+    "passed": 3,
+    "seconds": 0.007
+  },
+  "changes": [
+    "Fresh runtime schemas derived from authoritative closed validation models",
+    "Adapter schema preflight before any begin/supersession mutation",
+    "Attempt provenance now contains exact provided schema hash",
+    "Existing task prompt updated for memory-healthy implementation while heavy slot busy"
+  ],
+  "limits": [
+    "No actual-model run or provider usage authorization",
+    "HTTP/process boundary remains pending",
+    "Native design council does not satisfy backend/domain acceptance"
+  ],
+  "next_action": "Implement authenticated bounded HTTP research port and isolated evidence process; retain S3 in_progress."
+}
