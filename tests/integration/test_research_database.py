@@ -57,3 +57,15 @@ class ResearchDatabaseTests(DatabaseFixture):
                 raise RuntimeError('fixture interruption')
         with self.service.connect() as con:
             self.assertIsNone(con.execute('SELECT 1 FROM pg_roles WHERE rolname=%s',(role,)).fetchone())
+
+    def test_research_role_cannot_restore_revoked_approval(self):
+        from bank_agent.case_service import ServiceError
+        proposal=self.approved()
+        self.service.revoke_approval(self.reviewer,proposal['proposal_id'],proposal['action_hash'])
+        with self.role() as dsn:
+            service=CaseService(dsn,schema=self.schema)
+            with self.assertRaises(psycopg.errors.InsufficientPrivilege):
+                with service.connect() as con:con.execute('UPDATE approval SET revoked=false')
+        with self.assertRaisesRegex(ServiceError,'approval_revoked'):
+            self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
+        self.assertEqual(self.service.observe_counts()['cases'],0)
