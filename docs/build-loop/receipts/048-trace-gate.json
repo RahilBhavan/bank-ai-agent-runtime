@@ -1,0 +1,44 @@
+{
+  "stage": "S4-trace",
+  "workload": {
+    "kind": "one_shot_gated_postgresql_regression",
+    "wrapper_pid": 3087741,
+    "wrapper_argv": [
+      "bash",
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-job.sh"
+    ],
+    "session_id": 78225,
+    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-job.sh",
+    "wrapper_sha256": "555bfe55f845e47161de8ee6c8e88113ad5b13173c000dc78476409b8bccaa63",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-full.log",
+    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-job.exit",
+    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-inputs.json",
+    "input_manifest_sha256": "6a7d537050eaacef21e58326db18e75ab9d1c5294d77890fde15f31c3aed7446",
+    "source_revision": "f6bf3e5a1f54367a120186651cfecc638fd2103e",
+    "expected_methods_not_result": 236,
+    "wait_seconds": 3600,
+    "status": "passed",
+    "instruction": "Preserve frozen inputs; reconcile exact exit/log/cleanup on native notification before replacements. No polling.",
+    "exit_status": 0,
+    "actual_tests": 236,
+    "cleanup": "confirmed",
+    "skipped": 0
+  },
+  "source_manifest_unchanged": true,
+  "log_sha256": "d62532ed6ab9670b8935efb22c6f46928670becb626a2a28754cc7e3ed5da89f",
+  "results": {
+    "tests": 236,
+    "skips": 0,
+    "failures": 0,
+    "errors": 0,
+    "postgresql": "17.11",
+    "elapsed_seconds": 43.204,
+    "cleanup": "confirmed"
+  },
+  "next_action": "S4 pinned official reference harness and paired evaluation; then durable import/final delivery",
+  "limits": [
+    "No actual model",
+    "No independent/human review",
+    "Historical replay does not grant authorization"
+  ]
+}
