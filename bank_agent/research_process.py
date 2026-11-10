@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 import hashlib
 import multiprocessing
+import os
 import re
 from .case_service import CaseService, Worker
 from .research_http import ResearchHTTPPort
@@ -22,6 +23,9 @@ def owned_research_service(*,socket_dir,schema,worker,token,sandbox):
 
 
 def _serve(connection, dsn, schema, worker, digest):
+    # Spawn target only: leave the trusted parent's environment untouched.
+    # Startup/imports have already occurred; this is not isolated Python startup.
+    os.environ.clear()
     server=None
     try:
         server=create_server(CaseService(dsn,schema=schema),
