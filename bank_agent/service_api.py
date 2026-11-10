@@ -17,8 +17,9 @@ class EmptyRequest(ClosedModel):
     pass
 
 
-def create_server(service, verifier: SyntheticTokenVerifier, *, host='127.0.0.1', port=0):
+def create_server(service, verifier: SyntheticTokenVerifier, *, host='127.0.0.1', port=0, research_only=False):
     if host!='127.0.0.1':raise ValueError('loopback_sandbox_required')
+    if type(research_only) is not bool:raise ValueError('invalid_service_profile')
     class Handler(BaseHTTPRequestHandler):
         # One request per connection avoids ambiguous body reuse/pipelining.
         protocol_version='HTTP/1.0'
@@ -56,6 +57,10 @@ def create_server(service, verifier: SyntheticTokenVerifier, *, host='127.0.0.1'
         def dispatch(self):
             path=self.path
             auth=self.header()
+            if research_only and (self.command!='POST' or path not in {
+                    '/v1/research/begin','/v1/research/query','/v1/research/read',
+                    '/v1/research/calculate','/v1/proposals'}):
+                raise ServiceError('not_found')
             if path.startswith('/v1/research/') and self.command=='POST':
                 worker=verifier.worker(auth)
                 if path=='/v1/research/begin':
