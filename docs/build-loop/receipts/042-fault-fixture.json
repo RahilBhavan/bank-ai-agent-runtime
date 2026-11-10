@@ -1,0 +1,41 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
+  "prior_run": {
+    "command": "bash /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-041-job.sh",
+    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-inputs.json",
+    "input_drift": [],
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-041-full.log",
+    "log_sha256": "7b936b2bc95b47d066f9a4b7c76dc65a2cb8c74d1d8a48c5b138c5d56f55bbca",
+    "tests": 227,
+    "passed": 226,
+    "errors": 1,
+    "skipped": 0,
+    "test_seconds": 43.191,
+    "outcome": "FAILED; no wrapper exit marker survived",
+    "failure": "Malformed-response fault test supplied empty request; closed request parser rejected it before response transport",
+    "cleanup_recovery": {
+      "owned_nonce": "91f03047fe504639b0702326b2cdfc0a",
+      "container_absent": true,
+      "mount_absent": true
+    }
+  },
+  "repair": "Use valid artifact/span request; retain oversized/duplicate-key/nonobject response assertions and one-request count",
+  "focused": {
+    "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_http_faults.ResearchHTTPFaultTests.test_large_duplicate_and_nonobject_json_rejected -v",
+    "exit_status": 0,
+    "tests": 1,
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-focused.log",
+    "log_sha256": "bd285f5a6a5a8e738f77a8eb7835c01ac18fdae675b7a48931ffc0c8033f0a4f"
+  },
+  "new_full_command": "bash /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.sh",
+  "new_full_result": "pending native completion; not passed",
+  "source_hashes": "042-source-hashes.json",
+  "source_hashes_sha256": "ec0cf898645cb29dbc661d28de951828196b28ef29958cbc3e98f048612ba717",
+  "limits": [
+    "Prior run is a failed combined regression despite other methods passing",
+    "No human/domain/independent or real-model evidence",
+    "No acceptance reduction or formal review repair allowance reset"
+  ],
+  "next_action": "Reconcile exact check-042 exit/log and owned cleanup on native completion, then finish S3 assessment."
+}
