@@ -9,6 +9,18 @@ from .service_api import create_server
 from .service_auth import SyntheticTokenVerifier
 
 
+@contextmanager
+def owned_research_service(*,socket_dir,schema,worker,token,sandbox):
+    """Owned fixture entry point: restricted role encloses child service lifetime.
+
+    Returns only the research HTTP capability. No administrative-DSN fallback.
+    """
+    from .research_database import research_database_role
+    with research_database_role(socket_dir=socket_dir,schema=schema,sandbox=sandbox) as dsn:
+        with research_service_process(dsn=dsn,schema=schema,worker=worker,token=token,sandbox=sandbox) as port:
+            yield port
+
+
 def _serve(connection, dsn, schema, worker, digest):
     server=None
     try:

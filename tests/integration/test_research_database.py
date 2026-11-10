@@ -69,3 +69,21 @@ class ResearchDatabaseTests(DatabaseFixture):
         with self.assertRaisesRegex(ServiceError,'approval_revoked'):
             self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])
         self.assertEqual(self.service.observe_counts()['cases'],0)
+
+    def test_owned_entry_point_scopes_role_and_service_lifetime_together(self):
+        from bank_agent.research_process import owned_research_service
+        def roles():
+            with self.service.connect() as con:
+                return {row['rolname'] for row in con.execute("SELECT rolname FROM pg_roles WHERE rolname LIKE 'research_%'")}
+        before=roles()
+        with owned_research_service(socket_dir=conninfo_to_dict(self.dsn)['host'],schema=self.schema,
+                worker=self.worker,token='o'*40,sandbox=True) as port:
+            self.assertEqual(len(roles()-before),1)
+            result=research_case(ScriptedAdapter([event('list_evidence_spans',{}),
+                event('propose_case',json.loads(self.request()))]),port,None)
+            self.assertEqual(result['kind'],'proposal_prepared')
+            self.assertFalse(hasattr(port,'_dsn'))
+            self.assertFalse(hasattr(port,'approve'))
+        self.assertEqual(roles(),before)
+        with self.assertRaises(OSError):port.begin_proposal(None)
+        self.assertEqual(self.service.observe_counts()['cases'],0)
