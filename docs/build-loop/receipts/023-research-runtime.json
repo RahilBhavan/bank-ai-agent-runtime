@@ -1,0 +1,44 @@
+{
+  "stage": "S3-runtime",
+  "code_revision": "7b078eb164beba875e95f2ecebd13bfa7a69ce0f",
+  "recorded_at": "2026-11-10T04:16:48.563592+00:00",
+  "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+  "exit_status": 0,
+  "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-023-runtime.log",
+  "log_sha256": "17c64f4cc579c76b285489d7c5ca1b6a674ff3d25dc0dff666c2479037654404",
+  "source_manifest": "023-source-hashes.json",
+  "source_manifest_sha256": "456d14c4eaa9bfd4ad93944146d623e49f7f6aa90b2ed5c371a08d47fcd740d0",
+  "owned": {
+    "owned_container": "bank-agent-integration-230befaad8c9",
+    "owner_nonce": "230befaad8c949cf9a3d03e9c6a4573b"
+  },
+  "result": {
+    "kind": "passed",
+    "server_version": "17.11",
+    "image": "postgres@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
+    "suite": "tests",
+    "actual_postgresql": true,
+    "network": "none",
+    "cleanup": "confirmed",
+    "controller": "local-docker-api-1.55"
+  },
+  "tests": 194,
+  "integration": 81,
+  "components": 113,
+  "skipped": 0,
+  "test_seconds": 31.1,
+  "new_evidence": [
+    "Scripted read then immutable proposal through real service; execute denied before separate reviewer approval; one committed case after explicit approval.",
+    "Forbidden approval/execute/export/shell/URL tools denied; no case.",
+    "Current membership revoked during adapter turn blocks subsequent read.",
+    "Missing evidence and model identity spoof fail closed.",
+    "Provider timeout and eight-turn exhaustion leave no case."
+  ],
+  "limits": [
+    "Direct trusted host callback wiring, not process isolation or a remote authenticated HTTP client.",
+    "Fixture mode and not_applicable usage retained; no actual model run.",
+    "Tool schemas not yet provided by runtime; no actual ChatAdapter integration claimed.",
+    "Finite builder-authored diagnostic tests; full C11 multi-step/benign paired runtime and C13 retry scenarios pending."
+  ],
+  "next_action": "Implement bounded authenticated HTTP research port and isolate evidence service, version explicit tool schemas; then complete C11-C13 integration and remaining local stages."
+}
