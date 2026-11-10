@@ -20,9 +20,9 @@
     "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
     "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
   },
-  "iteration": 17,
-  "next_stage": "S2-recovery",
-  "last_receipt": "docs/build-loop/receipts/020-process-ordering.md",
+  "iteration": 18,
+  "next_stage": "S3-runtime",
+  "last_receipt": "docs/build-loop/receipts/021-recovery-completion.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -147,7 +147,7 @@
       "depends_on": [
         "S1-races"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "required_evidence": [
         "C09",
         "C10",
@@ -156,11 +156,12 @@
       "receipts": [
         "docs/build-loop/receipts/018-durable-dispatch.json",
         "docs/build-loop/receipts/019-operator-cli.json",
-        "docs/build-loop/receipts/020-process-ordering.json"
+        "docs/build-loop/receipts/020-process-ordering.json",
+        "docs/build-loop/receipts/021-recovery-completion.json"
       ],
-      "code_revision": "d8c77762338bbdff640c6190f68272a113b4f849",
+      "code_revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
       "source_preparation": "Implemented durable observations and trusted operator CLI; selected actual process/status/CAS/cancel and CLI tests passed.",
-      "verification_note": "184 combined checks passed; added actual spawned-worker cancellation-first and late-reply schedules. Commit-first concurrent cancellation lock proof and explicit manual/unknown decision remain; no full-stage closure."
+      "verification_note": "Defined finite C09/C10/C14 local schedules passed, including real PostgreSQL commit-first cancel lock wait and both spawned stale-worker orderings; explicit no-resend/manual policy documented. No remote or exhaustive guarantee."
     },
     {
       "id": "S3-runtime",
@@ -895,28 +896,28 @@
   ],
   "owned_cleanup_pending": [],
   "latest_validation": {
-    "passing_database_code_revision": "d8c77762338bbdff640c6190f68272a113b4f849",
-    "passing_database_checks": 184,
-    "passing_component_code_revision": "d8c77762338bbdff640c6190f68272a113b4f849",
+    "passing_database_code_revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
+    "passing_database_checks": 185,
+    "passing_component_code_revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
     "passing_component_checks": 113,
-    "current_code_revision": "d8c77762338bbdff640c6190f68272a113b4f849",
-    "current_source_status": "184 combined checks passed on PostgreSQL17.11, zero skips, cleanup confirmed; S2 in progress",
+    "current_code_revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
+    "current_source_status": "185 checks passed, PostgreSQL17.11, zero skips, cleanup confirmed; S2 defined local matrix verified",
     "pending_combined_checks": 0,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
-      "revision": "d8c77762338bbdff640c6190f68272a113b4f849",
-      "combined_executed": 184,
-      "integration_executed": 71,
-      "passed": 184,
+      "revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
+      "combined_executed": 185,
+      "integration_executed": 72,
+      "passed": 185,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/020-process-ordering.json",
+      "receipt": "docs/build-loop/receipts/021-recovery-completion.json",
       "full_component_suite": true,
-      "database_process_evidence": "Seven death schedules plus cancellation-first and late-reply child-process schedules; not exhaustive."
+      "database_process_evidence": "Defined finite recovery and cancellation matrix; not exhaustive."
     }
   },
   "resolved_owned_cleanup": [

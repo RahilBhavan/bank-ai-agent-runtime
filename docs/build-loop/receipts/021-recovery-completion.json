@@ -1,0 +1,38 @@
+{
+  "stage": "S2-recovery",
+  "code_revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
+  "recorded_at": "2026-11-10T03:15:31.864079+00:00",
+  "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+  "exit_status": 0,
+  "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-021-process.log",
+  "log_sha256": "78f326563c5c8d1dc63d6239d382a535198d065bb8aeae35377bbab8aac2543a",
+  "source_manifest": "021-source-hashes.json",
+  "source_manifest_sha256": "b449737854daabf820e728825437bdbd593cf0985fa5c13daeb35134a48dc953",
+  "owned": {
+    "owned_container": "bank-agent-integration-0463f2785749",
+    "owner_nonce": "0463f278574941d4a11a9eadc09152c1"
+  },
+  "result": {
+    "kind": "passed",
+    "server_version": "17.11",
+    "image": "postgres@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
+    "suite": "tests",
+    "actual_postgresql": true,
+    "network": "none",
+    "cleanup": "confirmed",
+    "controller": "local-docker-api-1.55"
+  },
+  "tests": 185,
+  "integration": 72,
+  "components": 113,
+  "skipped": 0,
+  "test_seconds": 26.801,
+  "new_evidence": "Spawned worker pauses before case write holding security fence; concurrent cancel observed waiting in PostgreSQL pg_stat_activity before release; both finish with same committed receipt and exactly one case/action/consumed approval/journal.",
+  "policy": "docs/specs/manual-recovery.md",
+  "limits": [
+    "Finite builder-authored schedules, not exhaustive or independent validation.",
+    "Generation fences observations, not remote effects.",
+    "No actual application model, paid backend or human/domain review."
+  ],
+  "next_action": "S3-runtime: integrate bounded model/read/proposal loop with owned evidence service; fixture runs explicitly distinguished from actual models."
+}
