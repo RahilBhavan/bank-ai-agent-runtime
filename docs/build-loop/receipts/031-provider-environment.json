@@ -1,0 +1,54 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "c9a91dd382c6c015a9ad0f6635e065ffdea41580",
+  "red_revision": "17bd62eb6ea98161585086707bfac6104e287f8e",
+  "implemented": [
+    "Empty inherited environment for one-request provider HTTP child",
+    "Absolute standalone worker path with isolated Python startup (-I)",
+    "Explicit close_fds=True; token/config remain on child stdin, no ambient fallback"
+  ],
+  "focused": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_provider_process_environment.ProviderProcessEnvironmentTests.test_child_cannot_inherit_host_credentials_or_python_path -v",
+      "exit_status": 1,
+      "tests": 1,
+      "result": "FAIL child inherited forbidden environment",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-031-red.log",
+      "log_sha256": "7645ea783338deb5d2f29f7bfabb49c0e932b19187d457f7c8eb0ed466e402b8"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_provider_process_environment.ProviderProcessEnvironmentTests.test_child_cannot_inherit_host_credentials_or_python_path -v",
+      "exit_status": 0,
+      "tests": 1,
+      "result": "PASS actual OS child probe; instrumented worker body",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-031-green.log",
+      "log_sha256": "4eeb511f5aa8bb38f8715c00ac79f461ee159fd97f41342a6459aff564368b0f"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.contracts.test_chat_adapter.ChatAdapterTests.test_loopback_http_fixture_and_no_redirect_following -v",
+      "exit_status": 0,
+      "tests": 1,
+      "result": "PASS actual normal HTTP worker and redirect denial",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-031-http-focused.log",
+      "log_sha256": "17a0c6754c44f44b07f3171a2168154ea455bbe2518a550491eb0927fa86babe"
+    }
+  ],
+  "full": {
+    "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+    "exit_status": 75,
+    "tests_executed": 0,
+    "result": "Host workload admission timed out; no database started",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-031-full.log",
+    "log_sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df"
+  },
+  "source_manifest": "031-source-hashes.json",
+  "source_manifest_sha256": "e37f1ba0144681d9551b38062786134007169a31f8b2145443bdd866b96330be",
+  "limits": [
+    "Current full regression pending; prior216-check result applies to earlier revision",
+    "Focused credential test preserves production launch kwargs but substitutes a probe worker body; separate normal-worker HTTP fixture passed",
+    "No live provider/model/TLS/custom trust-store compatibility proof",
+    "Same UID, working directory, filesystem and explicit endpoint access remain; no hostile-code OS sandbox claim"
+  ],
+  "next_action": "Run pending217-check PostgreSQL regression; then implement/test restricted research-service DB privileges and assess remaining S3 exit gates.",
+  "resource_wait": "Memory/pressure healthy at start; bounded implementation completed. Heavy admission exit75 is resource-only, no failure/no-progress count increment; existing schedule enabled."
+}

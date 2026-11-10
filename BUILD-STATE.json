@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 27,
+  "iteration": 28,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/030-evidence-catalog.md",
+  "last_receipt": "docs/build-loop/receipts/031-provider-environment.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -185,10 +185,11 @@
         "docs/build-loop/receipts/027-research-process.json",
         "docs/build-loop/receipts/028-fact-query.json",
         "docs/build-loop/receipts/029-scripted-scenarios.json",
-        "docs/build-loop/receipts/030-evidence-catalog.json"
+        "docs/build-loop/receipts/030-evidence-catalog.json",
+        "docs/build-loop/receipts/031-provider-environment.json"
       ],
-      "code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
-      "verification_note": "216 checks passed with PostgreSQL17.11, zero skips, confirmed cleanup. Prior process/query/scripted scenario work and bounded span discovery verified; remaining credential/OS isolation limits explicit.",
+      "code_revision": "c9a91dd382c6c015a9ad0f6635e065ffdea41580",
+      "verification_note": "Provider child inherited environment removed with isolated absolute-path startup; red/green OS-child probe and actual loopback HTTP fixture passed. Full217-check regression pending fair admission (exit75, zero checks run).",
       "verified_components": {
         "owned_research_process": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
         "query_receipt_runtime": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
@@ -917,9 +918,9 @@
     "passing_database_checks": 216,
     "passing_component_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
     "passing_component_checks": 123,
-    "current_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
-    "current_source_status": "216 checks passed with PostgreSQL17.11, zero skips, confirmed cleanup. Prior process/query/scripted scenario work and bounded span discovery verified; remaining credential/OS isolation limits explicit.",
-    "pending_combined_checks": 0,
+    "current_code_revision": "c9a91dd382c6c015a9ad0f6635e065ffdea41580",
+    "current_source_status": "Provider child inherited environment removed with isolated absolute-path startup; red/green OS-child probe and actual loopback HTTP fixture passed. Full217-check regression pending fair admission (exit75, zero checks run).",
+    "pending_combined_checks": 217,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
       "revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
@@ -932,8 +933,10 @@
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/030-evidence-catalog.json",
-      "full_component_suite": true
+      "receipt": "docs/build-loop/receipts/031-provider-environment.json",
+      "focused_methods_passed": 2,
+      "red_failure_observed": true,
+      "full_component_suite": false
     }
   },
   "resolved_owned_cleanup": [
