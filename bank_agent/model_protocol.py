@@ -17,6 +17,10 @@ class ProtocolError(ValueError):
     """Safe content-free adapter reason code."""
 
 
+class ToolDenied(ValueError):
+    """Authenticated application boundary denied a read; never source text."""
+
+
 class ModelIdentity(ClosedModel):
     mode: Literal['scripted_fixture', 'local_model', 'authorized_hosted_model']
     requested_model: Annotated[str, StringConstraints(min_length=1, max_length=128)]
@@ -181,6 +185,8 @@ def run_research(adapter: ModelAdapter, read_tools: Mapping[str, Callable[[dict]
                 # Same boundary validates duplicate/nonfinite/body limits; transport
                 # wrappers are responsible for each tool's closed output schema.
                 safe_result = loads(result_bytes)
+            except ToolDenied:
+                return {'kind': 'denied', 'code': 'tool_access_denied', 'attempts': attempts}
             except OSError:
                 return {'kind': 'provider_failed', 'code': 'tool_unavailable', 'attempts': attempts}
             except (ContractError, JsonBoundaryError):
