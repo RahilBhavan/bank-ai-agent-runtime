@@ -1,0 +1,15 @@
+# Bank AI iOS — new design study
+
+User selected a new Bank AI iOS interface, following a request for a council hill climb and element-level quality review. This is an additive design study; backend acceptance criteria and the existing implementation loop are unchanged.
+
+Self-authored brief: iPhone-first, native SwiftUI implementation intended; no existing native app or brand. Primary product user remains the platform engineer reviewing sandbox research/case outcomes. Reviewer and analyst views are demonstration roles, not validated bank customers. First ten seconds: find a proposal requiring review and inspect its source evidence. No payments, live identity, real customer data, subscriptions, store release or provider spend. Current deliverable: interactive browser design prototype and native interaction specification, not native app verification.
+
+Three directions: Folio (light, serif, blue, printed research folder); Instrument (dark, monospaced, amber, precise laboratory instrument); Signal (saturated teal, rounded, warm-red accent, physical sorting tray). Same task/content in each; author recommendation Folio for long evidence reading. Direction remains provisional until actual rendered comparison and critique.
+
+Semantic distinction: proposal approval authorizes one frozen action; it does not submit/execute. Saved is shown only for authoritative commit. Unknown status offers reconciliation only. Source text is never authority. Reviewer identity derives from authenticated service state. Prototype role badges are illustrative, not authentication.
+
+Native intent: NavigationStack push/back and system edge-back; evidence sheet with visible Close, scroll/select text; standard tab bar only for real top-level destinations; no custom swipe-to-approve, hold-to-confirm or gesture-only actions. Touch targets at least 44pt. Dynamic Type including accessibility sizes, VoiceOver order/labels/status announcements, visible focus, Reduce Motion and light/dark modes required before implementation acceptance. Browser CSS pixels/ARIA are design approximations, not proof of these native behaviors. Haptics only after actual acknowledged state, never implying unknown success.
+
+Sources consulted 2026-11-10: Apple HIG gestures https://developer.apple.com/design/human-interface-guidelines/gestures ; accessibility https://developer.apple.com/design/human-interface-guidelines/accessibility ; alerts https://developer.apple.com/design/human-interface-guidelines/alerts . Familiar gestures supplement visible actions; confirmation conveys exact action and consequence.
+
+Review gates: content fidelity, exact approval/execute distinction, unknown state, reachable dismissal/back, layout at 375 and 390 CSS px, target sizes, text contrast, keyboard focus, reduced motion. Native SF typography, VoiceOver, Dynamic Type, haptics, edge-back and safe areas remain unverified until actual iOS device/simulator testing. Synthetic task labels/counts are examples, not measured results. No universal perfection or 100x claim. One council initial round, one batched repair, one confirmation; preserve disagreements and missing seats.

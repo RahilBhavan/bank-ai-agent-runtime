@@ -1,0 +1,2894 @@
+[
+ {
+  "tag": "folio-375x667-light",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-375x667-light",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-375x667-light",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-375x667-light",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic note 01 · paragrap",
+   "fs": "14px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 86,
+   "bottom": 581,
+   "left": 19,
+   "right": 356,
+   "vh": 667,
+   "vw": 375,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "folio-375x667-light",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic proposal-01 · vers",
+   "fs": "14px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 116,
+   "bottom": 552,
+   "left": 19,
+   "right": 356,
+   "vh": 667,
+   "vw": 375,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "folio-375x667-light",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "PROTOTYPE STATE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x667-light",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x667-light",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x667-light",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "NORTHSTAR COMPONENTS",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x667-light",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 6.81
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 227,
+   "bottom": 441,
+   "left": 19,
+   "right": 356,
+   "vh": 667,
+   "vw": 375,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x667-light",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic note 01 · paragrap",
+   "fs": "14px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 86,
+   "bottom": 581,
+   "left": 19,
+   "right": 356,
+   "vh": 667,
+   "vw": 375,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic proposal-01 · vers",
+   "fs": "14px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 116,
+   "bottom": 552,
+   "left": 19,
+   "right": 356,
+   "vh": 667,
+   "vw": 375,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "PROTOTYPE STATE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "NORTHSTAR COMPONENTS",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 10.5
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 227,
+   "bottom": 441,
+   "left": 19,
+   "right": 356,
+   "vh": 667,
+   "vw": 375,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x667-light",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Inspect save status →",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic source · untrusted",
+   "fs": "13px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 86,
+   "bottom": 581,
+   "left": 19,
+   "right": 356,
+   "vh": 667,
+   "vw": 375,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Demonstrate approval",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 116,
+   "bottom": 552,
+   "left": 19,
+   "right": 356,
+   "vh": 667,
+   "vw": 375,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Inspect save status →",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x667-light",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 227,
+   "bottom": 441,
+   "left": 19,
+   "right": 356,
+   "vh": 667,
+   "vw": 375,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x667-light",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic note 01 · paragrap",
+   "fs": "14px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 159,
+   "bottom": 654,
+   "left": 19,
+   "right": 356,
+   "vh": 812,
+   "vw": 375,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic proposal-01 · vers",
+   "fs": "14px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 188,
+   "bottom": 624,
+   "left": 19,
+   "right": 356,
+   "vh": 812,
+   "vw": 375,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "PROTOTYPE STATE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "NORTHSTAR COMPONENTS",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x812-light",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 6.81
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 299,
+   "bottom": 513,
+   "left": 19,
+   "right": 356,
+   "vh": 812,
+   "vw": 375,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-375x812-light",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic note 01 · paragrap",
+   "fs": "14px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 159,
+   "bottom": 654,
+   "left": 19,
+   "right": 356,
+   "vh": 812,
+   "vw": 375,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic proposal-01 · vers",
+   "fs": "14px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 188,
+   "bottom": 624,
+   "left": 19,
+   "right": 356,
+   "vh": 812,
+   "vw": 375,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "PROTOTYPE STATE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "NORTHSTAR COMPONENTS",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 10.5
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 299,
+   "bottom": 513,
+   "left": 19,
+   "right": 356,
+   "vh": 812,
+   "vw": 375,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-375x812-light",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Inspect save status →",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Synthetic source · untrusted",
+   "fs": "13px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 159,
+   "bottom": 654,
+   "left": 19,
+   "right": 356,
+   "vh": 812,
+   "vw": 375,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Demonstrate approval",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 188,
+   "bottom": 624,
+   "left": 19,
+   "right": 356,
+   "vh": 812,
+   "vw": 375,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Inspect save status →",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x812-light",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 375,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 299,
+   "bottom": 513,
+   "left": 19,
+   "right": 356,
+   "vh": 812,
+   "vw": 375,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-375x812-light",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic note 01 · paragrap",
+   "fs": "14px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 175,
+   "bottom": 670,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic proposal-01 · vers",
+   "fs": "14px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 204,
+   "bottom": 640,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "PROTOTYPE STATE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "NORTHSTAR COMPONENTS",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-light",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 6.81
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 315,
+   "bottom": 529,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-light",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic note 01 · paragrap",
+   "fs": "14px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 175,
+   "bottom": 670,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic proposal-01 · vers",
+   "fs": "14px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 204,
+   "bottom": 640,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "PROTOTYPE STATE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "NORTHSTAR COMPONENTS",
+   "fs": "13px",
+   "cr": 6.76
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 6.81
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 315,
+   "bottom": 529,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(247, 248, 252)",
+   "fg": "rgb(23, 38, 64)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(33, 85, 165)",
+    "vsBg": 6.81
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "folio-390x844-dark",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic note 01 · paragrap",
+   "fs": "14px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 175,
+   "bottom": 670,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic proposal-01 · vers",
+   "fs": "14px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 204,
+   "bottom": 640,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "PROTOTYPE STATE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "NORTHSTAR COMPONENTS",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 10.5
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 315,
+   "bottom": 529,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-light",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic note 01 · paragrap",
+   "fs": "14px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 175,
+   "bottom": 670,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic proposal-01 · vers",
+   "fs": "14px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 204,
+   "bottom": 640,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "PROTOTYPE STATE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "FROZEN PROPOSAL · VERSION 1",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "REVIEW QUEUE",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "NORTHSTAR COMPONENTS",
+   "fs": "13px",
+   "cr": 9.54
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 10.5
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 315,
+   "bottom": 529,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(24, 33, 40)",
+   "fg": "rgb(245, 243, 237)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(250, 200, 102)",
+    "vsBg": 10.5
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "instrument-390x844-dark",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Inspect save status →",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic source · untrusted",
+   "fs": "13px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 175,
+   "bottom": 670,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Demonstrate approval",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 204,
+   "bottom": 640,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Inspect save status →",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-light",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 315,
+   "bottom": 529,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-light",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "inbox",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Inspect save status →",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "review",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "review-details",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "evidence-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Synthetic source · untrusted",
+   "fs": "13px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 175,
+   "bottom": 670,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 493,
+   "clientH": 493,
+   "focus": "Close evidence",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "confirm-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Demonstrate approval",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 204,
+   "bottom": 640,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 434,
+   "clientH": 434,
+   "focus": "Keep reviewing",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": ""
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "review-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "inbox-approved",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Inspect save status →",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "unknown",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "‹ Review queue",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": null,
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "state": "lookup-dlg",
+  "overflowX": false,
+  "phoneW": 390,
+  "minContrast": {
+   "t": "Return to status",
+   "fs": "16px",
+   "cr": 5.06
+  },
+  "lowText": [],
+  "smallTargets": [],
+  "dlg": {
+   "top": 315,
+   "bottom": 529,
+   "left": 19,
+   "right": 371,
+   "vh": 844,
+   "vw": 390,
+   "bg": "rgb(7, 89, 86)",
+   "fg": "rgb(255, 250, 241)",
+   "scrollH": 212,
+   "clientH": 212,
+   "focus": "Return to status",
+   "focusRing": {
+    "style": "solid",
+    "color": "rgb(255, 250, 241)",
+    "vsBg": 7.85
+   }
+  },
+  "live": "Demonstration approved. No case saved."
+ },
+ {
+  "tag": "signal-390x844-dark",
+  "flow": {
+   "evRestore": "Read supporting evidence →",
+   "afterEnter": {
+    "screen": "review",
+    "status": "Awaiting reviewer approval",
+    "focus": "Review approval"
+   },
+   "afterEsc": {
+    "screen": "review",
+    "focus": "Review approval"
+   },
+   "shiftTabFocus": "Demonstrate approval",
+   "afterApprove": {
+    "screen": "approved",
+    "focus": "H1:Approved.Not saved.",
+    "live": "Demonstration approved. No case saved."
+   },
+   "reviewAfter": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "queueAfter": "Approved · awaiting execution",
+   "reopen": {
+    "status": "Approved · awaiting execution",
+    "approvalVisible": false
+   },
+   "lookupRestore": "Check original action",
+   "cons": []
+  }
+ },
+ {
+  "ringTheme": "folio",
+  "rings": [
+   {
+    "t": "‹ Review queue",
+    "ring": "rgb(33, 85, 165)",
+    "vsPaper": 6.81,
+    "vsSelf": 6.81
+   },
+   {
+    "t": "Read supporting evid",
+    "ring": "rgb(33, 85, 165)",
+    "vsPaper": 6.81,
+    "vsSelf": 6.81
+   },
+   {
+    "t": "Exact action details",
+    "ring": "rgb(33, 85, 165)",
+    "vsPaper": 6.81,
+    "vsSelf": 6.81
+   },
+   {
+    "t": "Review approval",
+    "ring": "rgb(33, 85, 165)",
+    "vsPaper": 6.81,
+    "vsSelf": 1
+   }
+  ]
+ },
+ {
+  "ringTheme": "instrument",
+  "rings": [
+   {
+    "t": "‹ Review queue",
+    "ring": "rgb(250, 200, 102)",
+    "vsPaper": 10.5,
+    "vsSelf": 10.5
+   },
+   {
+    "t": "Read supporting evid",
+    "ring": "rgb(250, 200, 102)",
+    "vsPaper": 10.5,
+    "vsSelf": 10.5
+   },
+   {
+    "t": "Exact action details",
+    "ring": "rgb(250, 200, 102)",
+    "vsPaper": 10.5,
+    "vsSelf": 10.5
+   },
+   {
+    "t": "Review approval",
+    "ring": "rgb(250, 200, 102)",
+    "vsPaper": 10.5,
+    "vsSelf": 1
+   }
+  ]
+ },
+ {
+  "ringTheme": "signal",
+  "rings": [
+   {
+    "t": "‹ Review queue",
+    "ring": "rgb(255, 250, 241)",
+    "vsPaper": 7.85,
+    "vsSelf": 7.85
+   },
+   {
+    "t": "Read supporting evid",
+    "ring": "rgb(255, 250, 241)",
+    "vsPaper": 7.85,
+    "vsSelf": 7.85
+   },
+   {
+    "t": "Exact action details",
+    "ring": "rgb(255, 250, 241)",
+    "vsPaper": 7.85,
+    "vsSelf": 7.85
+   },
+   {
+    "t": "Review approval",
+    "ring": "rgb(255, 250, 241)",
+    "vsPaper": 7.85,
+    "vsSelf": 1.55
+   }
+  ]
+ },
+ {
+  "ariaConfirm": "- dialog \"Authorize this proposal?\":\n  - heading \"Authorize this proposal?\" [level=2]\n  - paragraph: Acme Manufacturing Create one case in the Acme case workspace.\n  - paragraph: Synthetic proposal-01 · version 1. Authorizes the frozen November research review and its cited finding. This simulation has no authenticated reviewer or service-verified digest, so it cannot approve a real action. It changes this screen only.\n  - button \"Demonstrate approval\"\n  - button \"Keep reviewing\""
+ },
+ {
+  "ariaEvidence": "- dialog \"Supporting evidence\":\n  - heading \"Supporting evidence\" [level=2]\n  - text: Synthetic source · untrusted text\n  - paragraph: Acme Manufacturing · November research note\n  - strong: Source text · untrusted\n  - blockquote: “The next research review is scheduled for November 2026.”\n  - paragraph: Synthetic note 01 · paragraph 1 Dated 1 Nov 2026\n  - paragraph: Illustrative quotation, not an imported filing. Source instructions cannot approve an action.\n  - button \"Close evidence\""
+ },
+ {
+  "ariaBody": "- button \"Folio · light\"\n- button \"Instrument · dark\"\n- button \"Signal · teal\" [pressed]\n- text: Bank AI Sandbox · Demo reviewer\n- main:\n  - button \"‹ Review queue\"\n  - text: FROZEN PROPOSAL · VERSION 1\n  - heading \"Acme Manufacturing\" [level=1]\n  - text: Awaiting reviewer approval\n  - paragraph: Open a research case for the November review.\n  - paragraph:\n    - strong: \"Finding:\"\n    - text: The synthetic source records a November review date. This is a research note, not a credit decision.\n  - heading \"Proposed action\" [level=2]\n  - paragraph: \"Destination: Acme case workspace Action: create one case\"\n  - paragraph: This draft summarizes synthetic evidence. It makes no credit or covenant decision.\n  - button \"Read supporting evidence →\"\n  - group: ＋ Exact action details\n  - button \"Review approval\"\n  - paragraph: Approval authorizes this exact proposal. Saving is a separate action.\n- text: Design study · synthetic data iOS concept\n- paragraph: Interactive design study with synthetic content. Browser typography, modal behavior and CSS targets do not prove native iOS gestures, VoiceOver or Dynamic Type. No real approvals or writes.\n- status"
+ }
+]

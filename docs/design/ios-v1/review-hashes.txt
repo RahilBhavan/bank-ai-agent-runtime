@@ -1,0 +1,2 @@
+da5ea7e199b7ee3b05cdb48745cd999aa0bd22dccd4e1ca18d3a22b4db3f3a53  docs/design/ios-v1/prototype.html
+7b0542e73b003bd24e3fb8b3362a79d17b3a53a8d55777e5be250d948b490ef3  docs/design/ios-v1/DIRECTION.md

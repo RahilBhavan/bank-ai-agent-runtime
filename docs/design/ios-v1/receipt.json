@@ -1,0 +1,134 @@
+{
+  "artifact": "prototype.html",
+  "sha256": "bba7769b1438b75a0cfba3ad5b548c9945bc54b0d1e00900c5742e754da31b2f",
+  "dependencies": [],
+  "dependency_note": "Self-contained HTML/CSS/JS; system font fallback differs by host, disclosed as unknown assets_type gate.",
+  "required_reviewers": [
+    "sol",
+    "claude",
+    "gemini"
+  ],
+  "gates": [
+    {
+      "name": "identity_content",
+      "status": "pass",
+      "evidence": "REVIEW-LEDGER.md"
+    },
+    {
+      "name": "assets_type",
+      "status": "unknown",
+      "evidence": "REVIEW-LEDGER.md"
+    },
+    {
+      "name": "contrast",
+      "status": "pass",
+      "evidence": "REVIEW-LEDGER.md"
+    },
+    {
+      "name": "responsive_geometry",
+      "status": "pass",
+      "evidence": "REVIEW-LEDGER.md"
+    },
+    {
+      "name": "interaction_access",
+      "status": "pass",
+      "evidence": "REVIEW-LEDGER.md"
+    },
+    {
+      "name": "motion",
+      "status": "unknown",
+      "evidence": "REVIEW-LEDGER.md"
+    },
+    {
+      "name": "artifact_capture_binding",
+      "status": "pass",
+      "evidence": "REVIEW-LEDGER.md"
+    },
+    {
+      "name": "native_iOS",
+      "status": "unknown",
+      "evidence": "REVIEW-LEDGER.md"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "sol",
+      "sha256": "bba7769b1438b75a0cfba3ad5b548c9945bc54b0d1e00900c5742e754da31b2f",
+      "overall": 8,
+      "scores": {
+        "task_clarity": null,
+        "composition": null,
+        "typography": null,
+        "color": null,
+        "imagery_depth": null,
+        "interaction": null,
+        "responsive_accessibility": null,
+        "content_honesty": null
+      },
+      "unresolved": [
+        "Approved queue retains draft/review wording",
+        "Unattributed approval announcement persists on unrelated proposal",
+        "Evidence specimen is simple source linkage, not substantive credit usefulness"
+      ],
+      "unknowns": [
+        "No native iOS, real screen reader or human evidence",
+        "Eight dimension rubric not individually scored; element scores retained in ledger"
+      ],
+      "evidence": "sol-final.json"
+    },
+    {
+      "reviewer": "claude",
+      "sha256": "bba7769b1438b75a0cfba3ad5b548c9945bc54b0d1e00900c5742e754da31b2f",
+      "overall": 8,
+      "scores": {
+        "task_clarity": null,
+        "composition": null,
+        "typography": null,
+        "color": null,
+        "imagery_depth": null,
+        "interaction": null,
+        "responsive_accessibility": null,
+        "content_honesty": null
+      },
+      "unresolved": [
+        "Dialogs lose theme font and retain fixed light border",
+        "Approval announcement persists on unrelated proposal",
+        "Approved queue wording/action presentation could improve",
+        "Accessible names include decorative symbols; some generic containers lack roles",
+        "Duplicate queue heading and unused approved variable",
+        "Heading focus ring not measured"
+      ],
+      "unknowns": [
+        "Chromium only; no Safari/WebKit",
+        "No VoiceOver, Dynamic Type, touch, edge swipe, safe area or haptic proof",
+        "Only7 of90 screenshots visually inspected; metrics cover120 setups/states",
+        "Linux font substitutions",
+        "Eight dimension rubric not individually scored; element scores retained in ledger"
+      ],
+      "evidence": "claude-final.json"
+    },
+    {
+      "reviewer": "gemini",
+      "sha256": "bba7769b1438b75a0cfba3ad5b548c9945bc54b0d1e00900c5742e754da31b2f",
+      "overall": null,
+      "scores": {
+        "task_clarity": null,
+        "composition": null,
+        "typography": null,
+        "color": null,
+        "imagery_depth": null,
+        "interaction": null,
+        "responsive_accessibility": null,
+        "content_honesty": null
+      },
+      "unresolved": [],
+      "unknowns": [
+        "Review unavailable: Antigravity quota exhausted"
+      ],
+      "evidence": "gemini-final.json"
+    }
+  ],
+  "repairs_used": 1,
+  "max_repairs": 1,
+  "status": "needs_revision"
+}
