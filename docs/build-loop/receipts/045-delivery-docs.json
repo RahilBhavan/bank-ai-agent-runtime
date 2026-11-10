@@ -1,0 +1,41 @@
+{
+  "stage": "delivery-documentation",
+  "source_revision_before_docs_commit": "115b9718589ca2a75cfae00b71ece56a40f77036",
+  "changes": "Current reproduction/ownership/recovery guide plus interim AC and stage ledger; historical run-local retained with current-guide pointer",
+  "artifacts": {
+    "docs/run-current.md": "01da4cbe7e5fe01890493f10c454257f0e845cb981bc7f015266c34592374de0",
+    "docs/criterion-ledger.md": "6ea2ca08a6e813130241d5f34e6ed433692278bd2052fa588eb3fa05e9b0becc",
+    "docs/run-local.md": "fe1c6da2365504a825f731c60273d97413b3ee7e236dfe99f340d24e24643ec6"
+  },
+  "checks": {
+    "local_markdown_targets": "all links in run-current and criterion-ledger resolve",
+    "frozen_workload_inputs": "unchanged against current pending check044 manifest"
+  },
+  "machine_results": "No application test run or new acceptance claimed by documentation checks",
+  "pending_command_unchanged": {
+    "kind": "one_shot_gated_postgresql_regression",
+    "wrapper_pid": 2949320,
+    "wrapper_argv": [
+      "bash",
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.sh"
+    ],
+    "session_id": 85935,
+    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.sh",
+    "wrapper_sha256": "f653b1d456f64b347485555119ad4b0d92ea98ee7c03d40b45a7326955178848",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-full.log",
+    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.exit",
+    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-inputs.json",
+    "input_manifest_sha256": "676d18f1d127194b803bbc135b2e27fdbe69f5f4aac6c5aa4f3070b17ba9f10c",
+    "source_revision": "141f0de2e94c968fccbc5ba35abbb067e595d1d4",
+    "expected_methods_not_result": 230,
+    "wait_seconds": 3600,
+    "status": "pending_native_completion",
+    "instruction": "Reconcile exact process and durable results before replacement. Preserve input manifest while queued/running; no progress/capacity poll loops. Wrapper loss alone is not completion. Use native notification and one bounded recovery read when required."
+  },
+  "limits": [
+    "Consolidated CLI demo/restore exercise and final reproduction remain unfinished",
+    "No final local engineering completion claimed",
+    "Live-model, scientific/independent and human categories remain unavailable separately"
+  ],
+  "next_action": "Await native check044 completion; reconcile exact logs/process/cleanup, then finish policy replay/C15 and subsequent eligible stages. No duplicate workloads."
+}

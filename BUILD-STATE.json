@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 36,
+  "iteration": 37,
   "next_stage": "S4-trace",
-  "last_receipt": "docs/build-loop/receipts/044-safe-trace.md",
+  "last_receipt": "docs/build-loop/receipts/045-delivery-docs.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -1094,5 +1094,16 @@
       "outcome": "completed:227 tests OK, cleanup confirmed",
       "receipt": "docs/build-loop/receipts/043-runtime-gate.json"
     }
-  ]
+  ],
+  "delivery_preparation": {
+    "status": "in_progress",
+    "artifacts": [
+      "docs/run-current.md",
+      "docs/criterion-ledger.md",
+      "docs/run-local.md"
+    ],
+    "receipt": "docs/build-loop/receipts/045-delivery-docs.json",
+    "checks": "local references valid; check044 frozen inputs unchanged",
+    "final_package": "not complete"
+  }
 }

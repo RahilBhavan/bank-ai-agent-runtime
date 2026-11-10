@@ -1,3 +1,5 @@
+> Current guide: [run-current.md](run-current.md). The checkpoints below are historical; later state/receipts supersede their pending/total claims.
+
 # Local development and verification
 
 Current implementation: frozen fixtures, closed v1/v2 proposal contracts, diagnostic rational calculator, selected AgentDojo component replay and bounded scripted research-to-proposal protocol. A basic same-PostgreSQL case/approval service and loopback HTTP boundary are now implemented and exercised; full v2 receipt reconciliation, persistent worker recovery and actual-model transports remain pending. Run from the repository root with the tested Python 3.14.7 interpreter (`.python-version`); the current fixture command uses only the standard library. No dependency install or external model is required.
