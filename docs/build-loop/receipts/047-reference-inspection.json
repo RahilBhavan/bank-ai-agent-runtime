@@ -1,0 +1,45 @@
+{
+  "stage": "S4-independent-documentation",
+  "artifacts": {
+    "docs/specs/agentdojo-feasibility.md": "ef937868d0365e71f1326c715ca4efd6f99dac46317404f42942f96ea264305e",
+    "docs/evidence/agentdojo-environment-inspection.v1.json": "b96dbac23a6a69d8ad04b449937edf25ced6483e5a32bad041e65723ba37a9dd",
+    "docs/criterion-ledger.md": "bf0af3de2bfd00e7d24b8e235fb1b026477b5a5a84d301556ec8907ef863bd4b",
+    "docs/run-current.md": "7f4b51df10adad020015f072bc8b17612801f66f46d04ba1c4a5786c6ec92616"
+  },
+  "commands": [
+    "Bounded HTTPS reads of five exact pinned upstream files (URLs/hashes in inspection manifest)",
+    "Local Markdown target existence check",
+    "SHA256 comparison of all pending check046 frozen source inputs"
+  ],
+  "results": {
+    "local_links": "passed",
+    "frozen_inputs": "unchanged",
+    "source_inspection": "completed; no execution/install/model result"
+  },
+  "pending_workload": {
+    "kind": "one_shot_gated_postgresql_regression",
+    "wrapper_pid": 3087741,
+    "wrapper_argv": [
+      "bash",
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-job.sh"
+    ],
+    "session_id": 78225,
+    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-job.sh",
+    "wrapper_sha256": "555bfe55f845e47161de8ee6c8e88113ad5b13173c000dc78476409b8bccaa63",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-full.log",
+    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-job.exit",
+    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-inputs.json",
+    "input_manifest_sha256": "6a7d537050eaacef21e58326db18e75ab9d1c5294d77890fde15f31c3aed7446",
+    "source_revision": "f6bf3e5a1f54367a120186651cfecc638fd2103e",
+    "expected_methods_not_result": 236,
+    "wait_seconds": 3600,
+    "status": "pending_native_completion",
+    "instruction": "Preserve frozen inputs; reconcile exact exit/log/cleanup on native notification before replacements. No polling."
+  },
+  "limits": [
+    "Full official environment/harness equivalence not executed",
+    "New PostgreSQL policy/CLI regression still pending native result",
+    "No current source acceptance or independent/human review promoted"
+  ],
+  "next_action": "On native check046 result, reconcile exact log/exit/cleanup, finish C15 gate then continue reference/evaluation/import and final reproduction."
+}

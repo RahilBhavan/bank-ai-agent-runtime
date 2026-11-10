@@ -22,7 +22,7 @@
   },
   "iteration": 38,
   "next_stage": "S4-trace",
-  "last_receipt": "docs/build-loop/receipts/046-policy-replay.md",
+  "last_receipt": "docs/build-loop/receipts/047-reference-inspection.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -770,7 +770,7 @@
       "note": "Reconciled230 passed and implemented historical policy replay/CLI; new integration pending."
     }
   ],
-  "resume_prerequisite": "Admit new exact-source C15 combined regression; continue S4 reference/evaluation after result.",
+  "resume_prerequisite": "Await exact check046 native result; independent documentation only while inputs frozen.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
@@ -951,7 +951,7 @@
     "passing_database_checks": 230,
     "passing_component_code_revision": "141f0de2e94c968fccbc5ba35abbb067e595d1d4",
     "passing_component_checks": 132,
-    "current_code_revision": "141f0de2e94c968fccbc5ba35abbb067e595d1d4",
+    "current_code_revision": "f6bf3e5a1f54367a120186651cfecc638fd2103e",
     "current_source_status": "Policy replay and CLI implementation pending new integration regression",
     "pending_combined_checks": 236,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
@@ -1105,14 +1105,28 @@
     }
   ],
   "delivery_preparation": {
-    "status": "in_progress",
-    "artifacts": [
-      "docs/run-current.md",
-      "docs/criterion-ledger.md",
-      "docs/run-local.md"
+    "receipt": "docs/build-loop/receipts/047-reference-inspection.json",
+    "frozen_inputs": "unchanged",
+    "remaining": "Result-dependent C15 acceptance and source work; no independent docs left for this frozen slice."
+  },
+  "pending_workload": {
+    "kind": "one_shot_gated_postgresql_regression",
+    "wrapper_pid": 3087741,
+    "wrapper_argv": [
+      "bash",
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-job.sh"
     ],
-    "receipt": "docs/build-loop/receipts/045-delivery-docs.json",
-    "checks": "local references valid; check044 frozen inputs unchanged",
-    "final_package": "not complete"
+    "session_id": 78225,
+    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-job.sh",
+    "wrapper_sha256": "555bfe55f845e47161de8ee6c8e88113ad5b13173c000dc78476409b8bccaa63",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-full.log",
+    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-job.exit",
+    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-046-inputs.json",
+    "input_manifest_sha256": "6a7d537050eaacef21e58326db18e75ab9d1c5294d77890fde15f31c3aed7446",
+    "source_revision": "f6bf3e5a1f54367a120186651cfecc638fd2103e",
+    "expected_methods_not_result": 236,
+    "wait_seconds": 3600,
+    "status": "pending_native_completion",
+    "instruction": "Preserve frozen inputs; reconcile exact exit/log/cleanup on native notification before replacements. No polling."
   }
 }

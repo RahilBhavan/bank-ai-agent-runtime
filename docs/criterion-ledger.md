@@ -2,7 +2,7 @@
 
 Acceptance meanings are preserved in [product specification](specs/product.md). This ledger is a current build summary, not terminal sign-off. Current source may include changes newer than its last complete regression.
 
-Verified complete-run baseline: [receipt043](build-loop/receipts/043-runtime-gate.json). Pending trace input/change record: [receipt044](build-loop/receipts/044-safe-trace.json). Canonical state: ../BUILD-STATE.json.
+Verified complete-run baseline:230 checks at141f0de, reconciled in [receipt046](build-loop/receipts/046-policy-replay.json). Historical trace first slice: [receipt044](build-loop/receipts/044-safe-trace.json). New policy/CLI input changes await check046. Canonical state: ../BUILD-STATE.json.
 
 | Criterion | Recorded state | Remaining evidence / prerequisite |
 |---|---|---|
@@ -20,7 +20,7 @@ Verified complete-run baseline: [receipt043](build-loop/receipts/043-runtime-gat
 | AC-12 | partial | Current service scope/ACL/receipt/status checks pass; full evidence-service,logs,caches and trace/export paths remain unfinished. |
 | AC-13 | partial | Defined runtime/HTTP/provider-fixture failure controls pass; final integrated reproduction remains and actual-model observations stay separate. |
 | AC-14 | partial | Library/CLI before/after cancellation controls pass; late-worker and provider-reply/cancellation interleavings remain. |
-| AC-15 | partial | Safe allowlist and no-egress recorded playback focused controls pass; PostgreSQL scoped export, policy replay and integrated C15 pending. |
+| AC-15 | partial | Safe allowlist/playback and PostgreSQL scoped export passed in230-check baseline; new policy replay/CLI integration awaits check046. |
 | AC-16 | not_run | Paired report, denominators, negative control and gate assessment. |
 
 ## Additional stage gates
@@ -38,7 +38,7 @@ Verified complete-run baseline: [receipt043](build-loop/receipts/043-runtime-gat
 
 ## Validation categories remain separate
 
-- Local engineering remains in progress. Pending trace checks, snapshot policy replay, paired evaluation, durable import, consolidated demonstration and final reproduction cannot be replaced by this ledger.
+- Local engineering remains in progress. Pending policy/CLI integration, paired evaluation, durable import, consolidated demonstration and final reproduction cannot be replaced by this ledger.
 - Research outcomes: scripted/developer-exposed fixtures establish bounded mechanism behavior. There are no independent heldout labels, actual model utility results, human baselines or measured analyst savings. An all-refuse controller must fail utility; release metrics remain unfinished.
 - Design: the retained iOS browser study is separate. Two available reviewers gave8/10 after one repair; a third review was unavailable due quota. No native iOS, human usability or unanimous design approval is claimed.
 - Human/domain/security review and candidate unaided mastery remain unavailable. They do not block implementing eligible offline work and are never simulated by model approval.
@@ -50,4 +50,4 @@ Permitted with receipt043 scope: defined same-PostgreSQL exact-action, expiry/re
 
 Not established: production/bank readiness, universal injection resistance, independent benchmark success, real model value, no-egress OS sandboxing, deterministic live reruns, unaided mastery, analyst time savings or arbitrary remote exactly-once effects.
 
-Next machine action: reconcile the existing check044 job through native completion, then finish S4-trace and subsequent dependency-ready stages. Existing provider/user-role/practitioner prerequisites remain unavailable without repeated requests to people.
+Next machine action: reconcile the existing check046 job through native completion, then finish S4-trace and subsequent dependency-ready stages. Existing provider/user-role/practitioner prerequisites remain unavailable without repeated requests to people.

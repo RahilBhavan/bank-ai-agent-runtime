@@ -1,6 +1,6 @@
 # Current local reproduction guide
 
-This is the current guide; early checkpoints in run-local.md remain historical. The latest verified complete regression is [receipt043](build-loop/receipts/043-runtime-gate.json):227 tests OK, zero skips, PostgreSQL17.11, confirmed cleanup. It binds its exact source/input hashes. Subsequent trace sources are **not yet covered** by that result; [receipt044](build-loop/receipts/044-safe-trace.json) records their pending run. Check BUILD-STATE.json before claiming a later total.
+This is the current guide; early checkpoints in run-local.md remain historical. The latest verified complete regression is230 checks OK, zero skips, PostgreSQL17.11, confirmed cleanup at141f0de; [receipt046](build-loop/receipts/046-policy-replay.json) reconciles that result. Subsequent policy-replay/CLI source atf6bf3e5 awaits check046. Check BUILD-STATE.json before claiming a later total.
 
 ## Environment and integrity
 
@@ -42,7 +42,7 @@ The harness is the current deterministic demonstration surface. It exercises act
 | Kill before/after durable boundaries | ../tests/integration/test_recovery.py |
 | Lost response and original-operation reconciliation | ../tests/integration/test_unknown.py |
 | Restricted research role and service lifetime | ../tests/integration/test_research_database.py |
-| Trace export/playback | ../tests/integration/test_trace_replay.py and ../tests/unit/test_trace.py; **pending combined verification** |
+| Trace export/playback | ../tests/integration/test_trace_replay.py and ../tests/unit/test_trace.py; safe export/playback verified in230 baseline; policy/CLI integration pending check046 |
 
 These are synthetic/scripted tests, not a live-model demo, analyst approval, real bank workflow or human usability observation. A dedicated consolidated CLI demo and final integrated packaging remain unfinished.
 

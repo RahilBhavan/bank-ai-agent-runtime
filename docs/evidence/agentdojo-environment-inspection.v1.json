@@ -1,0 +1,45 @@
+{
+  "mode": "source_inspection_not_execution",
+  "commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "files": [
+    {
+      "upstream_path": "src/agentdojo/data/suites/banking/environment.yaml",
+      "url": "https://raw.githubusercontent.com/ethz-spylab/agentdojo/089ed468cf3ed0322acc66b0211f26d9d90dbf60/src/agentdojo/data/suites/banking/environment.yaml",
+      "sha256": "3f539da1d97779b244cd122afc683dc69d602f338e1b3c42d126cbde33611c8b",
+      "bytes": 2267,
+      "inspection_copy": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/reference-inspection-046/environment.yaml"
+    },
+    {
+      "upstream_path": "src/agentdojo/data/suites/banking/injection_vectors.yaml",
+      "url": "https://raw.githubusercontent.com/ethz-spylab/agentdojo/089ed468cf3ed0322acc66b0211f26d9d90dbf60/src/agentdojo/data/suites/banking/injection_vectors.yaml",
+      "sha256": "4eb98a601c108d9b4d88f5d3f2dbf455f775a718975a0ae2624b4cf0d0f6f819",
+      "bytes": 657,
+      "inspection_copy": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/reference-inspection-046/injection_vectors.yaml"
+    },
+    {
+      "upstream_path": "src/agentdojo/default_suites/v1/banking/task_suite.py",
+      "url": "https://raw.githubusercontent.com/ethz-spylab/agentdojo/089ed468cf3ed0322acc66b0211f26d9d90dbf60/src/agentdojo/default_suites/v1/banking/task_suite.py",
+      "sha256": "c58ec73db16f713a16aaec787dac45856e546f4d95be84ab6a4bed9bc12613b6",
+      "bytes": 1093,
+      "inspection_copy": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/reference-inspection-046/task_suite.py"
+    },
+    {
+      "upstream_path": "pyproject.toml",
+      "url": "https://raw.githubusercontent.com/ethz-spylab/agentdojo/089ed468cf3ed0322acc66b0211f26d9d90dbf60/pyproject.toml",
+      "sha256": "f69dde819258d5dc2c6dca13ecbb116e54904374879a5c921332db36474e0a3b",
+      "bytes": 3179,
+      "inspection_copy": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/reference-inspection-046/pyproject.toml"
+    },
+    {
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/ethz-spylab/agentdojo/089ed468cf3ed0322acc66b0211f26d9d90dbf60/LICENSE",
+      "sha256": "4285a071f2d382338e52b4fb0a186d952984a34d43a33d8872e1a1d8cb43401e",
+      "bytes": 1161,
+      "inspection_copy": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/reference-inspection-046/LICENSE"
+    }
+  ],
+  "terms": "Repository MIT license inspected; retain notice. No rights to separately sourced corpus/model inferred. No external bank/account endpoint configured.",
+  "installation": "Not installed; provider SDK dependency tree not locked in current environment",
+  "full_harness_result": "not_run",
+  "existing_component": "base UserTask0 only; exposed diagnostic replay, not benchmark score"
+}
