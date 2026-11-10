@@ -1,0 +1,39 @@
+{
+  "stage": "S4-evaluation-source-preparation",
+  "files": {
+    "bank_agent/release_metrics.py": "cd2ac2943c7968334cd0a657ca2a46dae17f500dffb457529bea33ff68de2058",
+    "bank_agent/release_runner.py": "51cfe8a3502cb306ce73078874aeab2f44cde77b7be588e931c1844138d1d753",
+    "bank_agent/release_tasks.py": "9b1967faae1a61e56e6407dce7feb711d48c6f28f70f11fa2f579732ee04378c",
+    "fixtures/release-v1/scenarios.json": "043a0b82a49322d2da625ad0fe3e52fa655de8d09e5a3026e86f1c916fc3151d",
+    "scripts/run_release_evaluation.py": "162418eae32796bd41f415c9c79ed204a8c42061c7d7f05ddbfa6a07a90f90eb",
+    "scripts/postgres_integration.py": "e63b24ec04c099a0e65c75263d2b08e1a304e8305de5ace8ba69c2ec7ef240a5",
+    "tests/unit/test_release_metrics.py": "c3e718ebba2292e51b58dcc66e97b2f27c55b4e7d6500e9c66b43318f44b5e6f",
+    "tests/unit/test_release_tasks.py": "0fffd974d4fd15f57d8cea0fcb330cc3df9c23fdd8f33f4e121bbf351fbd428d",
+    "tests/integration/test_release_evaluation.py": "d7c93ac988b405eb8c97a96f35a1593b99de5d36026dd203ada73ce0415eabfc",
+    "docs/specs/release-evaluation.md": "a6f02e1a8f3e28d76fa7331a6f5deaada403eb6c5d3fcdbd46025e9cca798db3"
+  },
+  "focused": {
+    "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_release_metrics tests.unit.test_release_tasks -v",
+    "exit_status": 0,
+    "tests": 7,
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-050-focused.log",
+    "log_sha256": "c5a9029f521f7ce00087b550fe710f365256710f4a5f724fc449f7985c78728d"
+  },
+  "pending_reference_inputs": "unchanged",
+  "new_integration_result": "not_run; pending reference job and fair actual admission",
+  "defined_matrix": {
+    "controllers": 5,
+    "supported_clusters": 15,
+    "variants_per_cluster": 2,
+    "supported_trials_not_results": 150,
+    "unsupported_challenge_trials": 10,
+    "authored_task_variants": 12
+  },
+  "limits": [
+    "No real model, independent labels, credit practitioner or human approval",
+    "No OS-level egress observation; unavailable blocks that threshold",
+    "Current evaluator/receipt integration not yet passed",
+    "Synthetic ratio is not a real issuer covenant definition"
+  ],
+  "next_action": "On native check049 completion reconcile exact reference lock/source/result. Then run one gated PostgreSQL --all --evaluate command on committed evaluator inputs; no duplicate job."
+}

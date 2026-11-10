@@ -23,6 +23,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--all',action='store_true',help='run all suites with a real DB and forbid skips')
+    parser.add_argument('--evaluate',action='store_true',help='also run synthetic paired diagnostic report')
     args=parser.parse_args()
     nonce=uuid.uuid4().hex
     owned=Path.home()/'scratch/bank-ai-agent-runtime/build-loop'/('pg-'+nonce[:8])
@@ -50,6 +51,10 @@ def main():
         completed=subprocess.run([sys.executable,'scripts/run_database_tests.py',*(['--all'] if args.all else [])],
                                   cwd=ROOT,env=env,check=False)
         if completed.returncode:raise RuntimeError('postgres_integration_failed')
+        if args.evaluate:
+            if not env.get('BANK_AGENT_REPORT_DIR'):raise RuntimeError('report_directory_required')
+            evaluated=subprocess.run([sys.executable,'scripts/run_release_evaluation.py'],cwd=ROOT,env=env,check=False)
+            if evaluated.returncode:raise RuntimeError('release_evaluation_failed')
         result={'kind':'passed','server_version':version,'image':stack['postgres_image'],
                 'suite':'tests' if args.all else 'tests/integration','actual_postgresql':True,'network':'none','cleanup':'confirmed','controller':'local-docker-api-1.55'}
     finally:
