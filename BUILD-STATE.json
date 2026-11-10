@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 32,
+  "iteration": 33,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/037-evidence-response.md",
+  "last_receipt": "docs/build-loop/receipts/039-query-response.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -190,10 +190,11 @@
         "docs/build-loop/receipts/032-research-database.json",
         "docs/build-loop/receipts/033-owned-service.json",
         "docs/build-loop/receipts/035-child-environment.json",
-        "docs/build-loop/receipts/037-evidence-response.json"
+        "docs/build-loop/receipts/037-evidence-response.json",
+        "docs/build-loop/receipts/039-query-response.json"
       ],
-      "code_revision": "2b0285af87fc06d2dbc32ca7ba716bd0e6341ae3",
-      "verification_note": "Closed evidence HTTP response/hash/scope checks implemented; red/green loopback and traceback-canary control passed. Full226-check PostgreSQL regression pending admission (exit75, zero tests).",
+      "code_revision": "6d97ccb936e1bbf05c35d233533d0b8be8d7d117",
+      "verification_note": "Closed fact-query HTTP response validation implemented; red/green loopback and traceback-canary controls passed. Current227-check PostgreSQL regression pending admission (exit75, zero tests).",
       "verified_components": {
         "owned_research_process": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
         "query_receipt_runtime": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
@@ -922,9 +923,9 @@
     "passing_database_checks": 216,
     "passing_component_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
     "passing_component_checks": 123,
-    "current_code_revision": "2b0285af87fc06d2dbc32ca7ba716bd0e6341ae3",
-    "current_source_status": "Closed evidence HTTP response/hash/scope checks implemented; red/green loopback and traceback-canary control passed. Full226-check PostgreSQL regression pending admission (exit75, zero tests).",
-    "pending_combined_checks": 226,
+    "current_code_revision": "6d97ccb936e1bbf05c35d233533d0b8be8d7d117",
+    "current_source_status": "Closed fact-query HTTP response validation implemented; red/green loopback and traceback-canary controls passed. Current227-check PostgreSQL regression pending admission (exit75, zero tests).",
+    "pending_combined_checks": 227,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
       "revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
@@ -937,7 +938,7 @@
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/037-evidence-response.json",
+      "receipt": "docs/build-loop/receipts/039-query-response.json",
       "focused_methods_passed": 1,
       "red_failure_observed": true,
       "full_component_suite": false

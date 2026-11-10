@@ -1,0 +1,40 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "6d97ccb936e1bbf05c35d233533d0b8be8d7d117",
+  "red_revision": "dffb489",
+  "implemented": "Closed query_result response with strict Boolean coverage, evidence references and receipt reference; content-free validation errors",
+  "focused": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_query_response_boundary.QueryResponseBoundaryTests.test_query_result_is_closed_typed_and_failure_does_not_echo_content -v",
+      "exit_status": 1,
+      "tests": 1,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-039-red.log",
+      "log_sha256": "029e0b2df9ddbe6a50cc2f5639d28f141a09b3f9e4f4cee985b0d83d1f7d4416"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_query_response_boundary.QueryResponseBoundaryTests.test_query_result_is_closed_typed_and_failure_does_not_echo_content -v",
+      "exit_status": 0,
+      "tests": 1,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-039-green.log",
+      "log_sha256": "3329020a3bc7aaf47e027186e00ab39e8ee5cb98a6dfdd3574dbe82359bded0e"
+    }
+  ],
+  "full": {
+    "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+    "exit_status": 75,
+    "tests_executed": 0,
+    "result": "Host workload admission timed out",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-039-full.log",
+    "log_sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df"
+  },
+  "source_manifest": "039-source-hashes.json",
+  "source_manifest_sha256": "7fb4ab5e2b554834ef29dbc002aaef816e45f06ce10c9053eac73b66ffd2328b",
+  "limits": [
+    "Structure is not receipt authenticity, completeness proof or authorization; stored service checks remain required",
+    "Current full PostgreSQL regression and prior migration/role/runtime changes remain pending",
+    "Expected227 methods is not a passing result",
+    "No live provider/model or independent/domain evidence"
+  ],
+  "next_action": "Admit the current full PostgreSQL regression and repair actual failures before S3 gate assessment.",
+  "resource_wait": "Schedule remains enabled; no failure/no-progress counter increment."
+}
