@@ -22,7 +22,7 @@
   },
   "iteration": 38,
   "next_stage": "S4-agentdojo-reference",
-  "last_receipt": "docs/build-loop/receipts/050-release-preparation.md",
+  "last_receipt": "docs/build-loop/receipts/051-reference-setup-repair.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -772,7 +772,7 @@
       "note": "Reconciled230 passed and implemented historical policy replay/CLI; new integration pending."
     }
   ],
-  "resume_prerequisite": "Await exact check049 native result; then gated current-source PostgreSQL --all --evaluate (expected246 methods, not result).",
+  "resume_prerequisite": "Admit one combined reference setup + PostgreSQL/evaluation job; reconcile each result independently.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
@@ -955,7 +955,7 @@
     "passing_component_checks": 135,
     "current_code_revision": "f6bf3e5a1f54367a120186651cfecc638fd2103e",
     "current_source_status": "Release evaluator source prepared;7 focused pure checks passed; new DB matrix pending.",
-    "pending_combined_checks": 246,
+    "pending_combined_checks": 247,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
       "revision": "f6bf3e5a1f54367a120186651cfecc638fd2103e",
@@ -971,6 +971,10 @@
       "receipt": "docs/build-loop/receipts/044-safe-trace.json",
       "focused_methods_passed": 2,
       "full_component_suite": false
+    },
+    "reference_setup": {
+      "receipt": "docs/build-loop/receipts/051-reference-setup-repair.json",
+      "result": "failed before install/harness; repaired URL prepared, no pass claimed"
     }
   },
   "resolved_owned_cleanup": [
@@ -1128,6 +1132,27 @@
       "actual_tests": 236,
       "cleanup": "confirmed",
       "skipped": 0
+    },
+    {
+      "kind": "one_shot_gated_official_reference",
+      "wrapper_pid": 3144947,
+      "wrapper_argv": [
+        "bash",
+        "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-job.sh"
+      ],
+      "session_id": 60914,
+      "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-job.sh",
+      "wrapper_sha256": "fce0f618bf581baf10e5c9327aa18a076c41057456e1aa21095efa729b42b110",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-full.log",
+      "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-job.exit",
+      "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-inputs.json",
+      "input_manifest_sha256": "06fc4c3b535021eac5f6085b66a3a53ebdb6052e1b6bba6a8b0c7ad7cb1fe12a",
+      "source_revision": "e6d2c1495ce2035e163126cc1c0b3803ac7fab81",
+      "wait_seconds": 3600,
+      "status": "failed_setup",
+      "instruction": "Freeze reference runner/setup only. Independent runtime/evaluation source preparation does not invalidate this reference environment job. Native completion only, no polling.",
+      "exit_status": 2,
+      "reason": "uv direct archive URL lacked supported file extension; requirements parse failed before dependency install/reference execution"
     }
   ],
   "delivery_preparation": {
@@ -1135,24 +1160,5 @@
     "pending_reference_inputs": "unchanged",
     "next_command": "BANK_AGENT_REPORT_DIR=/home/rahil/scratch/bank-ai-agent-runtime/build-loop/release-050 /usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 3600 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all --evaluate",
     "note": "Do not launch while reference job has not been reconciled. Current runtime changes do not invalidate reference-only frozen inputs."
-  },
-  "pending_workload": {
-    "kind": "one_shot_gated_official_reference",
-    "wrapper_pid": 3144947,
-    "wrapper_argv": [
-      "bash",
-      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-job.sh"
-    ],
-    "session_id": 60914,
-    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-job.sh",
-    "wrapper_sha256": "fce0f618bf581baf10e5c9327aa18a076c41057456e1aa21095efa729b42b110",
-    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-full.log",
-    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-job.exit",
-    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-049-inputs.json",
-    "input_manifest_sha256": "06fc4c3b535021eac5f6085b66a3a53ebdb6052e1b6bba6a8b0c7ad7cb1fe12a",
-    "source_revision": "e6d2c1495ce2035e163126cc1c0b3803ac7fab81",
-    "wait_seconds": 3600,
-    "status": "pending_native_completion",
-    "instruction": "Freeze reference runner/setup only. Independent runtime/evaluation source preparation does not invalidate this reference environment job. Native completion only, no polling."
   }
 }
