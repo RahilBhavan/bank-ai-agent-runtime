@@ -1,4 +1,5 @@
 import hashlib,json,unittest
+import traceback
 from tests.unit.test_research_http_faults import server
 
 
@@ -16,3 +17,8 @@ class EvidenceResponseBoundaryTests(unittest.TestCase):
             with self.subTest(fields=list(change)):
                 with server(body=json.dumps({**value,**change}).encode()) as (port,_):
                     with self.assertRaises(OSError):port.read_evidence(None,raw)
+        with server(body=json.dumps({**value,'extra':'RESTRICTED_RESPONSE_CANARY'}).encode()) as (port,_):
+            try:port.read_evidence(None,raw)
+            except OSError as exc:
+                self.assertNotIn('RESTRICTED_RESPONSE_CANARY',''.join(traceback.format_exception(exc)))
+            else:self.fail('must reject extra fields')

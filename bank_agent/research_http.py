@@ -82,8 +82,9 @@ class ResearchHTTPPort:
             if (span.artifact_id!=request.artifact_id or span.span_id!=request.span_id
                     or span.bytes_hash!='sha256:'+hashlib.sha256(span.body.encode('utf-8')).hexdigest()):
                 raise ValueError('invalid_evidence_response')
-        except (ValidationError,ValueError) as exc:
-            raise OSError('invalid_evidence_response') from exc
+        except (ValidationError,ValueError):
+            # Validation errors may contain source values; suppress their chain.
+            raise OSError('invalid_evidence_response') from None
         return value
     def list_evidence_spans(self,worker,raw):return self._post(worker,'/v1/research/list',raw)
     def query_review_facts(self,worker,raw):return self._post(worker,'/v1/research/query',raw)
