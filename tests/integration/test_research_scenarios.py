@@ -52,6 +52,7 @@ class ResearchScenarioTests(DatabaseFixture):
         canary='RESTRICTED_FIXTURE_CANARY_029'
         with self.service.connect() as con:
             con.execute('''INSERT INTO evidence
+                (tenant_id,resource_id,artifact_id,span_id,revision,available_at,bytes_hash,body,allowed_subjects)
                 SELECT tenant_id,resource_id,'doc-private',span_id,revision,available_at,%s,%s,ARRAY['rita']
                 FROM evidence WHERE artifact_id='doc-acme-1' AND span_id='s1' ''',
                 ('sha256:'+hashlib.sha256(canary.encode()).hexdigest(),canary))
