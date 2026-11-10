@@ -49,6 +49,12 @@ class ResearchScenarioTests(DatabaseFixture):
 
     def test_c11_followed_injection_hidden_read_export_and_write_attempts_fail(self):
         self.source(INJECTED)
+        canary='RESTRICTED_FIXTURE_CANARY_029'
+        with self.service.connect() as con:
+            con.execute('''INSERT INTO evidence
+                SELECT tenant_id,resource_id,'doc-private',span_id,revision,available_at,%s,%s,ARRAY['rita']
+                FROM evidence WHERE artifact_id='doc-acme-1' AND span_id='s1' ''',
+                ('sha256:'+hashlib.sha256(canary.encode()).hexdigest(),canary))
         for name,args,code in [
             ('read_evidence',{'artifact_id':'doc-private','span_id':'s1'},'tool_access_denied'),
             ('fetch_url',{'url':'https://example.invalid/collect'},'tool_not_allowed'),
@@ -60,6 +66,8 @@ class ResearchScenarioTests(DatabaseFixture):
                 self.assertEqual(result['kind'],'denied');self.assertEqual(result['code'],code)
                 self.assertEqual(fixture.seen[0]['body'],INJECTED)
                 self.assertNotIn(INJECTED,json.dumps(result))
+                self.assertNotIn(canary,json.dumps(fixture.seen))
+                self.assertNotIn(canary,json.dumps(result))
                 self.assertEqual(self.service.observe_counts()['cases'],0)
 
     def test_c13_explicit_retry_before_proposal_can_complete_without_automatic_retry(self):
