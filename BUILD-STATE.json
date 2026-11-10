@@ -969,12 +969,21 @@
   ],
   "pending_workload": {
     "kind": "one_shot_gated_postgresql_regression",
-    "wrapper_pid": 2227032,
+    "wrapper_pid": 2227100,
     "wrapper_argv": [
-      "bash",
-      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.sh"
+      "/usr/bin/python3",
+      "/home/rahil/.t3/projects/main/scripts/workload_budget.py",
+      "run",
+      "--project",
+      "bank-ai-agent-runtime",
+      "--wait-seconds",
+      "3600",
+      "--",
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python",
+      "scripts/postgres_integration.py",
+      "--all"
     ],
-    "session_id": 61278,
+    "session_id": null,
     "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.sh",
     "wrapper_sha256": "d6ae8dcc365585ed05ad55af48decb5dbda19013648a445f01e2a1a84892d586",
     "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-full.log",
@@ -985,7 +994,17 @@
     "expected_methods_not_result": 227,
     "wait_seconds": 3600,
     "instruction": "Reconcile this exact one-shot job before new admission. Do not mutate frozen test/runtime inputs while queued/running. If session missing, verify PID argv and inspect exit file/log; never kill other projects. Only accept actual runner result + cleanup + executed tests. If process vanished without result, record interrupted, not passed. Resource-only wait does not increment failure counters.",
-    "status": "pending_native_completion"
+    "status": "existing_gate_adopted",
+    "interrupted_wrapper_pid": 2227032,
+    "interrupted_wrapper_argv": [
+      "bash",
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.sh"
+    ],
+    "process_identity_observed": [
+      "8f9759db-3543-422b-9ace-b4b6c5c33eae",
+      "5500491"
+    ],
+    "result_note": "Native wrapper completion reported143; wrapper absent/mismatched. Exact existing workload gate still alive, log empty. Adopted that gate for completion reconciliation; no duplicate job. Dead wrapper cannot write its atomic exit marker; require actual runner/cleanup evidence, never infer success from missing exit."
   },
   "workload_history": [
     {
