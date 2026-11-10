@@ -984,7 +984,9 @@
     "expected_methods_not_result": 227,
     "wait_seconds": 3600,
     "instruction": "Reconcile this exact one-shot job before new admission. Do not mutate frozen test/runtime inputs while queued/running. If session missing, verify PID argv and inspect exit file/log; never kill other projects. Only accept actual runner result + cleanup + executed tests. If process vanished without result, record interrupted, not passed. Resource-only wait does not increment failure counters.",
-    "upgrade_note": "Current gate supports multi-slot admission; only owned legacy queued command was interrupted. Frozen inputs unchanged."
+    "upgrade_note": "Current gate supports multi-slot admission; only owned legacy queued command was interrupted. Frozen inputs unchanged.",
+    "status": "interrupted",
+    "result_note": "Background command reported exit143. Recorded wrapper is absent, atomic exit file absent, log empty. No admission or test result observed; do not infer success. Recheck capacity and any orphaned owned gate before replacing this job."
   },
   "workload_history": [
     {
