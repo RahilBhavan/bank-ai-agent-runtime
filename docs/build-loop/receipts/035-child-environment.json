@@ -1,0 +1,58 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "8273e521e84fa992a6058e8c97a41feae39f92b4",
+  "red_revision": "d140cbb",
+  "implemented": "Spawn target clears child environment before service construction, retaining only explicit DSN argument; parent environment is unchanged",
+  "focused": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_child_environment.ResearchChildEnvironmentTests.test_service_construction_cannot_inherit_parent_database_environment -v",
+      "exit_status": 1,
+      "tests": 1,
+      "result": "Ambient environment reached service constructor",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-035-red.log",
+      "log_sha256": "4d3df8da76860bfe1a499e6c19d67bfe98879d6d27a560ac6d007c3e3a69d035"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_child_environment.ResearchChildEnvironmentTests.test_service_construction_cannot_inherit_parent_database_environment -v",
+      "exit_status": 1,
+      "tests": 1,
+      "result": "Environment removed, but test supplied invalid object principal; fixture corrected",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-035-green.log",
+      "log_sha256": "64284a51226d8e2707cb2d0590ddeb96783e8f53712a2698e010f2db693c79e1"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_child_environment.ResearchChildEnvironmentTests.test_service_construction_cannot_inherit_parent_database_environment -v",
+      "exit_status": 0,
+      "tests": 1,
+      "result": "Service construction sees empty environment with valid synthetic Worker",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-035-green-repaired.log",
+      "log_sha256": "f49a54ea8e2b3aef9f9bbef8042b24c06ed884fdc09ebbbfae0746a6d2623873"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_process_boundary.ResearchProcessBoundaryTests.test_spawned_route_denial_and_owned_child_reaped_without_database_access -v",
+      "exit_status": 0,
+      "tests": 1,
+      "result": "Actual spawn, route denial and owned-child cleanup passed",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-035-spawn.log",
+      "log_sha256": "a1e8618190e0897012bd6df88af8ac68069b6b480d9c065116eaae0f673a9236"
+    }
+  ],
+  "full": {
+    "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+    "exit_status": 75,
+    "tests_executed": 0,
+    "result": "Host workload admission timed out",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-035-full.log",
+    "log_sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df"
+  },
+  "source_manifest": "035-source-hashes.json",
+  "source_manifest_sha256": "3dd811d85068a51552777c97a4cabcb6704986a9c344a30f843cbbdbe3775bae",
+  "limits": [
+    "Scrub occurs after trusted Python spawn startup/imports; not isolated startup or memory erasure",
+    "Same-UID filesystem/proc access is not confined",
+    "Role grants, migration005 and latest combined regression remain unverified; expected225 methods is not a passing count",
+    "No provider/model usage or independent/domain review"
+  ],
+  "next_action": "Admit current full PostgreSQL regression; repair actual SQL/privilege/trigger failures before accepting S3 role boundary, then assess S3 exit gates.",
+  "schedule": "Existing schedule stays enabled; no resource-related failure/no-progress increment."
+}

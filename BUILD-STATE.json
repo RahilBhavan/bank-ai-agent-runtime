@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 30,
+  "iteration": 31,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/033-owned-service.md",
+  "last_receipt": "docs/build-loop/receipts/035-child-environment.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -188,10 +188,11 @@
         "docs/build-loop/receipts/030-evidence-catalog.json",
         "docs/build-loop/receipts/031-provider-environment.json",
         "docs/build-loop/receipts/032-research-database.json",
-        "docs/build-loop/receipts/033-owned-service.json"
+        "docs/build-loop/receipts/033-owned-service.json",
+        "docs/build-loop/receipts/035-child-environment.json"
       ],
-      "code_revision": "da476df0b8d214bfafc53fd082b0060c6aa889fc",
-      "verification_note": "Owned restricted-role/service composition implemented; focused no-fallback check passed. Interrupted full gate has no result; migration005/role integration pending.",
+      "code_revision": "8273e521e84fa992a6058e8c97a41feae39f92b4",
+      "verification_note": "Research child environment scrub implemented; repaired targeted regression and actual spawn/denial/cleanup checks passed. Full225-check PostgreSQL run pending admission (exit75, zero tests).",
       "verified_components": {
         "owned_research_process": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
         "query_receipt_runtime": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
@@ -920,9 +921,9 @@
     "passing_database_checks": 216,
     "passing_component_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
     "passing_component_checks": 123,
-    "current_code_revision": "da476df0b8d214bfafc53fd082b0060c6aa889fc",
-    "current_source_status": "Owned restricted-role/service composition implemented; focused no-fallback check passed. Interrupted full gate has no result; migration005/role integration pending.",
-    "pending_combined_checks": 224,
+    "current_code_revision": "8273e521e84fa992a6058e8c97a41feae39f92b4",
+    "current_source_status": "Research child environment scrub implemented; repaired targeted regression and actual spawn/denial/cleanup checks passed. Full225-check PostgreSQL run pending admission (exit75, zero tests).",
+    "pending_combined_checks": 225,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
       "revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
@@ -935,8 +936,8 @@
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/033-owned-service.json",
-      "focused_methods_passed": 1,
+      "receipt": "docs/build-loop/receipts/035-child-environment.json",
+      "focused_methods_passed": 2,
       "full_component_suite": false
     }
   },
