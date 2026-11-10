@@ -40,6 +40,7 @@ class ResearchHTTPPort:
                 if not chunk:break
                 chunks.append(chunk);size+=len(chunk)
                 if size>65536:raise OSError('invalid_service_response')
+            if response.length not in (None,0):raise OSError('incomplete_service_response')
             if response.status in (401,403,404):raise ServiceError('research_access_denied')
             if response.status==400:raise ServiceError('research_input_rejected')
             if response.status!=200:raise OSError('service_unavailable')
