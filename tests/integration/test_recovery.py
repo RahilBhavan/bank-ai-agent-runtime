@@ -22,6 +22,41 @@ def paused_executor(dsn,schema,principal,proposal,stage,pipe):
 
 
 class RecoveryTests(DatabaseFixture):
+    def resume_after_observation(self,stage,cancel):
+        proposal=self.approved()
+        context=multiprocessing.get_context('spawn');parent,child=context.Pipe()
+        process=context.Process(target=paused_executor,args=(self.dsn,self.schema,
+            ('t-a','alice','worker-1','run-1'),proposal,stage,child))
+        process.start();child.close()
+        try:
+            self.assertTrue(parent.poll(20),'worker must reach explicit boundary')
+            self.assertEqual(parent.recv(),'at_boundary')
+            executor=DurableExecutor(self.service)
+            before=executor.inspect(self.worker,proposal['proposal_id'])
+            result=(executor.cancel if cancel else executor.reconcile)(self.worker,proposal['proposal_id'])
+            self.assertGreater(result['generation'],before['generation'])
+            self.assertEqual(result['kind'],'denied' if cancel else 'committed')
+            if cancel:self.assertEqual(result['code'],'run_cancelled')
+            parent.send('resume')
+            self.assertTrue(parent.poll(20),'late worker must finish')
+            self.assertEqual(parent.recv(),'finished')
+            process.join(10)
+            self.assertEqual(process.exitcode,0)
+            # A separate process returned after the newer generation was durable.
+            # Its stale observation must not replace that projection or identity.
+            self.assertEqual(executor.inspect(self.worker,proposal['proposal_id']),result)
+            self.assertEqual(self.service.observe_counts(),dict.fromkeys(
+                ['cases','actions','consumed','committed_events'],0 if cancel else 1))
+        finally:
+            if process.is_alive():process.kill();process.join(5)
+            parent.close()
+
+    def test_c14_cancel_before_paused_worker_executes(self):
+        self.resume_after_observation('after_claim',True)
+
+    def test_c14_late_reply_cannot_replace_reconciled_commit(self):
+        self.resume_after_observation('after_reply',False)
+
     def kill_at(self,stage,expected_cases,expected_state):
         proposal=self.approved()
         context=multiprocessing.get_context('spawn');parent,child=context.Pipe()
