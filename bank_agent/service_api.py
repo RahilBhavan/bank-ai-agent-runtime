@@ -63,6 +63,7 @@ def create_server(service, verifier: SyntheticTokenVerifier, *, host='127.0.0.1'
                     return service.begin_proposal(worker)
                 if path=='/v1/research/query':return service.query_review_facts(worker,self.body())
                 if path=='/v1/research/calculate':return service.calculate_metric(worker,self.body())
+                if path=='/v1/research/read':return service.read_evidence(worker,self.body())
                 raise ServiceError('not_found')
             if path=='/v1/proposals' and self.command=='POST':
                 worker=verifier.worker(auth)

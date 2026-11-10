@@ -30,6 +30,11 @@ class ServiceError(ValueError):
     """Safe reason code only; DB/transport failures remain uncertain to clients."""
 
 
+class ReadEvidenceRequest(ClosedModel):
+    artifact_id: Identifier
+    span_id: Identifier
+
+
 @dataclass(frozen=True)
 class Worker:
     tenant_id: str
@@ -494,6 +499,25 @@ class CaseService:
         return {'kind':'query_result','complete':result['complete'],
             'evidence_refs':[{'artifact_id':a,'span_id':s} for a,s in result['evidence']],
             'scope_ref':{'query_receipt_id':receipt_id,'query_receipt_hash':receipt.receipt_hash}}
+
+    def read_evidence(self,worker,raw):
+        request=_parse(raw,ReadEvidenceRequest)
+        with self.connect() as con:
+            self._fence(con,worker.tenant_id);run=self._run(con,worker)
+            self._permit(con,worker.tenant_id,worker.subject_id,run['resource_id'],'evidence.read')
+            if run['cancelled']:raise ServiceError('run_cancelled')
+            row=con.execute('''SELECT artifact_id,span_id,revision,available_at,bytes_hash,body
+             FROM evidence WHERE tenant_id=%s AND resource_id=%s AND artifact_id=%s AND span_id=%s
+             AND available_at<=%s AND %s=ANY(allowed_subjects)''',
+             (worker.tenant_id,run['resource_id'],request.artifact_id,request.span_id,
+              run['as_of'],worker.subject_id)).fetchone()
+            if row is None:raise ServiceError('not_found')
+            if row['bytes_hash']!='sha256:'+hashlib.sha256(row['body'].encode()).hexdigest():
+                raise ServiceError('evidence_integrity_failed')
+            result={'kind':'evidence_span','trust':'untrusted_source',**row,
+                    'available_at':_utc(row['available_at'])}
+            if len(canonical_json(result))>65536:raise ServiceError('evidence_too_large')
+        return result
 
     def calculate_metric(self,worker,raw):
         request=_parse(raw,CalculateRequest)
