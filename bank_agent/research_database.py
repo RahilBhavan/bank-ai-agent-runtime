@@ -1,5 +1,6 @@
 """Ephemeral research DB privileges in the owned synthetic PostgreSQL fixture only."""
 from contextlib import contextmanager
+import os
 import secrets
 import uuid
 import psycopg
@@ -11,7 +12,7 @@ from .operator import owned_connection
 @contextmanager
 def research_database_role(*,socket_dir,schema,sandbox):
     # Existing boundary rejects remote/nonowned socket paths and nonowned schemas.
-    admin=owned_connection(socket_dir,schema,sandbox=sandbox,environ={})
+    admin=owned_connection(socket_dir,schema,sandbox=sandbox,environ=os.environ)
     role='research_'+uuid.uuid4().hex
     password=secrets.token_urlsafe(32)
     name=sql.Identifier(role);namespace=sql.Identifier(schema)
