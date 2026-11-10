@@ -49,7 +49,8 @@ class ResearchHTTPFaultTests(unittest.TestCase):
     def test_large_duplicate_and_nonobject_json_rejected(self):
         for body in [b' '*65537,b'{"a":1,"a":2}',b'[]']:
             with server(body=body) as (port,calls):
-                with self.assertRaises(OSError):port.read_evidence(None,b'{}')
+                with self.assertRaises(OSError):
+                    port.read_evidence(None,b'{"artifact_id":"doc-a","span_id":"s1"}')
                 self.assertEqual(len(calls),1)
 
     def test_total_body_deadline_not_reset_by_trickle(self):
