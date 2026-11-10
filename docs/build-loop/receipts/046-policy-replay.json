@@ -1,0 +1,54 @@
+{
+  "stage": "S4-trace",
+  "reconciled_baseline": {
+    "kind": "one_shot_gated_postgresql_regression",
+    "wrapper_pid": 2949320,
+    "wrapper_argv": [
+      "bash",
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.sh"
+    ],
+    "session_id": 85935,
+    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.sh",
+    "wrapper_sha256": "f653b1d456f64b347485555119ad4b0d92ea98ee7c03d40b45a7326955178848",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-full.log",
+    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.exit",
+    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-inputs.json",
+    "input_manifest_sha256": "676d18f1d127194b803bbc135b2e27fdbe69f5f4aac6c5aa4f3070b17ba9f10c",
+    "source_revision": "141f0de2e94c968fccbc5ba35abbb067e595d1d4",
+    "expected_methods_not_result": 230,
+    "wait_seconds": 3600,
+    "status": "passed",
+    "instruction": "Reconcile exact process and durable results before replacement. Preserve input manifest while queued/running; no progress/capacity poll loops. Wrapper loss alone is not completion. Use native notification and one bounded recovery read when required.",
+    "exit_status": 0,
+    "actual_tests": 230,
+    "skipped": 0,
+    "cleanup": "confirmed"
+  },
+  "baseline_log_sha256": "3775969bbedb681cb329f5a51049db8cddaf669369ed64d7ccd36da00f70a120",
+  "original_input_manifest_matches_committed_source": true,
+  "source_before_slice": "d2bde5ad4832b18afa541f2bd13b050d9b699383",
+  "new_source_hashes": {
+    "bank_agent/policy_replay.py": "4419f17c6a69cd330f374e34273f9bd1e999cf737336bc15d4cd12b6af0773a8",
+    "bank_agent/trace_cli.py": "252da25dd3a51ecdbb24e741006939224a3bac8e253fc1efc121d854da466753",
+    "tests/unit/test_policy_replay.py": "927a5663c296bc9840f752d8f5c7093459fda426b145d2ea070cd4d6c1417a56",
+    "tests/integration/test_trace_replay.py": "42d71d6f416510da1db8cf456a11a089e1574f153c9506d0f00ab7e523a2a078",
+    "docs/specs/safe-trace.md": "81f6cd7780a76be7dc7383ee2c6e81e69b5614239c608a303a259c9edd892221"
+  },
+  "focused": {
+    "passed_methods": [
+      "tests.unit.test_policy_replay.PolicyReplayTests.test_allow_and_expiry_boundaries_are_offline",
+      "tests.unit.test_policy_replay.PolicyReplayTests.test_offline_cli_and_unknown_field_fail_without_content_echo",
+      "tests.unit.test_policy_replay.PolicyReplayTests.test_denied_prefix_and_incomplete_or_reordered_snapshot"
+    ],
+    "command_prefix": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest",
+    "exit_status": 0,
+    "full_suite": false
+  },
+  "new_integration_result": "pending; no pass claimed",
+  "limits": [
+    "Historical predicate observations are not current authorization or independent policy-engine validation",
+    "No live model or human evidence",
+    "S4 gate remains in progress pending C15 regression"
+  ],
+  "next_action": "Run one fair gated combined PostgreSQL regression, then continue S4 reference/evaluation and import."
+}
