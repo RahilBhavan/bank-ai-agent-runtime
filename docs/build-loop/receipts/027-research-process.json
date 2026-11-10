@@ -1,0 +1,36 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "1bc7c6aff1ab53ddbd57fe818d43b88ab8209c35",
+  "implemented": [
+    "Spawned owned synthetic research service, bounded readiness and owned-child cleanup",
+    "Server-side research-only route allowlist; approval/execution/inspection/status/cancel unavailable",
+    "Two PostgreSQL integration methods authored; not executed due admission timeout"
+  ],
+  "focused": {
+    "command": "PYTHONPATH=. /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-027-focused.py",
+    "exit_status": 0,
+    "tests": 1,
+    "result": "Execution route returns 404 before CaseService call",
+    "script_sha256": "ef93289bc378b8806d85d70af4fd05aea16106620874a17feae1cdfcab61b746",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-027-focused.log",
+    "log_sha256": "20b9f590349cb41e8b3ec88215841aab960842789e568d987c0acaa4e6c47af6"
+  },
+  "full": {
+    "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+    "exit_status": 75,
+    "tests_executed": 0,
+    "result": "Host workload admission timed out; no database/container started",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-027-process.log",
+    "log_sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df"
+  },
+  "source_manifest": "027-source-hashes.json",
+  "source_manifest_sha256": "a55a04ebf7b82effdeac61081ce9cedbe65d88b323f06c58094a0da9d637710e",
+  "limits": [
+    "Process integration and cleanup behavior not yet exercised against PostgreSQL",
+    "Same UID and inherited environment; not hostile-code/OS sandbox",
+    "Database role restriction and runner egress confinement pending",
+    "No actual model/provider usage or independent/domain validation"
+  ],
+  "next_action": "Resume gated full PostgreSQL verification of 1bc7c6a; repair if needed, then paired runtime attack/benign scenarios.",
+  "resource_wait": "Existing schedule remains enabled; no implementation failure increment. Memory was healthy so source implementation continued while heavy slot occupied."
+}

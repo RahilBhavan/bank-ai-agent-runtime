@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 23,
+  "iteration": 24,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/026-http-faults.md",
+  "last_receipt": "docs/build-loop/receipts/027-research-process.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -181,10 +181,11 @@
         "docs/build-loop/receipts/023-research-runtime.json",
         "docs/build-loop/receipts/024-runtime-schemas.json",
         "docs/build-loop/receipts/025-research-http.json",
-        "docs/build-loop/receipts/026-http-faults.json"
+        "docs/build-loop/receipts/026-http-faults.json",
+        "docs/build-loop/receipts/027-research-process.json"
       ],
-      "code_revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
-      "verification_note": "205 checks report OK with actual PostgreSQL17.11 and cleanup confirmed; HTTP fault matrix verified for five bounded controls. Separate-process wiring and broader runtime scenarios remain."
+      "code_revision": "1bc7c6aff1ab53ddbd57fe818d43b88ab8209c35",
+      "verification_note": "Owned process and research-only route profile implemented; focused HTTP denial check passed. Full PostgreSQL integration pending fair admission (exit75; zero checks run)."
     },
     {
       "id": "S4-evaluation",
@@ -907,9 +908,9 @@
     "passing_database_checks": 205,
     "passing_component_code_revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
     "passing_component_checks": 121,
-    "current_code_revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
-    "current_source_status": "205 checks report OK with actual PostgreSQL17.11 and cleanup confirmed; HTTP fault matrix verified for five bounded controls. Separate-process wiring and broader runtime scenarios remain.",
-    "pending_combined_checks": 0,
+    "current_code_revision": "1bc7c6aff1ab53ddbd57fe818d43b88ab8209c35",
+    "current_source_status": "Owned process and research-only route profile implemented; focused HTTP denial check passed. Full PostgreSQL integration pending fair admission (exit75; zero checks run).",
+    "pending_combined_checks": 207,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
       "revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
@@ -922,8 +923,9 @@
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/026-http-faults.json",
-      "full_component_suite": true
+      "receipt": "docs/build-loop/receipts/027-research-process.json",
+      "focused_http_route": true,
+      "full_component_suite": false
     }
   },
   "resolved_owned_cleanup": [
