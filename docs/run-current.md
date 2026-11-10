@@ -1,10 +1,10 @@
 # Current local reproduction guide
 
-This is the current guide; early checkpoints in run-local.md remain historical. The latest verified complete regression is230 checks OK, zero skips, PostgreSQL17.11, confirmed cleanup at141f0de; [receipt046](build-loop/receipts/046-policy-replay.json) reconciles that result. Subsequent policy-replay/CLI source atf6bf3e5 awaits check046. Check BUILD-STATE.json before claiming a later total.
+This is the current guide; early checkpoints in run-local.md remain historical. The latest verified complete regression is236 checks OK, zero skips, PostgreSQL17.11, confirmed cleanup atf6bf3e5; [receipt048](build-loop/receipts/048-trace-gate.json) reconciles that result. Subsequent reference/evaluation source atdf3b0a6 awaits check051. Check BUILD-STATE.json before claiming a later total.
 
 ## Environment and integrity
 
-Run from the repository root. The tested interpreter is Python3.14.7, pinned in ../.python-version; dependencies and wheel hashes are pinned in ../requirements.lock and ../pyproject.toml. Use only an owned on-disk environment, not /tmp or a global installation. The existing tested environment is:
+Run from the repository root. The version file currently requests Python3.14.7; the owned interpreter observed on2026-11-10 reports3.14.8. This discrepancy is recorded and must be reconciled before final reproduction; dependencies and wheel hashes are pinned in ../requirements.lock and ../pyproject.toml. Use only an owned on-disk environment, not /tmp or a global installation. The existing tested environment is:
 
 ```sh
 /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python --version
@@ -42,7 +42,7 @@ The harness is the current deterministic demonstration surface. It exercises act
 | Kill before/after durable boundaries | ../tests/integration/test_recovery.py |
 | Lost response and original-operation reconciliation | ../tests/integration/test_unknown.py |
 | Restricted research role and service lifetime | ../tests/integration/test_research_database.py |
-| Trace export/playback | ../tests/integration/test_trace_replay.py and ../tests/unit/test_trace.py; safe export/playback verified in230 baseline; policy/CLI integration pending check046 |
+| Trace export/playback | ../tests/integration/test_trace_replay.py and ../tests/unit/test_trace.py; safe export/playback/policy replay/CLI verified in236 baseline |
 
 These are synthetic/scripted tests, not a live-model demo, analyst approval, real bank workflow or human usability observation. A dedicated consolidated CLI demo and final integrated packaging remain unfinished.
 

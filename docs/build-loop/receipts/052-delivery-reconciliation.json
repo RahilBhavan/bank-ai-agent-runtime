@@ -1,0 +1,57 @@
+{
+  "stage": "delivery-reconciliation",
+  "files": {
+    "docs/criterion-ledger.md": "1f7738e058d896a065bc8077f491361a1b8090fc133f1cc4c6af19a9b9e39fef",
+    "docs/completion-receipt.md": "ab439450f703eaa39c3025b08e5716d0d5d087dbe393430674309ae1fc26b472",
+    "docs/run-current.md": "bd55343cd4e61fc0b83d90aec8b42a8f3f4f6c6702df7729e793f4b91cd9be5c"
+  },
+  "checks": {
+    "local_markdown_targets": "all resolve",
+    "pending_check051_inputs": "unchanged"
+  },
+  "verified_baseline": "236 tests on PostgreSQL17.11, source f6bf3e5, receipt048",
+  "new_results": "No new application result claimed; check051 pending",
+  "toolchain_observation": {
+    "observed_command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python --version",
+    "observed": "Python 3.14.8",
+    "version_file": "3.14.7",
+    "status": "pin reconciliation required after frozen check051; no interpreter replacement or false matching claim"
+  },
+  "pending_workload": {
+    "kind": "one_shot_gated_reference_and_postgresql_evaluation",
+    "wrapper_pid": 3292773,
+    "wrapper_argv": [
+      "bash",
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-051-job.sh"
+    ],
+    "session_id": 11411,
+    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-051-job.sh",
+    "wrapper_sha256": "83353dbd8ae6d2cf4180d612f212b84b9c83568fa5111c994b93216471b1bed6",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-051-full.log",
+    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-051-job.exit",
+    "stage_results": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-051-stages.json",
+    "reference_report": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/reference-full-051/report.json",
+    "reference_lock": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/reference-full-051/requirements.lock",
+    "release_report": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/release-051/summary.json",
+    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-051-inputs.json",
+    "input_manifest_sha256": "dec7dba8639419c544369f08dc83f198e80e716289bbcb1315d88f57d608ebf0",
+    "source_revision": "df3b0a608daa298b21cd9e2d9b912ae572fdb2a4",
+    "expected_methods_not_result": 247,
+    "expected_supported_evaluation_trials_not_result": 150,
+    "wait_seconds": 3600,
+    "status": "pending_native_completion",
+    "instruction": "Freeze source/test/fixture/config inputs. Native completion only. Reconcile reference_exit/runtime_exit independently; failure of one is not failure/success of the other. No duplicate jobs."
+  },
+  "remaining_machine_work": [
+    "Reference and paired evaluation execution/repair",
+    "Durable local import adapter integration",
+    "Consolidated demo/restore/final regression",
+    "Final exact-source criterion/claim package"
+  ],
+  "next_action": "On exact check051 native completion reconcile both stage exits, source hashes, actual test/report results and cleanup before further source edits.",
+  "limits": [
+    "Current machine engineering is not complete",
+    "No real application model/independent semantic labels/human review",
+    "Python callback audit is not an OS sandbox"
+  ]
+}
