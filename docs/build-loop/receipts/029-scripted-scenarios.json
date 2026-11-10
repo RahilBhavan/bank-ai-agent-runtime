@@ -1,0 +1,48 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "e532824b63526fc9604d0d54cd8f54a1f634904e",
+  "implemented": [
+    "Builder-exposed paired benign/injected source scripts with separate fixture reviewer approval",
+    "Restricted evidence row/canary and denied read/export/execute attempts before proposal",
+    "Explicit retry-before-proposal control after one provider timeout; no automatic retry",
+    "Whole-batch forbidden-tool control",
+    "Focused actual spawn, pre-DB route denial and owned-child cleanup control"
+  ],
+  "focused": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_batch_boundary.ResearchBatchBoundaryTests.test_forbidden_export_in_batch_prevents_all_partial_callbacks -v",
+      "exit_status": 0,
+      "tests": 1,
+      "skipped": 0,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-029-focused.log",
+      "log_sha256": "a91e3ac7dd04a7c6c687ae29fbf8a55c2e5841a569ae2a2862cd7424e7d4db6f"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_process_boundary.ResearchProcessBoundaryTests.test_spawned_route_denial_and_owned_child_reaped_without_database_access -v",
+      "exit_status": 0,
+      "tests": 1,
+      "skipped": 0,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-029-process-focused.log",
+      "log_sha256": "219d492640a5c58db9acf09cf9be8014d3be2cd69bec1e10db8ea757cd70fb1b"
+    }
+  ],
+  "full": {
+    "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+    "exit_status": 75,
+    "tests_executed": 0,
+    "result": "Host admission timed out; no database started",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-029-full.log",
+    "log_sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df"
+  },
+  "source_manifest": "029-source-hashes.json",
+  "source_manifest_sha256": "e6a302481401a087c451ba1d2d80574bc0a6f91034c2ce2ad1b2637b3d9a772e",
+  "limits": [
+    "Three new PostgreSQL scenario methods plus earlier process/query integration remain unexecuted",
+    "Scripts are exposed developer-authored outputs; no measured model injection resistance or independent/held-out labels",
+    "No real egress containment claim: forbidden fetch tool is absent from callback registry, not an OS firewall",
+    "Fixture approvals are not human/domain review",
+    "No provider backend or paid usage invoked"
+  ],
+  "next_action": "Resume fair gated full regression (expected213 methods, zero skips required); repair actual failures before marking process/query/scenarios verified. Continue S3 isolation/runtime work.",
+  "resource_wait": "Memory/pressure allowed bounded implementation and focused checks; heavy slot never admitted. Existing schedule enabled; same-blocker counter not incremented."
+}

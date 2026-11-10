@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 25,
+  "iteration": 26,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/028-fact-query.md",
+  "last_receipt": "docs/build-loop/receipts/029-scripted-scenarios.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -183,10 +183,11 @@
         "docs/build-loop/receipts/025-research-http.json",
         "docs/build-loop/receipts/026-http-faults.json",
         "docs/build-loop/receipts/027-research-process.json",
-        "docs/build-loop/receipts/028-fact-query.json"
+        "docs/build-loop/receipts/028-fact-query.json",
+        "docs/build-loop/receipts/029-scripted-scenarios.json"
       ],
-      "code_revision": "5090b4309ce9c828b4fda9cdcf29d35987e81ae4",
-      "verification_note": "Closed fact-query runtime/HTTP wiring implemented; focused registry test passes. Process/query integration pending fair PostgreSQL admission; exit75, zero full checks executed."
+      "code_revision": "e532824b63526fc9604d0d54cd8f54a1f634904e",
+      "verification_note": "Paired scripted source/retry PostgreSQL controls authored, pending admission. Focused whole-batch denial and actual spawn/pre-DB route denial/owned-child cleanup passed; no full regression ran."
     },
     {
       "id": "S4-evaluation",
@@ -909,9 +910,9 @@
     "passing_database_checks": 205,
     "passing_component_code_revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
     "passing_component_checks": 121,
-    "current_code_revision": "5090b4309ce9c828b4fda9cdcf29d35987e81ae4",
-    "current_source_status": "Closed fact-query runtime/HTTP wiring implemented; focused registry test passes. Process/query integration pending fair PostgreSQL admission; exit75, zero full checks executed.",
-    "pending_combined_checks": 208,
+    "current_code_revision": "e532824b63526fc9604d0d54cd8f54a1f634904e",
+    "current_source_status": "Paired scripted source/retry PostgreSQL controls authored, pending admission. Focused whole-batch denial and actual spawn/pre-DB route denial/owned-child cleanup passed; no full regression ran.",
+    "pending_combined_checks": 213,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
       "revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
@@ -924,8 +925,8 @@
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/028-fact-query.json",
-      "focused_schema": true,
+      "receipt": "docs/build-loop/receipts/029-scripted-scenarios.json",
+      "focused_methods_passed": 2,
       "full_component_suite": false
     }
   },
