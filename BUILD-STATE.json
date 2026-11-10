@@ -20,9 +20,9 @@
     "status_note": "Existing task re-enabled for automatic capacity wait by latest user steering.",
     "prompt_sha256": "84686fbc09e211c472c436feb8889d58f6a370b771b401d915bd1d09b3fb7589"
   },
-  "iteration": 18,
+  "iteration": 19,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/021-recovery-completion.md",
+  "last_receipt": "docs/build-loop/receipts/022-evidence-read.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -170,14 +170,17 @@
         "S3-model-protocol",
         "S3-provider-adapters"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "required_evidence": [
         "C11 scripted",
         "C12",
         "C13"
       ],
-      "receipts": [],
-      "code_revision": null
+      "receipts": [
+        "docs/build-loop/receipts/022-evidence-read.json"
+      ],
+      "code_revision": "1eb3a2217f136a507b0f11d1eb05599a906e9f90",
+      "verification_note": "Scoped authenticated evidence-read endpoint and four real service/HTTP methods pass. Bounded model loop integration, isolated evidence process and full C11/C12/C13 runtime scenarios remain."
     },
     {
       "id": "S4-evaluation",
@@ -896,28 +899,28 @@
   ],
   "owned_cleanup_pending": [],
   "latest_validation": {
-    "passing_database_code_revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
-    "passing_database_checks": 185,
-    "passing_component_code_revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
+    "passing_database_code_revision": "1eb3a2217f136a507b0f11d1eb05599a906e9f90",
+    "passing_database_checks": 189,
+    "passing_component_code_revision": "1eb3a2217f136a507b0f11d1eb05599a906e9f90",
     "passing_component_checks": 113,
-    "current_code_revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
-    "current_source_status": "185 checks passed, PostgreSQL17.11, zero skips, cleanup confirmed; S2 defined local matrix verified",
+    "current_code_revision": "1eb3a2217f136a507b0f11d1eb05599a906e9f90",
+    "current_source_status": "189 checks passed, PostgreSQL17.11, zero skips, cleanup confirmed; S3 in progress",
     "pending_combined_checks": 0,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
-      "revision": "9294793e066688af05fbeb181d13c79dd9494cd2",
-      "combined_executed": 185,
-      "integration_executed": 72,
-      "passed": 185,
+      "revision": "1eb3a2217f136a507b0f11d1eb05599a906e9f90",
+      "combined_executed": 189,
+      "integration_executed": 76,
+      "passed": 189,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/021-recovery-completion.json",
+      "receipt": "docs/build-loop/receipts/022-evidence-read.json",
       "full_component_suite": true,
-      "database_process_evidence": "Defined finite recovery and cancellation matrix; not exhaustive."
+      "database_process_evidence": "Prior recovery matrix plus scoped read service/HTTP controls."
     }
   },
   "resolved_owned_cleanup": [

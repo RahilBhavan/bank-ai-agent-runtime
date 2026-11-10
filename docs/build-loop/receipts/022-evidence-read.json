@@ -1,0 +1,42 @@
+{
+  "stage": "S3-runtime",
+  "code_revision": "1eb3a2217f136a507b0f11d1eb05599a906e9f90",
+  "recorded_at": "2026-11-10T03:36:39.628481+00:00",
+  "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+  "exit_status": 0,
+  "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-022-evidence.log",
+  "log_sha256": "079642b84c856b0f814f90d85e214670b95d3c4cab4d5539ab8122b9713f0ba6",
+  "source_manifest": "022-source-hashes.json",
+  "source_manifest_sha256": "5b65d4606a85156eff9b1b9e28ae382cfd8b90bfc554826543ad40fb2216c645",
+  "owned": {
+    "owned_container": "bank-agent-integration-c965649f231d",
+    "owner_nonce": "c965649f231d4c778781d37036d15415"
+  },
+  "result": {
+    "kind": "passed",
+    "server_version": "17.11",
+    "image": "postgres@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
+    "suite": "tests",
+    "actual_postgresql": true,
+    "network": "none",
+    "cleanup": "confirmed",
+    "controller": "local-docker-api-1.55"
+  },
+  "tests": 189,
+  "integration": 76,
+  "components": 113,
+  "skipped": 0,
+  "test_seconds": 30.857,
+  "new_evidence": [
+    "Real PostgreSQL eligible read verifies body hash; foreign actor/tenant and body identity spoof rejected.",
+    "ACL/cutoff/resource-hidden spans match missing response; each mutation reset before testing.",
+    "Corrupt/oversized evidence, cancelled run and revoked membership fail closed.",
+    "Actual HTTP read succeeds with worker token; invalid credential and extra URL field rejected."
+  ],
+  "limits": [
+    "Builder-authored finite diagnostic tests; no independent review.",
+    "No integrated model loop or isolated evidence process yet.",
+    "No actual application-model execution or provider spend."
+  ],
+  "next_action": "Wire bounded model loop to authenticated read/proposal capabilities and prove fixture research-to-proposal with no model approval/write authority."
+}
