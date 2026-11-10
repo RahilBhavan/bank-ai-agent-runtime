@@ -1,0 +1,35 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "5090b4309ce9c828b4fda9cdcf29d35987e81ae4",
+  "runtime_revision": "4cc04de",
+  "implemented": [
+    "Registered query_review_facts using authoritative closed QueryFactsRequest",
+    "Mapped HTTP client query to existing research-only authenticated route",
+    "Added spawned-service receipt propagation test preserving incomplete coverage status"
+  ],
+  "focused": {
+    "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_runtime_schemas.RuntimeSchemaTests.test_registry_derived_closed_and_fresh -v",
+    "exit_status": 0,
+    "tests": 1,
+    "skipped": 0,
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-028-focused.log",
+    "log_sha256": "5475e5c4becf566690d7ba71ccc4d3a97fb73c14971f2802637db471af279a20"
+  },
+  "full": {
+    "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+    "exit_status": 75,
+    "tests_executed": 0,
+    "result": "Shared admission timed out; no database/container started",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-028-full.log",
+    "log_sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df"
+  },
+  "source_manifest": "028-source-hashes.json",
+  "source_manifest_sha256": "28918a70e82fe7c310767eecab621ad66209c722581170d954a5bd67fbd925be",
+  "limits": [
+    "New query tool and prior process wiring await PostgreSQL integration",
+    "One focused schema test is not full runtime acceptance",
+    "No actual model/provider execution, OS sandbox or independent/domain proof"
+  ],
+  "next_action": "Run pending full PostgreSQL regression (expected208 discovered checks) before marking process/query components verified; then paired C11 benign/attack runtime controls.",
+  "resource_wait": "No no-progress/failure count increment; existing schedule remains enabled. Bounded implementation performed because initial memory/pressure sample allowed it."
+}
