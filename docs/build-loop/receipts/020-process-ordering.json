@@ -1,0 +1,31 @@
+{
+  "stage": "S2-recovery",
+  "recorded_at": "2026-11-10T03:06:01.778241+00:00",
+  "code_revision": "d8c77762338bbdff640c6190f68272a113b4f849",
+  "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+  "exit_status": 0,
+  "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-020-process.log",
+  "log_sha256": "c4453c7f19d13014039247209c323dc54202fc90a2c014184fda443b7ba28701",
+  "source_manifest": "020-source-hashes.json",
+  "source_manifest_sha256": "1d371147ca29edd5ea3638cfb8cf4995477050bcbaa42d46fe8a00765b96cf99",
+  "results": {
+    "tests": 184,
+    "passed": 184,
+    "skipped": 0,
+    "integration": 71,
+    "components": 113,
+    "seconds": 27.657,
+    "server_version": "17.11",
+    "network": "none",
+    "cleanup": "confirmed"
+  },
+  "owned_container": "bank-agent-integration-438556d9e03b",
+  "owner_nonce": "438556d9e03b4c2db18ce818aa6a7231",
+  "restart_reconciliation": "Git was clean at f85887e and state referenced completed receipt019. No result inferred from cancelled background shell. Fresh admitted full suite executed on new test bytes.",
+  "limits": [
+    "Builder-authored tests and labels; no independent review or real model.",
+    "Two bounded schedules do not prove every interleaving; generation fences observations, not remote effects.",
+    "S2 remains in progress; commit-first concurrent cancel lock schedule and explicit manual/unknown decision remain."
+  ],
+  "next_action": "Exercise commit-first concurrent cancellation with actual PostgreSQL lock-wait evidence; document manual recovery policy; then remaining local runtime/evaluation/trace/import stages."
+}
