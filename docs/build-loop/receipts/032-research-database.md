@@ -1,0 +1,7 @@
+# S3 owned research database privileges — verification pending
+
+Implemented an ephemeral research login with narrow grants, private DSN handoff and owned-role cleanup. It is designed to permit preparation/receipts while denying approval creation/consumption, case/action/journal writes and authority/identity changes. Additive migration005 provides inert lock columns and a monotonic revocation trigger. Existing fixture inserts name resource columns explicitly for the added column. No original AC/C gate, wire schema, canonical action or approval binding is weakened.
+
+Two focused configuration checks passed: nonowned database targets and ambient PostgreSQL configuration are rejected before connection. **No PostgreSQL checks ran:** fair admission timed out with exit75. The migration, grants, restricted spawned workflow and cleanup tests remain unverified. Expected combined discovery222 is a pending expectation, not a passing result. Previous provider startup regression also remains pending in the combined run.
+
+[Exact commands, source/config/fixture and migration hashes](032-research-database.json). Next: admit the current full regression and repair actual failures, then assess remaining S3 gates before S4. The owned socket still uses local trust and SQL reads rely on service filtering; no hostile-code OS isolation, row-level security, production identity or actual-model proof is claimed. Existing schedule remains enabled; resource waiting increments no failure count.

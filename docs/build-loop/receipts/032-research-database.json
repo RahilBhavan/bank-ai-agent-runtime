@@ -1,0 +1,60 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "74d359e141f17616e9b6598cc28d5f8b53f5f983",
+  "implemented": [
+    "Owned-socket/schema-only ephemeral PostgreSQL research login with narrowly scoped table/column grants and role cleanup",
+    "No approval insert/consume, case/action/journal write, authority or resource/run identity/cutoff/cancel updates",
+    "Additive005 inert lock columns preserve existing SELECT FOR UPDATE lock ordering without granting identity mutation",
+    "Storage guard prohibits approval revocation reversal",
+    "Three real-PostgreSQL methods authored for restricted operations, spawned service and exceptional cleanup; not executed"
+  ],
+  "focused": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_database_boundary.ResearchDatabaseBoundaryTests.test_role_bootstrap_refuses_nonowned_database_before_connecting -v",
+      "exit_status": 0,
+      "tests": 1,
+      "skipped": 0,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-032-focused.log",
+      "log_sha256": "d17b2ffebdeb3b63deb3aa43eeffe2e38d582e55bef2c379816ae0e9fbcb04ad"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_research_database_boundary.ResearchDatabaseBoundaryTests.test_role_bootstrap_rejects_ambient_database_configuration -v",
+      "exit_status": 0,
+      "tests": 1,
+      "skipped": 0,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-032-ambient.log",
+      "log_sha256": "1e0e835bf07ff3d941f5e2c7f86d5c1c741e91bc3a6d66d8f1b3eb636f492509"
+    }
+  ],
+  "full": {
+    "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+    "exit_status": 75,
+    "tests_executed": 0,
+    "result": "Host workload admission timed out; no database started",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-032-full.log",
+    "log_sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df"
+  },
+  "source_manifest": "032-source-hashes.json",
+  "source_manifest_sha256": "a7b69ec70ffac1252ff70aa749e3dd65a1f82700920b8de22432f83ff2a96693",
+  "migration": {
+    "path": "migrations/005_research_lock_privileges.sql",
+    "sha256": "e40b3012bf06ae1c140069033ffee066ff9798e295a5e6ed37a0ff223bbf65f1",
+    "verified_in_postgresql": false
+  },
+  "sources": [
+    {
+      "url": "https://www.postgresql.org/docs/17/ddl-priv.html",
+      "claim": "Locking reads require UPDATE privilege on at least one column, in addition to SELECT; column grants supported."
+    }
+  ],
+  "limits": [
+    "SQL grants, migration, monotonic trigger and role cleanup await real PostgreSQL verification",
+    "Prior provider environment full regression also still pending; prior216-check result remains at its earlier revision",
+    "Role reads rely on trusted service tenant/subject filtering; this is not row-level security",
+    "Owned fixture local socket trust permits other usernames to same-UID host code; no production authentication/hostile-code sandbox claim",
+    "Role is explicit opt-in trusted configuration, not a default enforced production identity",
+    "No actual model/backend or independent/domain/human validation"
+  ],
+  "next_action": "Admit full regression on current sources (expected222 tests, zero skips); repair any actual SQL/migration failures before accepting role boundary. Then assess S3 local gates and proceed to S4 trace/evaluation.",
+  "resource_wait": "Memory healthy, bounded implementation/focused checks completed; heavy timeout increments no failure/no-progress counter. Existing schedule stays enabled."
+}

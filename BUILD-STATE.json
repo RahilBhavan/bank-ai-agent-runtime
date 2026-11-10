@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 28,
+  "iteration": 29,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/031-provider-environment.md",
+  "last_receipt": "docs/build-loop/receipts/032-research-database.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -186,10 +186,11 @@
         "docs/build-loop/receipts/028-fact-query.json",
         "docs/build-loop/receipts/029-scripted-scenarios.json",
         "docs/build-loop/receipts/030-evidence-catalog.json",
-        "docs/build-loop/receipts/031-provider-environment.json"
+        "docs/build-loop/receipts/031-provider-environment.json",
+        "docs/build-loop/receipts/032-research-database.json"
       ],
-      "code_revision": "c9a91dd382c6c015a9ad0f6635e065ffdea41580",
-      "verification_note": "Provider child inherited environment removed with isolated absolute-path startup; red/green OS-child probe and actual loopback HTTP fixture passed. Full217-check regression pending fair admission (exit75, zero checks run).",
+      "code_revision": "74d359e141f17616e9b6598cc28d5f8b53f5f983",
+      "verification_note": "Ephemeral restricted research DB role and additive migration005 implemented; two configuration boundary checks pass. SQL/grants/trigger/cleanup and full222-check regression pending admission (exit75; zero checks run).",
       "verified_components": {
         "owned_research_process": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
         "query_receipt_runtime": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
@@ -918,9 +919,9 @@
     "passing_database_checks": 216,
     "passing_component_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
     "passing_component_checks": 123,
-    "current_code_revision": "c9a91dd382c6c015a9ad0f6635e065ffdea41580",
-    "current_source_status": "Provider child inherited environment removed with isolated absolute-path startup; red/green OS-child probe and actual loopback HTTP fixture passed. Full217-check regression pending fair admission (exit75, zero checks run).",
-    "pending_combined_checks": 217,
+    "current_code_revision": "74d359e141f17616e9b6598cc28d5f8b53f5f983",
+    "current_source_status": "Ephemeral restricted research DB role and additive migration005 implemented; two configuration boundary checks pass. SQL/grants/trigger/cleanup and full222-check regression pending admission (exit75; zero checks run).",
+    "pending_combined_checks": 222,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
       "revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
@@ -933,9 +934,8 @@
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/031-provider-environment.json",
+      "receipt": "docs/build-loop/receipts/032-research-database.json",
       "focused_methods_passed": 2,
-      "red_failure_observed": true,
       "full_component_suite": false
     }
   },
@@ -950,6 +950,15 @@
       "directory_removed": true,
       "other_resources_changed": false,
       "receipt": "docs/build-loop/receipts/015-provider-component.json"
+    }
+  ],
+  "storage_change_history": [
+    {
+      "date": "2026-11-10T14:08:32.774914+00:00",
+      "migration": "migrations/005_research_lock_privileges.sql",
+      "source_sha256": "e40b3012bf06ae1c140069033ffee066ff9798e295a5e6ed37a0ff223bbf65f1",
+      "change": "Add inert lock grant columns and prohibit approval reactivation; no wire/hash or AC/C criterion reduction. PostgreSQL verification pending.",
+      "receipt": "docs/build-loop/receipts/032-research-database.json"
     }
   ]
 }
