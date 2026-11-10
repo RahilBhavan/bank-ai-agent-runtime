@@ -1,0 +1,51 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "2b0285af87fc06d2dbc32ca7ba716bd0e6341ae3",
+  "red_revision": "21263c5",
+  "implemented": [
+    "Closed evidence HTTP response schema with UTC/revision/trust/kind validation",
+    "Response artifact/span must match request; UTF-8 body must match declared SHA-256",
+    "Source-bearing validation exception chains suppressed"
+  ],
+  "focused": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_evidence_response_boundary.EvidenceResponseBoundaryTests.test_read_response_hash_scope_and_closed_shape -v",
+      "exit_status": 1,
+      "tests": 1,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-037-red.log",
+      "log_sha256": "5b92008db3db54ca10b06778c586ca30a2b73511111555f90f8c496ef2aec7f4"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_evidence_response_boundary.EvidenceResponseBoundaryTests.test_read_response_hash_scope_and_closed_shape -v",
+      "exit_status": 0,
+      "tests": 1,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-037-green.log",
+      "log_sha256": "4f53e8211ef3478eb41449f3009361b5bfc2285b54888768042c9a0e28a57d05"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_evidence_response_boundary.EvidenceResponseBoundaryTests.test_read_response_hash_scope_and_closed_shape -v",
+      "exit_status": 0,
+      "tests": 1,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-037-green-final.log",
+      "log_sha256": "49492e823bac185b85d634250164e3b2c98cd717723862a00e5231697298fb88"
+    }
+  ],
+  "full": {
+    "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+    "exit_status": 75,
+    "tests_executed": 0,
+    "result": "Host workload admission timed out",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-037-full.log",
+    "log_sha256": "ae1aa79314951bed76b342687585a389d5009854b1925a1d3a6edff3e786e5df"
+  },
+  "source_manifest": "037-source-hashes.json",
+  "source_manifest_sha256": "7931fa0e61c22f6908dfde6cd2380682e115f09fe1a149977b86470e622cfafb",
+  "limits": [
+    "Schema/digest consistency does not prove source truth, current authorization or server identity",
+    "Only evidence-read response boundary changed; other tool response contracts remain separately scoped",
+    "Full PostgreSQL regression, role privileges and migration005 remain unverified; expected226 methods is not a passing count",
+    "No actual model/backend, independent labels or human/domain review"
+  ],
+  "next_action": "Admit full PostgreSQL regression on current sources; repair actual migration/role/runtime failures before assessing S3 local exit gates.",
+  "resource_wait": "Existing schedule enabled; resource timeout increments no failure/no-progress counter."
+}
