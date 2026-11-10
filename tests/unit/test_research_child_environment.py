@@ -3,6 +3,7 @@ import os
 import unittest
 from unittest.mock import Mock,patch
 from bank_agent.research_process import _serve
+from bank_agent.case_service import Worker
 
 
 class ResearchChildEnvironmentTests(unittest.TestCase):
@@ -16,7 +17,8 @@ class ResearchChildEnvironmentTests(unittest.TestCase):
                 'PGSERVICE':'synthetic-service-canary'},clear=True):
             with patch('bank_agent.research_process.CaseService',side_effect=construct):
                 with patch('bank_agent.research_process.create_server',return_value=server):
-                    _serve(connection,'explicit-restricted-fixture-dsn','synthetic',object(),'d'*64)
+                    _serve(connection,'explicit-restricted-fixture-dsn','synthetic',
+                           Worker('t-a','alice','worker-1','run-1'),'d'*64)
         self.assertEqual(observed,[False],'ambient environment reached service constructor')
         connection.send.assert_called_once_with(('ready',12345))
         server.server_close.assert_called_once()
