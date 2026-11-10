@@ -1,0 +1,28 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "da476df0b8d214bfafc53fd082b0060c6aa889fc",
+  "implemented": "owned_research_service composes restricted role and research-only child lifetime; role failure has no administrative fallback",
+  "focused": {
+    "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_owned_research_service.OwnedResearchServiceTests.test_role_setup_failure_never_starts_service_or_falls_back -v",
+    "exit_status": 0,
+    "tests": 1,
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-033-focused.log",
+    "log_sha256": "b5c8e59df35241980e49970215b37697600b6c752cdefb0e0d978ab089038af2"
+  },
+  "full": {
+    "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+    "exit_status": null,
+    "result": "Turn interrupted; original session unknown on resume, no matching owned gate process, empty log. No admission/test result recorded.",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-033-full.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_manifest": "033-source-hashes.json",
+  "source_manifest_sha256": "8ea98fd38464417a304fc6acabd3fbe20a7db98d11b672041f08bdac30b32eab",
+  "limits": [
+    "Full role/migration/trigger/service regression still pending; expected224 methods is not a passing result",
+    "No actual model/provider usage, independent review or OS sandbox proof",
+    "Concurrent AGENTS/README/OPEN-QUESTIONS/AUTONOMOUS-COMPLETION edits preserved outside this scoped commit"
+  ],
+  "next_action": "Resume fair gated full regression before accepting restricted PostgreSQL grants or migration005; repair actual failures, then assess S3 exit gates.",
+  "schedule": "Existing schedule remains enabled; resource/interruption condition increments no implementation failure counter."
+}
