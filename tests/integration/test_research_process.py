@@ -40,3 +40,21 @@ class ResearchProcessTests(DatabaseFixture):
             self.assertEqual(self.service.observe_counts()['cases'],0)
         # Research profile denial does not consume or revoke the separate approval.
         self.assertEqual(self.service.execute(self.worker,proposal['proposal_id'],proposal['action_hash'])['kind'],'committed')
+
+    def test_query_receipt_reaches_adapter_without_claiming_complete_coverage(self):
+        observed=[]
+        class QueryAdapter(ScriptedAdapter):
+            def next_output(self,history):
+                if history[-1]['role']=='tool':observed.append(history[-1]['result'])
+                return super().next_output(history)
+        with self.launch() as port:
+            result=research_case(QueryAdapter([
+                event('query_review_facts',{'field':'contract_definition','requested_period':'FY2025'}),
+                event('propose_case',json.loads(self.request()))]),port,None)
+        self.assertEqual(result['kind'],'proposal_prepared')
+        self.assertEqual(len(observed),1)
+        self.assertEqual(observed[0]['kind'],'query_result')
+        self.assertFalse(observed[0]['complete'])
+        self.assertEqual(observed[0]['evidence_refs'],[])
+        self.assertTrue(observed[0]['scope_ref']['query_receipt_id'].startswith('query_'))
+        self.assertEqual(self.service.observe_counts()['cases'],0)
