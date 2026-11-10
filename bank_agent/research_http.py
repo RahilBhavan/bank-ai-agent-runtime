@@ -4,10 +4,29 @@ No proxy environment, redirects, credential discovery or automatic retries.
 The configured loopback server remains trusted; this is not TLS/server identity.
 """
 import http.client
+import hashlib
 import re
 import time
-from .case_service import ServiceError
+from typing import Annotated, Literal
+from pydantic import StringConstraints, field_validator, ValidationError
+from .contracts import ClosedModel, Identifier, Version, Digest, ActionContext, _parse
+from .case_service import ServiceError, ReadEvidenceRequest
 from .strict_json import loads, JsonBoundaryError
+
+
+class EvidenceSpanResponse(ClosedModel):
+    kind: Literal['evidence_span']
+    trust: Literal['untrusted_source']
+    artifact_id: Identifier
+    span_id: Identifier
+    revision: Version
+    available_at: str
+    bytes_hash: Digest
+    body: Annotated[str, StringConstraints(max_length=65536)]
+
+    @field_validator('available_at')
+    @classmethod
+    def utc_timestamp(cls,value):return ActionContext.utc_timestamp(value)
 
 
 class ResearchHTTPPort:
@@ -55,7 +74,17 @@ class ResearchHTTPPort:
         finally:connection.close()
 
     def begin_proposal(self,worker):return self._post(worker,'/v1/research/begin',b'{}')
-    def read_evidence(self,worker,raw):return self._post(worker,'/v1/research/read',raw)
+    def read_evidence(self,worker,raw):
+        request=_parse(raw,ReadEvidenceRequest)
+        value=self._post(worker,'/v1/research/read',raw)
+        try:
+            span=EvidenceSpanResponse.model_validate(value)
+            if (span.artifact_id!=request.artifact_id or span.span_id!=request.span_id
+                    or span.bytes_hash!='sha256:'+hashlib.sha256(span.body.encode('utf-8')).hexdigest()):
+                raise ValueError('invalid_evidence_response')
+        except (ValidationError,ValueError) as exc:
+            raise OSError('invalid_evidence_response') from exc
+        return value
     def list_evidence_spans(self,worker,raw):return self._post(worker,'/v1/research/list',raw)
     def query_review_facts(self,worker,raw):return self._post(worker,'/v1/research/query',raw)
     def calculate_metric(self,worker,raw):return self._post(worker,'/v1/research/calculate',raw)
