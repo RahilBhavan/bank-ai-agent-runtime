@@ -42,7 +42,7 @@ def research_case(adapter,service,worker,*,prompt=PROMPT_V1):
         raise ProtocolError('tool_schema_mismatch')
     try:service.begin_proposal(worker)
     except ServiceError:return {'kind':'denied','code':'research_access_denied','attempts':[]}
-    except psycopg.Error:return {'kind':'provider_failed','code':'service_unavailable','attempts':[]}
+    except (psycopg.Error,OSError):return {'kind':'provider_failed','code':'service_unavailable','attempts':[]}
 
     def read(method,args):
         try:return method(worker,canonical_json(args))
@@ -52,7 +52,7 @@ def research_case(adapter,service,worker,*,prompt=PROMPT_V1):
     def prepare(raw):
         try:return service.propose(worker,raw)['proposal_id']
         except ServiceError as exc:raise ContractError('proposal_not_authorized') from exc
-        except psycopg.Error as exc:raise ContractError('proposal_service_unavailable') from exc
+        except (psycopg.Error,OSError) as exc:raise ContractError('proposal_service_unavailable') from exc
 
     return run_research(adapter,{
         'read_evidence':lambda args:read(service.read_evidence,args),
