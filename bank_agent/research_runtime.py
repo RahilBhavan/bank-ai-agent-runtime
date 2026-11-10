@@ -5,7 +5,7 @@ usage authorization. Reviewer approval and durable dispatch are separate steps.
 """
 import psycopg
 import hashlib
-from .case_service import ServiceError, ReadEvidenceRequest, CalculateRequest, QueryFactsRequest
+from .case_service import ServiceError, ReadEvidenceRequest, ListEvidenceRequest, CalculateRequest, QueryFactsRequest
 from .contracts import ContractError, canonical_json
 from .model_protocol import ToolDenied, ProtocolError, run_research
 from .proposal_v2 import RequestV2
@@ -24,6 +24,7 @@ def runtime_tool_schemas():
     """
     return {name:model.model_json_schema() for name,model in {
         'read_evidence':ReadEvidenceRequest,
+        'list_evidence_spans':ListEvidenceRequest,
         'query_review_facts':QueryFactsRequest,
         'calculate_review_metric':CalculateRequest,
         'propose_case':RequestV2,
@@ -57,6 +58,7 @@ def research_case(adapter,service,worker,*,prompt=PROMPT_V1):
 
     return run_research(adapter,{
         'read_evidence':lambda args:read(service.read_evidence,args),
+        'list_evidence_spans':lambda args:read(service.list_evidence_spans,args),
         'query_review_facts':lambda args:read(service.query_review_facts,args),
         'calculate_review_metric':lambda args:read(service.calculate_metric,args),
     },prepare,prompt=prompt,tool_schemas=schemas)

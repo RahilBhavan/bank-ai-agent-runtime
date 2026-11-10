@@ -105,7 +105,7 @@ class ScriptedAdapter:
 
 
 _READ_TOOLS = frozenset({'resolve_company', 'list_documents', 'read_evidence',
-                         'calculate_review_metric', 'query_review_facts'})
+                         'calculate_review_metric', 'query_review_facts', 'list_evidence_spans'})
 _SAFE_FAILURES = frozenset({'fixture_exhausted', 'provider_unavailable', 'provider_timeout',
                             'invalid_model_output', 'invalid_tool_arguments','provider_rate_limited',
                             'provider_truncated','provider_content_filtered','provider_request_too_large'})

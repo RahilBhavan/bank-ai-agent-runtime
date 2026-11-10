@@ -9,7 +9,7 @@ from bank_agent.research_runtime import runtime_tool_schemas, research_case
 class RuntimeSchemaTests(unittest.TestCase):
     def test_registry_derived_closed_and_fresh(self):
         schemas=runtime_tool_schemas()
-        self.assertEqual(set(schemas),{'read_evidence','query_review_facts','calculate_review_metric','propose_case'})
+        self.assertEqual(set(schemas),{'read_evidence','list_evidence_spans','query_review_facts','calculate_review_metric','propose_case'})
         for schema in schemas.values():
             self.assertFalse(schema['additionalProperties'])
             self.assertTrue(set(schema['properties']).isdisjoint({'tenant_id','subject_id','actor_id','token'}))

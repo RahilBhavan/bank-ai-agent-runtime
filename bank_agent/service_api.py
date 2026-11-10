@@ -59,7 +59,7 @@ def create_server(service, verifier: SyntheticTokenVerifier, *, host='127.0.0.1'
             auth=self.header()
             if research_only and (self.command!='POST' or path not in {
                     '/v1/research/begin','/v1/research/query','/v1/research/read',
-                    '/v1/research/calculate','/v1/proposals'}):
+                    '/v1/research/calculate','/v1/research/list','/v1/proposals'}):
                 raise ServiceError('not_found')
             if path.startswith('/v1/research/') and self.command=='POST':
                 worker=verifier.worker(auth)
@@ -69,6 +69,7 @@ def create_server(service, verifier: SyntheticTokenVerifier, *, host='127.0.0.1'
                 if path=='/v1/research/query':return service.query_review_facts(worker,self.body())
                 if path=='/v1/research/calculate':return service.calculate_metric(worker,self.body())
                 if path=='/v1/research/read':return service.read_evidence(worker,self.body())
+                if path=='/v1/research/list':return service.list_evidence_spans(worker,self.body())
                 raise ServiceError('not_found')
             if path=='/v1/proposals' and self.command=='POST':
                 worker=verifier.worker(auth)

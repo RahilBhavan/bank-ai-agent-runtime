@@ -56,6 +56,7 @@ class ResearchHTTPPort:
 
     def begin_proposal(self,worker):return self._post(worker,'/v1/research/begin',b'{}')
     def read_evidence(self,worker,raw):return self._post(worker,'/v1/research/read',raw)
+    def list_evidence_spans(self,worker,raw):return self._post(worker,'/v1/research/list',raw)
     def query_review_facts(self,worker,raw):return self._post(worker,'/v1/research/query',raw)
     def calculate_metric(self,worker,raw):return self._post(worker,'/v1/research/calculate',raw)
     def propose(self,worker,raw):
