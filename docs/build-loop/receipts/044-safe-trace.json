@@ -1,0 +1,39 @@
+{
+  "stage": "S4-trace",
+  "source_revision": "141f0de2e94c968fccbc5ba35abbb067e595d1d4",
+  "implemented": [
+    "Host-only safe-trace table and current scoped record/export authorization",
+    "Allowlisted enum/count summaries and closed provenance manifest, no arbitrary raw content stored",
+    "Recorded read playback with name/argument digest checks; virtual proposal marker only, no live adapter capability"
+  ],
+  "focused": [
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_trace.TraceTests.test_recorded_playback_never_constructs_network_or_database_adapter -v",
+      "exit_status": 0,
+      "tests": 1,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-focused.log",
+      "log_sha256": "6efb09c9ba01996fa2ba6a54b4e3356a88434daf7b33e3df1c822392c96f699a"
+    },
+    {
+      "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_trace.TraceTests.test_allowlist_excludes_canaries_and_marks_unknown_values -v",
+      "exit_status": 0,
+      "tests": 1,
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-redaction.log",
+      "log_sha256": "582f486193bb234ffa264a688a855c1e9850c8bb957bbe18cf4f1127444c8e3f"
+    }
+  ],
+  "full": {
+    "command": "bash /home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.sh",
+    "result": "pending native completion; no pass claimed",
+    "expected_methods_not_result": 230
+  },
+  "source_hashes": "044-source-hashes.json",
+  "source_hashes_sha256": "676d18f1d127194b803bbc135b2e27fdbe69f5f4aac6c5aa4f3070b17ba9f10c",
+  "limits": [
+    "Actual PostgreSQL scoped export/canary/revocation check and new migration006 pending",
+    "Snapshot policy replay, CLI packaging and integrated C15 matrix not implemented in this slice",
+    "Playback is fixture mode, never a real model or fresh approval",
+    "No independent/human/domain review implied"
+  ],
+  "next_action": "Reconcile exact check044 completion/cleanup, then implement policy replay and remaining C15 integration; continue subsequent eligible stages."
+}

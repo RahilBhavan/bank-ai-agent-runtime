@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 35,
+  "iteration": 36,
   "next_stage": "S4-trace",
-  "last_receipt": "docs/build-loop/receipts/043-runtime-gate.md",
+  "last_receipt": "docs/build-loop/receipts/044-safe-trace.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -228,8 +228,11 @@
       "required_evidence": [
         "C15"
       ],
-      "receipts": [],
-      "code_revision": null
+      "receipts": [
+        "docs/build-loop/receipts/044-safe-trace.json"
+      ],
+      "code_revision": "141f0de2e94c968fccbc5ba35abbb067e595d1d4",
+      "verification_note": "Safe export/playback first slice implemented; two focused methods passed. PostgreSQL/migration006 and full C15 remain pending."
     },
     {
       "id": "S5-import",
@@ -597,8 +600,11 @@
       "remaining": "Library/CLI before/after cancellation controls pass; late-worker and provider-reply/cancellation interleavings remain."
     },
     "AC-15": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/044-safe-trace.json"
+      ],
+      "remaining": "Safe allowlist and no-egress recorded playback focused controls pass; PostgreSQL scoped export, policy replay and integrated C15 pending."
     },
     "AC-16": {
       "status": "not_run",
@@ -759,7 +765,7 @@
       "summary": "RT-OPS03 operator CLI implemented; IO classification and libpq passfile issues reproduced/repaired. Current182 checks pass on actual PostgreSQL17.11,zero skips,cleanup confirmed. S1 service/races verified; selected S2 process/CLI evidence collected. Broader S2 and remaining local stages continue; no external/model/domain gate promoted. Receipt019."
     }
   ],
-  "resume_prerequisite": "S4-trace implementation/C15; no active owned verification command. Actual provider authority and independent/human validation remain unavailable without blocking offline work.",
+  "resume_prerequisite": "Reconcile check044 workload completion, then finish S4-trace policy replay and C15 before dependent import/final acceptance.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
@@ -940,9 +946,9 @@
     "passing_database_checks": 227,
     "passing_component_code_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
     "passing_component_checks": 130,
-    "current_code_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
-    "current_source_status": "227 tests OK and cleanup confirmed; S3 bounded local gate verified; S4 trace/replay next.",
-    "pending_combined_checks": 0,
+    "current_code_revision": "141f0de2e94c968fccbc5ba35abbb067e595d1d4",
+    "current_source_status": "Safe export/playback first slice implemented; two focused methods passed. PostgreSQL/migration006 and full C15 remain pending.",
+    "pending_combined_checks": 230,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
       "revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
@@ -955,8 +961,9 @@
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/043-runtime-gate.json",
-      "full_component_suite": true
+      "receipt": "docs/build-loop/receipts/044-safe-trace.json",
+      "focused_methods_passed": 2,
+      "full_component_suite": false
     }
   },
   "resolved_owned_cleanup": [
@@ -981,7 +988,26 @@
       "receipt": "docs/build-loop/receipts/032-research-database.json"
     }
   ],
-  "pending_workload": null,
+  "pending_workload": {
+    "kind": "one_shot_gated_postgresql_regression",
+    "wrapper_pid": 2949320,
+    "wrapper_argv": [
+      "bash",
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.sh"
+    ],
+    "session_id": 85935,
+    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.sh",
+    "wrapper_sha256": "f653b1d456f64b347485555119ad4b0d92ea98ee7c03d40b45a7326955178848",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-full.log",
+    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-job.exit",
+    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-044-inputs.json",
+    "input_manifest_sha256": "676d18f1d127194b803bbc135b2e27fdbe69f5f4aac6c5aa4f3070b17ba9f10c",
+    "source_revision": "141f0de2e94c968fccbc5ba35abbb067e595d1d4",
+    "expected_methods_not_result": 230,
+    "wait_seconds": 3600,
+    "status": "pending_native_completion",
+    "instruction": "Reconcile exact process and durable results before replacement. Preserve input manifest while queued/running; no progress/capacity poll loops. Wrapper loss alone is not completion. Use native notification and one bounded recovery read when required."
+  },
   "workload_history": [
     {
       "kind": "one_shot_gated_postgresql_regression",
