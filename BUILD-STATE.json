@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 34,
-  "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/042-fault-fixture.md",
+  "iteration": 35,
+  "next_stage": "S4-trace",
+  "last_receipt": "docs/build-loop/receipts/043-runtime-gate.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -170,7 +170,7 @@
         "S3-model-protocol",
         "S3-provider-adapters"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "required_evidence": [
         "C11 scripted",
         "C12",
@@ -192,10 +192,11 @@
         "docs/build-loop/receipts/035-child-environment.json",
         "docs/build-loop/receipts/037-evidence-response.json",
         "docs/build-loop/receipts/039-query-response.json",
-        "docs/build-loop/receipts/042-fault-fixture.json"
+        "docs/build-loop/receipts/042-fault-fixture.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "code_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
-      "verification_note": "Prior227-method regression failed with one fixture error; focused repair passed; full check-042 pending.",
+      "verification_note": "S3-runtime finite local scripted C11/C12/C13 gate verified; real model, independent heldout and human/domain gates unchanged.",
       "verified_components": {
         "owned_research_process": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
         "query_receipt_runtime": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
@@ -223,7 +224,7 @@
       "depends_on": [
         "S3-runtime"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "required_evidence": [
         "C15"
       ],
@@ -414,7 +415,8 @@
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Current closed v1/v2/unit/service checks pass; final integrated runtime/import entrypoint coverage remains."
     },
@@ -430,7 +432,8 @@
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Current full-envelope/canonicalization/binding checks pass; final integrated entrypoint/version/import regression remains."
     },
@@ -444,7 +447,8 @@
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Verified on defined owned same-DB synthetic service/tests at this revision. No remote guarantee,production identity or independent/domain/human validation implied; final integrated source needs fresh regression.",
       "code_revision": "f22be5a6240218891b1d4ad410a55e4ee5c0f163"
@@ -455,7 +459,8 @@
         "docs/build-loop/receipts/010-postgres-service.json",
         "docs/build-loop/receipts/012-approval-revocation.json",
         "docs/build-loop/receipts/013-expiry-and-fences.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Verified on defined owned same-DB synthetic service/tests at this revision. No remote guarantee,production identity or independent/domain/human validation implied; final integrated source needs fresh regression.",
       "code_revision": "f22be5a6240218891b1d4ad410a55e4ee5c0f163"
@@ -470,7 +475,8 @@
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Verified on defined owned same-DB synthetic service/tests at this revision. No remote guarantee,production identity or independent/domain/human validation implied; final integrated source needs fresh regression.",
       "code_revision": "f22be5a6240218891b1d4ad410a55e4ee5c0f163"
@@ -485,7 +491,8 @@
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Verified on defined owned same-DB synthetic service/tests at this revision. No remote guarantee,production identity or independent/domain/human validation implied; final integrated source needs fresh regression.",
       "code_revision": "f22be5a6240218891b1d4ad410a55e4ee5c0f163"
@@ -500,7 +507,8 @@
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Verified on defined owned same-DB synthetic service/tests at this revision. No remote guarantee,production identity or independent/domain/human validation implied; final integrated source needs fresh regression.",
       "code_revision": "f22be5a6240218891b1d4ad410a55e4ee5c0f163"
@@ -515,7 +523,8 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
         "docs/build-loop/receipts/018-durable-dispatch.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Seven actual child-death schedules pass; broader stale-worker/cancel/transaction fault matrix and final runtime integration remain."
     },
@@ -529,14 +538,18 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
         "docs/build-loop/receipts/018-durable-dispatch.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Verified on defined owned same-DB synthetic service/tests at this revision. No remote guarantee,production identity or independent/domain/human validation implied; final integrated source needs fresh regression.",
       "code_revision": "f22be5a6240218891b1d4ad410a55e4ee5c0f163"
     },
     "AC-11": {
-      "status": "not_run",
-      "evidence": []
+      "status": "partial",
+      "evidence": [
+        "docs/build-loop/receipts/043-runtime-gate.json"
+      ],
+      "remaining": "Defined developer-exposed scripted malicious/benign controls pass; paired heldout-family reports and real-model evidence remain pending; no independent label claim."
     },
     "AC-12": {
       "status": "partial",
@@ -548,7 +561,8 @@
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Current service scope/ACL/receipt/status checks pass; full evidence-service,logs,caches and trace/export paths remain unfinished."
     },
@@ -562,9 +576,10 @@
         "docs/build-loop/receipts/014-scope-and-versions.json",
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
-      "remaining": "Provider/protocol fixture checks pass; integrated runtime failure behavior and actual-model proof remain separate."
+      "remaining": "Defined runtime/HTTP/provider-fixture failure controls pass; final integrated reproduction remains and actual-model observations stay separate."
     },
     "AC-14": {
       "status": "partial",
@@ -576,7 +591,8 @@
         "docs/build-loop/receipts/015-provider-component.json",
         "docs/build-loop/receipts/016-owned-postgres-api.json",
         "docs/build-loop/receipts/018-durable-dispatch.json",
-        "docs/build-loop/receipts/019-operator-cli.json"
+        "docs/build-loop/receipts/019-operator-cli.json",
+        "docs/build-loop/receipts/043-runtime-gate.json"
       ],
       "remaining": "Library/CLI before/after cancellation controls pass; late-worker and provider-reply/cancellation interleavings remain."
     },
@@ -743,7 +759,7 @@
       "summary": "RT-OPS03 operator CLI implemented; IO classification and libpq passfile issues reproduced/repaired. Current182 checks pass on actual PostgreSQL17.11,zero skips,cleanup confirmed. S1 service/races verified; selected S2 process/CLI evidence collected. Broader S2 and remaining local stages continue; no external/model/domain gate promoted. Receipt019."
     }
   ],
-  "resume_prerequisite": "S1 service/races verified on current182-check source. Continue bounded S2 late-worker/cancel process schedules through fair admission; unknown stays visible and no replacement key/automatic resend.",
+  "resume_prerequisite": "S4-trace implementation/C15; no active owned verification command. Actual provider authority and independent/human validation remain unavailable without blocking offline work.",
   "capacity_wait": {
     "authorized": true,
     "every_ms": 300000,
@@ -920,29 +936,27 @@
   ],
   "owned_cleanup_pending": [],
   "latest_validation": {
-    "passing_database_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
-    "passing_database_checks": 216,
-    "passing_component_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
-    "passing_component_checks": 123,
+    "passing_database_code_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
+    "passing_database_checks": 227,
+    "passing_component_code_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
+    "passing_component_checks": 130,
     "current_code_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
-    "current_source_status": "Prior227-method regression failed with one fixture error; focused repair passed; full check-042 pending.",
-    "pending_combined_checks": 227,
+    "current_source_status": "227 tests OK and cleanup confirmed; S3 bounded local gate verified; S4 trace/replay next.",
+    "pending_combined_checks": 0,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
-      "revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
-      "combined_executed": 216,
-      "integration_executed": 93,
-      "passed": 216,
+      "revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
+      "combined_executed": 227,
+      "integration_executed": 97,
+      "passed": 227,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/039-query-response.json",
-      "focused_methods_passed": 1,
-      "red_failure_observed": true,
-      "full_component_suite": false
+      "receipt": "docs/build-loop/receipts/043-runtime-gate.json",
+      "full_component_suite": true
     }
   },
   "resolved_owned_cleanup": [
@@ -967,45 +981,7 @@
       "receipt": "docs/build-loop/receipts/032-research-database.json"
     }
   ],
-  "pending_workload": {
-    "kind": "one_shot_gated_postgresql_regression",
-    "wrapper_pid": 2227100,
-    "wrapper_argv": [
-      "/usr/bin/python3",
-      "/home/rahil/.t3/projects/main/scripts/workload_budget.py",
-      "run",
-      "--project",
-      "bank-ai-agent-runtime",
-      "--wait-seconds",
-      "3600",
-      "--",
-      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python",
-      "scripts/postgres_integration.py",
-      "--all"
-    ],
-    "session_id": null,
-    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.sh",
-    "wrapper_sha256": "d6ae8dcc365585ed05ad55af48decb5dbda19013648a445f01e2a1a84892d586",
-    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-full.log",
-    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.exit",
-    "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-inputs.json",
-    "input_manifest_sha256": "ec0cf898645cb29dbc661d28de951828196b28ef29958cbc3e98f048612ba717",
-    "source_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
-    "expected_methods_not_result": 227,
-    "wait_seconds": 3600,
-    "instruction": "Reconcile this exact one-shot job before new admission. Do not mutate frozen test/runtime inputs while queued/running. If session missing, verify PID argv and inspect exit file/log; never kill other projects. Only accept actual runner result + cleanup + executed tests. If process vanished without result, record interrupted, not passed. Resource-only wait does not increment failure counters.",
-    "status": "existing_gate_adopted",
-    "interrupted_wrapper_pid": 2227032,
-    "interrupted_wrapper_argv": [
-      "bash",
-      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.sh"
-    ],
-    "process_identity_observed": [
-      "8f9759db-3543-422b-9ace-b4b6c5c33eae",
-      "5500491"
-    ],
-    "result_note": "Native wrapper completion reported143; wrapper absent/mismatched. Exact existing workload gate still alive, log empty. Adopted that gate for completion reconciliation; no duplicate job. Dead wrapper cannot write its atomic exit marker; require actual runner/cleanup evidence, never infer success from missing exit."
-  },
+  "pending_workload": null,
   "workload_history": [
     {
       "kind": "one_shot_gated_postgresql_regression",
@@ -1050,6 +1026,47 @@
       "result_note": "Background command reported exit143. Recorded wrapper is absent, atomic exit file absent, log empty. No admission or test result observed; do not infer success. Recheck capacity and any orphaned owned gate before replacing this job.",
       "result_receipt": "docs/build-loop/receipts/042-fault-fixture.json",
       "outcome": "227 executed, 1 error, cleanup verified absent"
+    },
+    {
+      "kind": "one_shot_gated_postgresql_regression",
+      "wrapper_pid": 2227100,
+      "wrapper_argv": [
+        "/usr/bin/python3",
+        "/home/rahil/.t3/projects/main/scripts/workload_budget.py",
+        "run",
+        "--project",
+        "bank-ai-agent-runtime",
+        "--wait-seconds",
+        "3600",
+        "--",
+        "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python",
+        "scripts/postgres_integration.py",
+        "--all"
+      ],
+      "session_id": null,
+      "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.sh",
+      "wrapper_sha256": "d6ae8dcc365585ed05ad55af48decb5dbda19013648a445f01e2a1a84892d586",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-full.log",
+      "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.exit",
+      "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-inputs.json",
+      "input_manifest_sha256": "ec0cf898645cb29dbc661d28de951828196b28ef29958cbc3e98f048612ba717",
+      "source_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
+      "expected_methods_not_result": 227,
+      "wait_seconds": 3600,
+      "instruction": "Reconcile this exact one-shot job before new admission. Do not mutate frozen test/runtime inputs while queued/running. If session missing, verify PID argv and inspect exit file/log; never kill other projects. Only accept actual runner result + cleanup + executed tests. If process vanished without result, record interrupted, not passed. Resource-only wait does not increment failure counters.",
+      "status": "existing_gate_adopted",
+      "interrupted_wrapper_pid": 2227032,
+      "interrupted_wrapper_argv": [
+        "bash",
+        "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-job.sh"
+      ],
+      "process_identity_observed": [
+        "8f9759db-3543-422b-9ace-b4b6c5c33eae",
+        "5500491"
+      ],
+      "result_note": "Native wrapper completion reported143; wrapper absent/mismatched. Exact existing workload gate still alive, log empty. Adopted that gate for completion reconciliation; no duplicate job. Dead wrapper cannot write its atomic exit marker; require actual runner/cleanup evidence, never infer success from missing exit.",
+      "outcome": "completed:227 tests OK, cleanup confirmed",
+      "receipt": "docs/build-loop/receipts/043-runtime-gate.json"
     }
   ]
 }

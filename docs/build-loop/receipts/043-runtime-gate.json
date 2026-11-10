@@ -1,0 +1,57 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "a823ef18e422462ac4611be99a9db7ca2e5dbd35",
+  "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 3600 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+  "shell_exit_status": null,
+  "shell_exit_note": "Wrapper interrupted; final native runner passed result, unittest OK and cleanup evidence retained. No shell code invented.",
+  "tests": 227,
+  "integration": 97,
+  "contracts": 84,
+  "unit": 46,
+  "components": 130,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 44.524,
+  "admission": {
+    "workload_admitted": {
+      "id": "be49d020007741429762bc851d7d28a4",
+      "project": "bank-ai-agent-runtime",
+      "queued_at": 1794326620756428900,
+      "state": "running",
+      "adopted": false,
+      "multi": true,
+      "admitted_at": 1794327711043549204,
+      "queue_seconds": 1090.2871219570006
+    }
+  },
+  "owned": {
+    "owned_container": "bank-agent-integration-369b9160ea1f",
+    "owner_nonce": "369b9160ea1f447699dd4fc81fccf098"
+  },
+  "result": {
+    "kind": "passed",
+    "server_version": "17.11",
+    "image": "postgres@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
+    "suite": "tests",
+    "actual_postgresql": true,
+    "network": "none",
+    "cleanup": "confirmed",
+    "controller": "local-docker-api-1.55"
+  },
+  "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-full.log",
+  "log_sha256": "cae9ece60233b6fe458cf651fa286a62898afa1e3cde2ce5fada8586b8acf5bd",
+  "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-042-inputs.json",
+  "input_drift": [],
+  "source_hashes": "043-source-hashes.json",
+  "source_hashes_sha256": "ec0cf898645cb29dbc661d28de951828196b28ef29958cbc3e98f048612ba717",
+  "prior_failure": "Receipt042 retains failed227-method run (one fixture error) and focused repair; no failure erased.",
+  "stage_assessment": "S3-runtime finite local scripted C11/C12/C13 gate verified; real model, independent heldout and human/domain gates unchanged.",
+  "limits": [
+    "No live model/provider experiment",
+    "Same-UID process boundaries and owned trusted local PostgreSQL authentication are not hostile-code OS sandboxing",
+    "Developer fixture approval is not human analyst approval",
+    "S4 trace/replay, service evaluation, durable import, FINAL-local remain unfinished"
+  ],
+  "next_action": "S4-trace: scoped redacted export, pure policy replay and no-egress playback, with actual C15 controls."
+}
