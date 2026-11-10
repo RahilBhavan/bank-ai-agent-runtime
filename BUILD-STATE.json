@@ -968,21 +968,44 @@
   ],
   "pending_workload": {
     "kind": "one_shot_gated_postgresql_regression",
-    "wrapper_pid": 1899869,
+    "wrapper_pid": 2055018,
     "wrapper_argv": [
       "bash",
-      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-job.sh"
+      "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-041-job.sh"
     ],
-    "session_id": 41969,
-    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-job.sh",
-    "wrapper_sha256": "a7344e81c30eb239be8178c0db22ff5f265e5805330911ce49c7091debac377a",
-    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-full.log",
-    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-job.exit",
+    "session_id": 35435,
+    "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-041-job.sh",
+    "wrapper_sha256": "6ec6185b93c093bd3f8c0e011a9b66360be2ee191d7bf92f282f7a01798431e9",
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-041-full.log",
+    "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-041-job.exit",
     "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-inputs.json",
     "input_manifest_sha256": "654b77a0cb64c91a0607b4a804317c2df6a5112facbb8af2d97400465c0b4e97",
     "source_revision": "29a45955b390998471532e3b03931207eac371a9",
     "expected_methods_not_result": 227,
     "wait_seconds": 3600,
-    "instruction": "Reconcile this exact one-shot job before new admission. Do not mutate frozen test/runtime inputs while queued/running. If session missing, verify PID argv and inspect exit file/log; never kill other projects. Only accept actual runner result + cleanup + executed tests. If process vanished without result, record interrupted, not passed. Resource-only wait does not increment failure counters."
-  }
+    "instruction": "Reconcile this exact one-shot job before new admission. Do not mutate frozen test/runtime inputs while queued/running. If session missing, verify PID argv and inspect exit file/log; never kill other projects. Only accept actual runner result + cleanup + executed tests. If process vanished without result, record interrupted, not passed. Resource-only wait does not increment failure counters.",
+    "upgrade_note": "Current gate supports multi-slot admission; only owned legacy queued command was interrupted. Frozen inputs unchanged."
+  },
+  "workload_history": [
+    {
+      "kind": "one_shot_gated_postgresql_regression",
+      "wrapper_pid": 1899869,
+      "wrapper_argv": [
+        "bash",
+        "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-job.sh"
+      ],
+      "session_id": 41969,
+      "wrapper": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-job.sh",
+      "wrapper_sha256": "a7344e81c30eb239be8178c0db22ff5f265e5805330911ce49c7091debac377a",
+      "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-full.log",
+      "exit_file": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-job.exit",
+      "input_manifest": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-040-inputs.json",
+      "input_manifest_sha256": "654b77a0cb64c91a0607b4a804317c2df6a5112facbb8af2d97400465c0b4e97",
+      "source_revision": "29a45955b390998471532e3b03931207eac371a9",
+      "expected_methods_not_result": 227,
+      "wait_seconds": 3600,
+      "instruction": "Reconcile this exact one-shot job before new admission. Do not mutate frozen test/runtime inputs while queued/running. If session missing, verify PID argv and inspect exit file/log; never kill other projects. Only accept actual runner result + cleanup + executed tests. If process vanished without result, record interrupted, not passed. Resource-only wait does not increment failure counters.",
+      "result": "Superseded owned queued legacy waiter after shared gate gained multi-slot support; exit75 owner exited while queued; no tests ran."
+    }
+  ]
 }
