@@ -1,0 +1,75 @@
+{
+  "stage": "S3-runtime",
+  "source_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
+  "command": "/usr/bin/python3 /home/rahil/.t3/projects/main/scripts/workload_budget.py run --project bank-ai-agent-runtime --wait-seconds 300 -- /home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python scripts/postgres_integration.py --all",
+  "exit_status": 0,
+  "tests": 216,
+  "integration": 93,
+  "components": 123,
+  "contracts": 84,
+  "unit": 39,
+  "skipped": 0,
+  "test_seconds": 39.843,
+  "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-030-full.log",
+  "log_sha256": "4dde5ba25151774a82d18174d07c96bdbc57d098cc5637572fd36c6f08955ab7",
+  "admission": {
+    "workload_admitted": {
+      "id": "76c8dbc0e63146378981d23930417a76",
+      "project": "bank-ai-agent-runtime",
+      "queued_at": 1794318623105553200,
+      "state": "running",
+      "adopted": false,
+      "admitted_at": 1794318628633665973,
+      "queue_seconds": 5.528114855995227
+    }
+  },
+  "owned": {
+    "owned_container": "bank-agent-integration-e118344b1d7c",
+    "owner_nonce": "e118344b1d7c422dba153de6137a0995"
+  },
+  "result": {
+    "kind": "passed",
+    "server_version": "17.11",
+    "image": "postgres@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb",
+    "suite": "tests",
+    "actual_postgresql": true,
+    "network": "none",
+    "cleanup": "confirmed",
+    "controller": "local-docker-api-1.55"
+  },
+  "source_manifest": "030-source-hashes.json",
+  "source_manifest_sha256": "b8c004d42a4ccc6dd3a057fd7d12903747cc524dace96d7242dc8316bf473939",
+  "focused": {
+    "command": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/.venv/bin/python -m unittest tests.unit.test_runtime_schemas.RuntimeSchemaTests.test_registry_derived_closed_and_fresh -v",
+    "exit_status": 0,
+    "tests": 1,
+    "log": "/home/rahil/scratch/bank-ai-agent-runtime/build-loop/check-030-focused.log",
+    "log_sha256": "b9f84d335342a55435e417e2d7297f884c81552626a828e00a5a025e54f7726d"
+  },
+  "implemented": [
+    "Closed list_evidence_spans discovery for the server-bound borrower/cutoff/subject",
+    "Current authority, ACL, cancellation and availability filters; fail on >256 spans or >64KiB without truncation",
+    "Span metadata/hash labels distinguish source bytes from whole documents; no body in catalog"
+  ],
+  "verified_previous_pending_receipts": [
+    "027-research-process.json",
+    "028-fact-query.json",
+    "029-scripted-scenarios.json"
+  ],
+  "checks": [
+    "Real spawned HTTP discovery -> read -> proposal, zero cases before separate approval",
+    "Catalog ACL/cutoff/cancel/revocation, closed scope arguments and over-limit rejection",
+    "Current revocation across process; preapproved execution route denied; child reaped",
+    "Query receipt reaches fixture adapter with explicit incomplete coverage",
+    "Paired benign/ignored-injection fixture completion only after separate fixture approval",
+    "Actual restricted evidence canary denied; export/execute tools absent; explicit pre-proposal retry control",
+    "Full prior PostgreSQL recovery/race/expiry/scope regression"
+  ],
+  "limits": [
+    "All research outputs scripted developer fixtures, not actual model or independent/human review",
+    "Process separation is not hostile-code OS sandboxing; DB role and egress restrictions remain unproved",
+    "Earlier resolve_company/list_documents search and document-period metadata contracts remain distinct from this span catalog",
+    "Provider transport subprocess currently inherits host environment; scrub and verify before claiming credential isolation"
+  ],
+  "next_action": "Scrub provider transport subprocess environment and verify with offline fault controls; finish remaining S3 local isolation/runtime gates before S4."
+}

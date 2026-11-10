@@ -20,9 +20,9 @@
     "status_note": "Updated existing task: memory-healthy bounded implementation continues while heavy slot busy; heavy work remains gated.",
     "prompt_sha256": "da15b32260bbcc68632e02d9062cdafc3fe0360d80b41df9f7a87ed53bf941c3"
   },
-  "iteration": 26,
+  "iteration": 27,
   "next_stage": "S3-runtime",
-  "last_receipt": "docs/build-loop/receipts/029-scripted-scenarios.md",
+  "last_receipt": "docs/build-loop/receipts/030-evidence-catalog.md",
   "same_blocker_count": 0,
   "blockers": [],
   "stages": [
@@ -184,10 +184,17 @@
         "docs/build-loop/receipts/026-http-faults.json",
         "docs/build-loop/receipts/027-research-process.json",
         "docs/build-loop/receipts/028-fact-query.json",
-        "docs/build-loop/receipts/029-scripted-scenarios.json"
+        "docs/build-loop/receipts/029-scripted-scenarios.json",
+        "docs/build-loop/receipts/030-evidence-catalog.json"
       ],
-      "code_revision": "e532824b63526fc9604d0d54cd8f54a1f634904e",
-      "verification_note": "Paired scripted source/retry PostgreSQL controls authored, pending admission. Focused whole-batch denial and actual spawn/pre-DB route denial/owned-child cleanup passed; no full regression ran."
+      "code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
+      "verification_note": "216 checks passed with PostgreSQL17.11, zero skips, confirmed cleanup. Prior process/query/scripted scenario work and bounded span discovery verified; remaining credential/OS isolation limits explicit.",
+      "verified_components": {
+        "owned_research_process": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
+        "query_receipt_runtime": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
+        "scripted_attack_benign_retry_controls": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22",
+        "bounded_span_discovery": "passed at e4f57ab5eb0e4275a1288192bba38af0de762a22"
+      }
     },
     {
       "id": "S4-evaluation",
@@ -906,28 +913,27 @@
   ],
   "owned_cleanup_pending": [],
   "latest_validation": {
-    "passing_database_code_revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
-    "passing_database_checks": 205,
-    "passing_component_code_revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
-    "passing_component_checks": 121,
-    "current_code_revision": "e532824b63526fc9604d0d54cd8f54a1f634904e",
-    "current_source_status": "Paired scripted source/retry PostgreSQL controls authored, pending admission. Focused whole-batch denial and actual spawn/pre-DB route denial/owned-child cleanup passed; no full regression ran.",
-    "pending_combined_checks": 213,
+    "passing_database_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
+    "passing_database_checks": 216,
+    "passing_component_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
+    "passing_component_checks": 123,
+    "current_code_revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
+    "current_source_status": "216 checks passed with PostgreSQL17.11, zero skips, confirmed cleanup. Prior process/query/scripted scenario work and bounded span discovery verified; remaining credential/OS isolation limits explicit.",
+    "pending_combined_checks": 0,
     "postgres_smoke_code_revision": "fbb864642f767c7a621b417986da2cbfb7f1a1a6",
     "latest_database_run": {
-      "revision": "9ea9682d15de4e3e325f312518d1d73c51414ffc",
-      "combined_executed": 205,
-      "integration_executed": 84,
-      "passed": 205,
+      "revision": "e4f57ab5eb0e4275a1288192bba38af0de762a22",
+      "combined_executed": 216,
+      "integration_executed": 93,
+      "passed": 216,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
       "server_version": "17.11"
     },
     "targeted_methods": {
-      "receipt": "docs/build-loop/receipts/029-scripted-scenarios.json",
-      "focused_methods_passed": 2,
-      "full_component_suite": false
+      "receipt": "docs/build-loop/receipts/030-evidence-catalog.json",
+      "full_component_suite": true
     }
   },
   "resolved_owned_cleanup": [
