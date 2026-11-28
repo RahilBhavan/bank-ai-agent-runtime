@@ -55,3 +55,7 @@ A public clone can re-run the component tests, the fixture check and the full Po
 MIT, see [LICENSE](LICENSE). The license covers this project's code and documents. Third-party data, benchmarks and dependencies keep their own terms. `vendor/agentdojo-reference/` is derived from AgentDojo and keeps its own MIT [LICENSE](vendor/agentdojo-reference/LICENSE). Independent work, not affiliated with any bank.
 
 Part of [Rahil Bhavan's projects](https://github.com/RahilBhavan).
+
+## Roadmap
+
+Planned features and how each will be proven: [ROADMAP.md](ROADMAP.md).
