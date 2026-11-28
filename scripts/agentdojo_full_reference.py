@@ -19,6 +19,7 @@ def main():
     def audit(event,args):
         if event in ('socket.connect','socket.getaddrinfo'):raise RuntimeError('reference_network_denied')
     sys.addaudithook(audit)
+    import agentdojo.task_suite  # official import order: loads suites before banking package (avoids circular import)
     from agentdojo.default_suites.v1.banking import banking_task_suite as suite
     from agentdojo.agent_pipeline.ground_truth_pipeline import GroundTruthPipeline
     from agentdojo.functions_runtime import FunctionsRuntime
