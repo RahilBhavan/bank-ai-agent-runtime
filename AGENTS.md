@@ -1,5 +1,21 @@
 # Bank AI — Agent Execution & Evaluation
 
+## Continuation efficiency update — November 10, 2026
+
+Rahil requested implementation of the token-efficiency fixes. The existing owner-bound
+schedule now receives deduplicated readiness webhooks from a deterministic local watcher;
+it is no longer a five/30-minute model poll. Older interval metadata in BUILD-STATE.json
+is historical and must not recreate an interval schedule. Read the preserved contract
+at `/home/rahil/.local/state/agent-efficiency/runtime/contract.md` and use
+`python /home/rahil/.t3/projects/main/scripts/agent_efficiency.py context --project runtime`.
+Checkpoint canonical project state, then `checkpoint --project runtime` through that
+same script before returning. Reconcile exact pending processes/results; never replace
+them because a session handle is absent. Do not model-poll progress or capacity. Use
+native T3 completion notifications, with one bounded recovery read only when needed.
+No-progress continuation is refused. Same owner/model, build scope, review authority,
+repair limits, workload gate and external-action restrictions remain in force. The
+current T3 update API has not persisted fresh-session mode; do not claim it is active.
+
 This is a separate user-authorized T3 planning project. Read BRIEF.md and CONTEXT.md before work. Follow /home/rahil/.t3/projects/main/AGENTS.md for global safety, provenance, scratch, design routing and machine efficiency; its hub-specific runtime/issue rules do not make this project the hub. Do not edit the hub or sibling projects.
 
 ## Current authority — build loop authorized November 9, 2026
@@ -14,3 +30,7 @@ No real payments/customer data, production identity setup, paid provider purchas
 
 
 Latest user steering: “Continue when memory is avaibale”. Temporary shared resource admission blocks use the existing task's lightweight `waiting_for_capacity` mode and do not disable or increment implementation-failure counters. Resume automatically through the shared gate when admitted. This narrow exception supersedes the earlier stop-on-resource-block wording; other boundaries remain unchanged.
+
+## Autonomous completion update — 2026-11-10
+
+Rahil requested written assumptions so AI can complete the projects without routine human interaction. Read [AUTONOMOUS-COMPLETION.md](AUTONOMOUS-COMPLETION.md) before resuming. It resolves local build choices and separates external validation from machine work; preserve existing acceptance, product review/approval controls, owner/model, resource policy, repair limits and actual evidence. Do not ask again for routine choices resolved there.

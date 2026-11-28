@@ -28,3 +28,5 @@ The current combined regression passed182 checks against PostgreSQL17.11,zero sk
 ## Current build and evidence upgrade
 
 The product now produces paired bank-agent release regression evidence on top of exact-action execution. [Revision 2 ledger](docs/specs/council-integration.md) tracks the council findings and parent-only corrections; [AgentDojo adapter contract](docs/specs/agentdojo-adapter.md) identifies official versus adapted/exposed component evidence. Pure v1/v2 contracts, deterministic arithmetic, scripted research-to-proposal and selected reference replay are implemented. Basic PostgreSQL/HTTP enforcement has been exercised; full workflow recovery, benchmark/model runs and independent bank/domain validation remain pending. See [build state](BUILD-STATE.json) for the resumable queue; no production readiness or 10/10 claim follows.
+
+Current AI execution decisions: [autonomous completion contract](AUTONOMOUS-COMPLETION.md) (2026-11-10), including question dispositions, no-spend fallbacks and evidence-based stopping rules.

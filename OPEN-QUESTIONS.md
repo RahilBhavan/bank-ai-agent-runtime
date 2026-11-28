@@ -21,3 +21,7 @@
 **Q9 — retention and deployment, owner + security/legal as relevant.** Accept retention, evidence rights, provider data flow, backup/restore and hosting boundary before anything beyond synthetic local operation. Proposed trace retention is not a real institutional policy. Deployment/external actions remain BLOCKED under the planning-only assignment.
 
 **Q10 — stronger external APIs, future service owner.** Would an intended downstream system expose idempotency, status lookup and commit-time permission/version checks with defined revocation ordering? Without them the strong sandbox guarantee cannot transfer. No such integration was discovered or promised. Status: optional research extension, not essential dependency.
+
+## Decision disposition — 2026-11-10
+
+[AUTONOMOUS-COMPLETION.md](AUTONOMOUS-COMPLETION.md) now supplies a disposition for every question above. Routine local scope/stack/data/fallback choices are resolved there. Human/domain/rights/production observations remain evidence or external-scope limits, not requests that must be answered before eligible local work continues. No validation gate has been marked passed by this update.
