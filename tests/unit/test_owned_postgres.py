@@ -1,4 +1,5 @@
 """Host-controller protocol checks; these do not prove PostgreSQL behavior."""
+from bank_agent.scratch import scratch_root
 import unittest
 from unittest.mock import Mock
 from scripts.owned_postgres import OwnedPostgres, DockerError, decode_stream
@@ -28,7 +29,7 @@ class OwnedPostgresTests(unittest.TestCase):
         pg,api=self.controller()
         image='postgres@sha256:'+'b'*64
         api.request.side_effect=[{'Id':'sha256:cached'},{'Id':'owned'}]
-        pg.create(image,'/home/rahil/scratch/bank-ai-agent-runtime/build-loop/pg-aaaaaaaa/s')
+        pg.create(image,str(scratch_root()/'pg-aaaaaaaa/s'))
         body=api.request.call_args.kwargs['body']
         self.assertEqual(body['Image'],image)
         self.assertEqual(body['Labels']['owner'],'a'*32)

@@ -1,3 +1,4 @@
+from bank_agent.scratch import scratch_root
 import unittest
 import os
 from unittest.mock import patch
@@ -10,13 +11,13 @@ class ResearchDatabaseBoundaryTests(unittest.TestCase):
         with patch.dict(os.environ,{'PGUSER':'synthetic-canary'}):
             with self.assertRaisesRegex(OperatorError,'ambient_database_configuration_denied'):
                 with research_database_role(
-                        socket_dir='/home/rahil/scratch/bank-ai-agent-runtime/build-loop/pg-aaaaaaaa/s',
+                        socket_dir=str(scratch_root()/'pg-aaaaaaaa/s'),
                         schema='test_'+'a'*32,sandbox=True):
                     self.fail('must not connect')
 
     def test_role_bootstrap_refuses_nonowned_database_before_connecting(self):
         for path,schema,sandbox in [('/var/run/postgresql','test_'+'a'*32,True),
-                ('/home/rahil/scratch/bank-ai-agent-runtime/build-loop/pg-aaaaaaaa/s','public',True),
+                (str(scratch_root()/'pg-aaaaaaaa/s'),'public',True),
                 ('/var/run/postgresql','test_'+'a'*32,False)]:
             with self.subTest(path=path),self.assertRaises(OperatorError):
                 with research_database_role(socket_dir=path,schema=schema,sandbox=sandbox):

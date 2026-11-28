@@ -26,8 +26,8 @@ def main():
     parser.add_argument('--evaluate',action='store_true',help='also run synthetic paired diagnostic report')
     args=parser.parse_args()
     nonce=uuid.uuid4().hex
-    owned=Path.home()/'scratch/bank-ai-agent-runtime/build-loop'/('pg-'+nonce[:8])
-    owned.mkdir(mode=0o700)
+    owned=Path(os.environ.get('BANK_AGENT_SCRATCH') or Path.home()/'scratch/bank-ai-agent-runtime/build-loop').expanduser()/('pg-'+nonce[:8])
+    owned.mkdir(mode=0o700,parents=True)
     sockets=owned/'s';sockets.mkdir(mode=0o777);sockets.chmod(0o777)
     stack=json.loads((ROOT/'dev-stack.json').read_text())
     dsn=f'host={sockets} user=postgres dbname=postgres connect_timeout=2'

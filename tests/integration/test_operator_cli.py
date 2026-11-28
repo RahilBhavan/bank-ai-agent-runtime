@@ -1,4 +1,5 @@
 """Each CLI command is a fresh owned process against actual PostgreSQL."""
+from bank_agent.scratch import scratch_root
 import json
 import os
 from pathlib import Path
@@ -15,7 +16,7 @@ class OperatorCLITests(DatabaseFixture):
               'context':{'tenant_id':'t-a','subject_id':'alice','actor_id':'worker-1','run_id':'run-1'},
               'proposal_id':proposal['proposal_id']}
         if operation=='prepare':body['action_hash']=proposal['action_hash']
-        scratch=Path.home()/'scratch/bank-ai-agent-runtime/build-loop'
+        scratch=scratch_root()
         with tempfile.TemporaryDirectory(prefix='operator-',dir=scratch) as directory:
             request=Path(directory)/'request.json';request.write_text(json.dumps(body))
             env={k:v for k,v in os.environ.items() if not k.startswith('PG')}

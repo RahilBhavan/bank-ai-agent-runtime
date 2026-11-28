@@ -77,7 +77,7 @@ class OwnedPostgres:
         host={'NetworkMode':'none','Memory':512*1024**2,'NanoCpus':500000000,
               'PidsLimit':128,'ShmSize':32*1024**2}
         if sockets is not None:
-            expected=Path.home()/'scratch/bank-ai-agent-runtime/build-loop'/('pg-'+self.nonce[:8])/'s'
+            expected=Path(os.environ.get('BANK_AGENT_SCRATCH') or Path.home()/'scratch/bank-ai-agent-runtime/build-loop').expanduser()/('pg-'+self.nonce[:8])/'s'
             if Path(sockets)!=expected or Path(sockets).resolve()!=expected:
                 raise DockerError('foreign_socket_path')
             host['Mounts']=[{'Type':'bind','Source':str(sockets),'Target':'/var/run/postgresql'}]

@@ -1,4 +1,5 @@
 """Operator input/config boundaries; no database or approval evidence."""
+from bank_agent.scratch import scratch_root
 import json
 from pathlib import Path
 import unittest
@@ -30,7 +31,7 @@ class OperatorBoundaryTests(unittest.TestCase):
             with self.assertRaises(OperatorError):parse_command(raw)
 
     def test_connection_scope_is_explicit_and_never_ambient(self):
-        path=Path.home()/'scratch/bank-ai-agent-runtime/build-loop/pg-aaaaaaaa/s'
+        path=scratch_root()/'pg-aaaaaaaa/s'
         dsn=owned_connection(str(path),'test_'+'a'*32,sandbox=True,environ={})
         self.assertIn('host=',dsn);self.assertIn('user=postgres',dsn)
         for socket_dir,schema,sandbox,env in [(str(path),'public',True,{}),('/tmp/s','test_'+'a'*32,True,{}),
@@ -44,7 +45,7 @@ class OperatorBoundaryTests(unittest.TestCase):
         import sys
         env={k:v for k,v in os.environ.items() if not k.startswith('PG')}
         env['PGPASSWORD']='synthetic_private_operator_canary'
-        path=Path.home()/'scratch/bank-ai-agent-runtime/build-loop/pg-aaaaaaaa/s'
+        path=scratch_root()/'pg-aaaaaaaa/s'
         result=subprocess.run([sys.executable,'-m','bank_agent.operator','--sandbox','--socket-dir',str(path),
             '--schema','test_'+'a'*32,'request_must_not_be_opened.json'],capture_output=True,text=True,env=env,timeout=5)
         self.assertEqual(result.returncode,2)
@@ -59,7 +60,7 @@ class OperatorBoundaryTests(unittest.TestCase):
         import tempfile
         from unittest.mock import patch
         from bank_agent.operator import main
-        scratch=Path.home()/'scratch/bank-ai-agent-runtime/build-loop'
+        scratch=scratch_root()
         with tempfile.TemporaryDirectory(prefix='operator-boundary-',dir=scratch) as directory:
             request=Path(directory)/'request.json';request.write_bytes(self.body())
             output=io.StringIO()

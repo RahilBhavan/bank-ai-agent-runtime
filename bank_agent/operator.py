@@ -13,6 +13,7 @@ from psycopg.conninfo import make_conninfo
 from .case_service import CaseService, ServiceError, Worker
 from .contracts import ClosedModel, ContractError, Identifier, Digest, _parse, canonical_json
 from .dispatch import DurableExecutor, safe_code
+from .scratch import scratch_root
 from .strict_json import JsonBoundaryError, loads
 
 
@@ -57,7 +58,7 @@ def owned_connection(socket_dir,schema,*,sandbox,environ):
     if sandbox is not True:raise OperatorError('sandbox_required')
     if not re.fullmatch(r'(?:test|sandbox)_[a-f0-9]{32}',schema):raise OperatorError('owned_schema_required')
     if any(name.startswith('PG') for name in environ):raise OperatorError('ambient_database_configuration_denied')
-    base=Path.home()/'scratch/bank-ai-agent-runtime/build-loop'
+    base=scratch_root()
     path=Path(socket_dir)
     if (path.parent.parent!=base or path.name!='s' or not re.fullmatch('pg-[a-f0-9]{8}',path.parent.name)
             or path.resolve()!=path):raise OperatorError('owned_socket_required')
