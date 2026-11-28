@@ -155,7 +155,7 @@ schedules remain next after the combined suite is admitted.
 
 ## Sandbox operator CLI — exercised with actual PostgreSQL
 
-The current182-check combined run passed,zero skips,PostgreSQL17.11. It includes
+The 182-check combined run recorded here was an earlier baseline; the current run is 247 checks, zero skips, PostgreSQL 17.11 (see [receipt 053](build-loop/receipts/053-local-completion.md)). It includes
 fresh CLI processes for approved commitment and reconciliation,unapproved denial,
 unknown without resend and cancellation before/after commitment. The original
 five libpq stderr failures remain in receipt019; no assertion was relaxed.

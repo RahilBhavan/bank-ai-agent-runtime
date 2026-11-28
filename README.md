@@ -1,6 +1,6 @@
 # Bank AI — Agent Execution & Evaluation
 
-**Local implementation in progress · automatic continuation enabled · 2026-11-09.**
+**Local build complete; external validation pending · 2026-11-28.**
 
 Rahil requested a loop to build the project after the planning handoff. [BUILD-LOOP.md](BUILD-LOOP.md) governs current execution; [BUILD-STATE.json](BUILD-STATE.json) records resumable progress and actual checks. The documents below remain the design baseline; domain/security approval is not implied by build authorization.
 
@@ -23,7 +23,7 @@ The flagship is standalone. A versioned evidence import may later connect the [c
 
 Planning sources and three pinned read-only repository inspections are recorded in [research](RESEARCH.md). Proposed benchmark sizes and release thresholds remain specifications. Current implementation behavior is recorded in build-loop receipts; independent security/domain review, real-model experiments and human-value proof remain pending.
 
-The current combined regression passed182 checks against PostgreSQL17.11,zero skips,with owned cleanup confirmed. This includes authorization/expiry/version/idempotency races,seven real process-death schedules,durable unknown/status/generation controls and the new [sandbox operator CLI](docs/specs/operator-cli.md). The first expanded run exposed five CLI stderr failures from libpq password-file configuration; the repair passed without weakening assertions. These are builder-authored synthetic service/protocol checks,not actual-model,independent banking or human-value proof. S1 service/race evidence is verified; broader S2 late-worker/cancellation coverage and runtime/evaluation/trace/import/FINAL-local remain in progress. See the [latest receipt](docs/build-loop/receipts/019-operator-cli.md), [runbook](docs/run-local.md) and [state](BUILD-STATE.json). Existing continuation and capacity/authority gates remain unchanged.
+The current combined regression passed 247 checks against PostgreSQL 17.11, zero skips, with owned cleanup confirmed (source `9c7f08b`, 2026-11-28; [receipt 053](docs/build-loop/receipts/053-local-completion.md)). The same run produced a 160-trial developer-authored paired evaluation (scripted fixtures, no model) with an all-refuse negative control, a wrong-content control and a follow-injection control; its release verdict is `blocked_external_validation`. The pinned official AgentDojo banking reference replay also ran with no model and no network ([report](docs/evidence/agentdojo-full-reference-report.v1.json)). These are builder-authored synthetic checks, not actual-model, independent banking or human-value proof. The remaining human and external work is in the [remaining validation register](docs/validation/REMAINING-VALIDATION.md). See the [runbook](docs/run-current.md) and [state](BUILD-STATE.json).
 
 ## Current build and evidence upgrade
 

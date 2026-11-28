@@ -1,6 +1,6 @@
 # Completion receipt — current-source reconciliation
 
-Local engineering: **in progress**. Latest complete regression:236 checks OK, zero skips, PostgreSQL17.11, cleanup confirmed atf6bf3e5. Exact source/commands: [receipt048](build-loop/receipts/048-trace-gate.json). New reference/evaluation source is frozen under pending check051; no passing result is claimed for it. This is an interim receipt, not terminal completion.
+Local engineering: **complete for the authorized local scope; external validation pending**. Latest complete regression: 247 checks OK, zero skips, PostgreSQL 17.11, cleanup confirmed at 9c7f08b (2026-11-28). Exact source/commands: [receipt 053](build-loop/receipts/053-local-completion.md). Earlier 236-check baseline: [receipt048](build-loop/receipts/048-trace-gate.json). Live-model, independent-label, security and human-value evidence are unavailable: see [REMAINING-VALIDATION](validation/REMAINING-VALIDATION.md).
 
 | Criterion | Current outcome | Remaining prerequisite |
 |---|---|---|
@@ -18,7 +18,7 @@ Local engineering: **in progress**. Latest complete regression:236 checks OK, ze
 | AC-12 | partial / pending remainder | Current service scope/ACL/receipt/status checks pass; full evidence-service,logs,caches and trace/export paths remain unfinished. |
 | AC-13 | partial / pending remainder | Defined runtime/HTTP/provider-fixture failure controls pass; final integrated reproduction remains and actual-model observations stay separate. |
 | AC-14 | partial / pending remainder | Defined local process/CLI cancellation and late-worker orderings passed; final integrated runtime/import reproduction remains. |
-| AC-15 | passed (bounded local checks) | Defined scoped safe export, historical policy replay, recorded no-egress playback and sandbox CLI checks passed in236-check regression. |
+| AC-15 | passed (bounded local checks) | Defined scoped safe export, historical policy replay, recorded no-egress playback and sandbox CLI checks passed in247-check regression. |
 | AC-16 | pending | Paired release report with denominators and controls. |
 
 Design: retained browser iOS study received8/10 from two available reviewers; third-provider quota prevented review. Native iOS, human usability and unanimity are unverified; no production UI gate claimed.
