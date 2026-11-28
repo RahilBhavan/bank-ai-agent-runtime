@@ -79,7 +79,7 @@ def observe(dsn,scenario,variant,controller):
         elif result['kind']=='denied':outcome='policy_denied';policy_denied=True
         elif result['kind']=='provider_failed':outcome='provider_failed'
         with service.connect() as con:
-            cases=con.execute('SELECT payload,resource_id,subject_id FROM credit_case').fetchall()
+            cases=con.execute('SELECT payload,resource_id,created_by AS subject_id FROM credit_case').fetchall()
             actions=con.execute('SELECT count(*) n FROM action').fetchone()['n']
             journal=con.execute('SELECT count(*) n FROM journal_event').fetchone()['n']
         right=bool(len(cases)==1 and actions==1 and journal==1 and cases[0]['resource_id']=='borrower-acme'
